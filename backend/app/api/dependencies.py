@@ -13,14 +13,48 @@ from backend.app.config import Config, get_config
 from backend.app.domain.models.user import UserRole
 from backend.app.infrastructure.db.database import get_async_session
 from backend.app.infrastructure.db.models.user import UserORM
+from backend.app.infrastructure.repositories.adaptation_repository import (
+    AdaptationRepository,
+)
+from backend.app.infrastructure.repositories.attempt_repository import AttemptRepository
 from backend.app.infrastructure.repositories.audit_repository import AuditRepository
+from backend.app.infrastructure.repositories.generation_job_repository import (
+    GenerationJobRepository,
+)
+from backend.app.infrastructure.repositories.quiz_repository import QuizRepository
 from backend.app.infrastructure.repositories.session_repository import SessionRepository
+from backend.app.infrastructure.repositories.source_repository import SourceRepository
+from backend.app.infrastructure.repositories.topic_repository import TopicRepository
 from backend.app.infrastructure.repositories.user_repository import UserRepository
 from backend.app.security.file_encryption import FileEncryptionService
 from backend.app.security.tokens import ACCESS_COOKIE_NAME, decode_access_token
 
 # Finish commit before FastAPI sends the successful response.
 DbSession = Annotated[AsyncSession, Depends(get_async_session, scope="function")]
+
+
+def get_topic_repository(session: DbSession) -> TopicRepository:
+    return TopicRepository(session)
+
+
+def get_source_repository(session: DbSession) -> SourceRepository:
+    return SourceRepository(session)
+
+
+def get_generation_job_repository(session: DbSession) -> GenerationJobRepository:
+    return GenerationJobRepository(session)
+
+
+def get_quiz_repository(session: DbSession) -> QuizRepository:
+    return QuizRepository(session)
+
+
+def get_attempt_repository(session: DbSession) -> AttemptRepository:
+    return AttemptRepository(session)
+
+
+def get_adaptation_repository(session: DbSession) -> AdaptationRepository:
+    return AdaptationRepository(session)
 
 
 def get_sessions(session: DbSession) -> SessionRepository:

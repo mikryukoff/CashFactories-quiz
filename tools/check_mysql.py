@@ -42,6 +42,34 @@ def check(port: int) -> None:
     try:
         run([*compose, "up", "-d", "--wait", "--wait-timeout", "150"])
         run([*alembic, "upgrade", "001_users_audit"])
+        run([*alembic, "upgrade", "e2bfbaf7bfd5"])
+        run([*alembic, "upgrade", "head"])
+        run([*alembic, "check"])
+        # Exercise the QuizFactory revision in both directions before tests.
+        run([*alembic, "downgrade", "e2bfbaf7bfd5"])
+        tables = subprocess.check_output(
+            [
+                *compose,
+                "exec",
+                "-T",
+                "db-test",
+                "sh",
+                "-c",
+                'MYSQL_PWD="$MYSQL_PASSWORD" mysql -h127.0.0.1 -ucommon_test '
+                'common_test -N -e "SHOW TABLES"',
+            ],
+            cwd=ROOT,
+            env=env,
+            text=True,
+        ).split()
+        if set(tables) != {
+            "alembic_version",
+            "users",
+            "audit_log",
+            "auth_grants",
+            "login_windows",
+        }:
+            raise RuntimeError(f"Unexpected tables after downgrade: {tables}")
         run([*alembic, "upgrade", "head"])
         run([*alembic, "check"])
         run(

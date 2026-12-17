@@ -17,7 +17,7 @@
 | ID | Итерация | Статус |
 | --- | --- | --- |
 | I00 | Инициализация | Завершена |
-| I01 | Домен и БД | Не начата |
+| I01 | Домен и БД | Завершена |
 | I02 | Источники данных | Не начата |
 | I03 | Генерация по правилам | Не начата |
 | I04 | Фоновые задания и LLM | Не начата |
@@ -40,10 +40,10 @@
 
 ## I01 — Домен и БД
 
-- [ ] I01.1 Определить доменные модели, enum и инварианты по спецификации. Результат: unit-тесты ограничений, домен без I/O.
-- [ ] I01.2 Создать ORM для topics, sources, generation_jobs, quizzes, questions, question_options, question_sources. Результат: зарегистрированные модели, FK, UNIQUE, индексы.
-- [ ] I01.3 Создать ORM для attempts, attempt_questions, adaptation_profiles, adaptation_events. Результат: снимки вопросов, ограничения уникальности и политика удаления.
-- [ ] I01.4 Создать репозитории, DI и миграции; сохранить транзакционную модель Common. Результат: CRUD-тесты, rollback, upgrade/downgrade на тестовой БД, alembic check.
+- [x] I01.1 Определить доменные модели, enum и инварианты по спецификации. Результат: unit-тесты ограничений, домен без I/O.
+- [x] I01.2 Создать ORM для topics, sources, generation_jobs, quizzes, questions, question_options, question_sources. Результат: зарегистрированные модели, FK, UNIQUE, индексы.
+- [x] I01.3 Создать ORM для attempts, attempt_questions, adaptation_profiles, adaptation_events. Результат: снимки вопросов, ограничения уникальности и политика удаления.
+- [x] I01.4 Создать репозитории, DI и миграции; сохранить транзакционную модель Common. Результат: CRUD-тесты, rollback, upgrade/downgrade на тестовой БД, alembic check.
 
 **Приёмка:** схема разворачивается с нуля, все 11 новых таблиц доступны, существующая авторизация не нарушена. ER-диаграмма в docs/database.md соответствует миграциям.
 
@@ -185,3 +185,39 @@
 - Повторный `docker compose up -d --build --wait` успешен, `docker compose ps` показывает два healthy. Через `uv run --offline --no-project --with playwright python -` проверен Edge с отдельным профилем. Анонимный запрос к `/admin/users` получил 401, вход администратора через форму успешен, обе cookie имеют HttpOnly и SameSite=Lax, список пользователей вернул 200. После перезагрузки вход сохранился. После выхода cookie удалены, `/auth/me` вернул 401. Ошибок JS нет.
 - HTTPX повторно подтвердил 200 на `/`, `/health`, `/ready`, `/docs`. Семь локальных секретов не найдены в 146 файлах из `git ls-files -co --exclude-standard` и текущем выводе `docker compose logs backend`. Рабочее дерево Common чистое по `git -C ../Common status --short --branch`, HEAD прежний.
 - Ограничения базового UI — вход, просмотр своей роли и выход. Смена временного пароля и управление ролями проверены через API на отдельной MySQL. Удалённый CI не запускался. Коммитов и публикации нет. Оба рабочих контейнера оставлены запущенными. I00 завершена, I01 ожидает отдельной команды.
+
+### 2026-12-17 22:43 YEKT — I01.1 — завершён
+
+- Проверен базовый коммит `79ccea7 chore: bootstrap QuizFactory from Common template`, 146 отслеживаемых файлов без совпадений семи локальных секретов. `.env` исключён. Рабочее дерево до начала чистое.
+- Добавлены `domain/enums/__init__.py`, `domain/models/quiz.py`, `tests/unit/test_quiz_domain.py`: 11 frozen dataclass, enum, диапазоны, проверка набора четырёх вариантов и единственного правильного, согласованность ответа, профиля и событий.
+- Первый прогон выявил ограничение Windows на tmp_path и строку Ruff, форматирование и запуск вне песочницы устранили проблему. Итог: Ruff и форматирование прошли, mypy 62 файла, pytest домена и архитектуры 51 passed (38 + 13).
+- Далее I01.2. Полные сценарии и межсущностные проверки будут реализованы в профильных итерациях.
+
+### 2026-12-17 22:45 YEKT — I01.2 — завершён
+
+- Добавлены семь ORM в `infrastructure/db/models/catalog.py`, зарегистрированы в `models/__init__.py`. Наследуются id и created_at, enum хранят строковые значения, metadata отображается на source_metadata, FK RESTRICT, UNIQUE, CHECK и индексы.
+- Добавлен `tests/unit/test_quiz_schema.py`: регистрация, компиляция MySQL DDL, FK, уникальность и имя metadata. Исправлена синтаксическая опечатка JSON при первой проверке.
+- Ruff прошёл, mypy 63 файла, pytest схемы и архитектуры 14 passed. Фактическое создание MySQL будет проверено общей миграцией I01.4.
+- Далее I01.3.
+
+### 2026-12-17 22:46 YEKT — I01.3 — завершён
+
+- Добавлены `infrastructure/db/models/gameplay.py` и регистрации AttemptORM, AttemptQuestionORM, AdaptationProfileORM, AdaptationEventORM. JSON-снимок, независимый selected_option_id, уникальные позиции показа (NULL до показа), уникальные попытка/вопрос и пользователь/тема, одно событие на отвеченный снимок. FK RESTRICT защищает историю; reset может иметь NULL.
+- Расширен `tests/unit/test_quiz_schema.py`. После исправления длинных CHECK: Ruff и форматирование (92 файла), mypy (64 файла), pytest схемы и архитектуры 15 passed. MySQL DDL компилируется для всех 11 таблиц. Живые проверки после миграции в I01.4.
+- Далее I01.4.
+
+### 2026-12-18 01:30 YEKT — I01.4 — завершён
+
+- Добавлены шесть репозиториев в `backend/app/infrastructure/repositories/`: Topic, Source, GenerationJob, Quiz, Attempt, Adaptation, их зависимости в `api/dependencies.py`. Операции используют AsyncSession, flush, блокировки FOR UPDATE, commit остаётся за вызывающей транзакцией.
+- Сгенерирована ревизия `02da6bf7287c_add_quizfactory_tables.py` через `uv run alembic -c backend/alembic.ini revision --autogenerate -m "add quizfactory tables"` на отдельной MySQL 33627 поверх `e2bfbaf7bfd5`. Уточнены CHECK для JSON-объектов и регистрозависимых enum, downgrade удаляет только новые таблицы в обратном порядке зависимостей. Исходные миграции и ORM Common не изменены.
+- Добавлены `backend/tests/integration/test_quiz_mysql.py`, расширен `tools/check_mysql.py`, создан `docs/database.md` с ER-диаграммой, полями, ключами и ограничениями. Обновлён README.md. Полнота пакета, проверка вариантов, принадлежность ресурсов, неизменяемость снимков и переходы состояний должны использоваться будущими транзакционными сервисами.
+- Первый запуск проверок перед паузой был отклонён авто-согласованием из-за лимита. После продолжения 18 декабря локальные проверки прошли (101 тест), затем обнаружен выключенный Docker Desktop. Движок запущен через `docker desktop start`; повторный MySQL-прогон дал 141 passed и 89,07% покрытия. До развёртывания изменён CHECK enum на регистрозависимый и добавлены проверки регистра и пробелов.
+- Финальный прогон `uv lock --check` (48 пакетов), `uv run ruff check backend tools`, `uv run ruff format --check backend tools` (100 файлов), `uv run mypy` (70 файлов), `uv run python -m tools.sync_rules --check` — успешно. `uv run pytest -q -m "not integration"` — 101 passed, 42 deselected, из них 13 архитектурных тестов в числе passed. `uv run python -m tools.check_mysql` — 143 passed, из них 42 интеграционных, покрытие 89,07%. Пройдены round-trip всех сущностей, ограничения UNIQUE/FK/CHECK, запрет удаления зависимых строк, rollback, конкурентная блокировка revision и сохранение snapshot при правке вопроса и удалении варианта. Все проверки Common сохранены.
+- В отдельной MySQL последовательный upgrade пустой схемы до `001_users_audit`, `e2bfbaf7bfd5`, `02da6bf7287c`, затем downgrade до `e2bfbaf7bfd5` (проверены четыре оставшиеся таблицы Common и alembic_version), повторный upgrade и два alembic check прошли. Тестовое окружение удалено.
+- Рабочий `docker compose up -d --build --wait` успешен, использованы существующие тома quiz-factory_mysql_data и quiz-factory_app_data. Backend и MySQL healthy (8017, 3317). `docker compose exec -T backend alembic -c backend/alembic.ini current` — `02da6bf7287c (head)`, `alembic check` без расхождений. Инспекция MySQL подтвердила 16 таблиц (11 новых, 4 Common, alembic_version). HTTP /health, /ready, /docs, /, /openapi.json — 200; анонимные /auth/me и /admin/users — 401. Рабочий downgrade не выполнялся.
+- Сканирование 161 Git-видимого файла на семь локальных секретов прошло. `.env` исключён. Базовый коммит I00 — `79ccea7`, изменения I01 оставлены в рабочем дереве, push не выполнялся. I01 завершена, I02 ожидает разрешения пользователя.
+
+### 2026-12-18 01:33 YEKT — I01 — подготовка коммита
+
+- По команде пользователя повторены `uv lock --check`, Ruff, проверка форматирования, mypy, синхронизация правил и pytest без интеграционных тестов. Все проверки успешны, 101 passed, 42 deselected. Полный MySQL-прогон I01 ранее дал 143 passed и покрытие 89,07%. Сканирование 161 Git-видимого файла на семь локальных секретов не нашло совпадений.
+- Подготовлен локальный коммит `feat: add QuizFactory domain and database schema`. I02 остаётся не начатой.
