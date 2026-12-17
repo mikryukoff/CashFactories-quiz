@@ -27,3 +27,4 @@ logs/
 # Local IDE / MCP overrides (keep examples in repo)
 .cursor/mcp.json
 .claude/mcp.json
+.codex/config.toml
