@@ -1,7 +1,12 @@
-from sqlalchemy import select
+from dataclasses import asdict
+
+from sqlalchemy import case, func, select
+from sqlalchemy.dialects.mysql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from backend.app.infrastructure.db.models.catalog import TopicORM
+from backend.app.domain.enums import SourceStatus, SourceType
+from backend.app.domain.models.quiz import Topic
+from backend.app.infrastructure.db.models.catalog import SourceORM, TopicORM
 
 
 class TopicRepository:
@@ -16,15 +21,64 @@ class TopicRepository:
     async def get_by_id(self, entity_id: int) -> TopicORM | None:
         return await self._session.get(TopicORM, entity_id)
 
+    async def upsert(self, topic: Topic) -> TopicORM:
+        values = asdict(topic)
+        values.pop("id")
+        values.pop("created_at")
+        stmt = insert(TopicORM).values(**values)
+        updates = {
+            name: case(
+                (
+                    stmt.inserted.popularity_date >= TopicORM.popularity_date,
+                    getattr(stmt.inserted, name),
+                ),
+                else_=getattr(TopicORM, name),
+            )
+            for name in values
+            if name not in {"external_id", "popularity_date"}
+        }
+        updates["popularity_date"] = case(
+            (
+                stmt.inserted.popularity_date >= TopicORM.popularity_date,
+                stmt.inserted.popularity_date,
+            ),
+            else_=TopicORM.popularity_date,
+        )
+        await self._session.execute(stmt.on_duplicate_key_update(list(updates.items())))
+        row = await self._session.scalar(
+            select(TopicORM)
+            .where(TopicORM.external_id == topic.external_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
+        assert row is not None
+        return row
+
     async def get_by_external_id(self, external_id: str) -> TopicORM | None:
         return await self._session.scalar(
             select(TopicORM).where(TopicORM.external_id == external_id)
         )
 
-    async def list_popular(self, *, limit: int = 50, offset: int = 0) -> list[TopicORM]:
+    async def list_popular(
+        self, *, limit: int = 50, offset: int = 0, materialized_only: bool = False
+    ) -> list[TopicORM]:
+        stmt = select(TopicORM)
+        if materialized_only:
+            latest_date = select(func.max(TopicORM.popularity_date)).correlate(None)
+            articles = (
+                select(SourceORM.id)
+                .where(
+                    SourceORM.topic_id == TopicORM.id,
+                    SourceORM.type == SourceType.ARTICLE,
+                    SourceORM.status == SourceStatus.READY,
+                )
+                .exists()
+            )
+            stmt = stmt.where(
+                TopicORM.popularity_date == latest_date.scalar_subquery(), articles
+            )
         result = await self._session.scalars(
-            select(TopicORM)
-            .order_by(
+            stmt.order_by(
                 TopicORM.popularity_date.desc(), TopicORM.popularity_rank, TopicORM.id
             )
             .limit(limit)

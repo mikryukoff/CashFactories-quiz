@@ -9,9 +9,13 @@ from backend.app.application.exceptions import ForbiddenError, UnauthorizedError
 from backend.app.application.security.audit_service import AuditService, record_denial
 from backend.app.application.services.admin_users_service import AdminUsersService
 from backend.app.application.services.auth_service import AuthService
+from backend.app.application.services.topic_service import TopicService
 from backend.app.config import Config, get_config
 from backend.app.domain.models.user import UserRole
-from backend.app.infrastructure.db.database import get_async_session
+from backend.app.infrastructure.db.database import (
+    get_async_session,
+    get_session_factory,
+)
 from backend.app.infrastructure.db.models.user import UserORM
 from backend.app.infrastructure.repositories.adaptation_repository import (
     AdaptationRepository,
@@ -164,3 +168,17 @@ def require_roles(
         return user
 
     return _guard
+
+
+def get_topic_service(request: Request) -> TopicService:
+    service: TopicService = request.app.state.topic_service
+    return service
+
+
+async def get_refresh_editor(request: Request) -> UserORM:
+    """Finish authentication before starting external network requests."""
+    async with get_session_factory()() as session:
+        user = await get_current_user(
+            request, SessionRepository(session), get_config(), UserRepository(session)
+        )
+        return await require_roles([UserRole.ADMIN])(request, user)

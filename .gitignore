@@ -21,6 +21,7 @@ wheels/
 data/logs/
 data/users/
 data/uploads/
+data/media/
 logs/
 *.enc
 # Local IDE / MCP overrides (keep examples in repo)

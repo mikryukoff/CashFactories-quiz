@@ -1,0 +1,3600 @@
+{
+  "captured_at": "2026-12-17T21:01:51.138366+00:00",
+  "topics": [
+    {
+      "title": "Москва",
+      "category": "geography",
+      "page_id": 71,
+      "entity_id": "Q649",
+      "source_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+      "assessment": {
+        "articles": 1,
+        "usable_facts": 3,
+        "distinct_properties": 2,
+        "images": 1,
+        "rejected": {
+          "property_not_supported": 643,
+          "non_best_rank": 110,
+          "qualified_statement": 10,
+          "ambiguous_or_unsupported_value": 1,
+          "no_reference": 1
+        },
+        "shortcomings": [
+          "Fewer than five facts or three distinct properties"
+        ],
+        "generation_5x5": "not evaluated until I03"
+      },
+      "materials": [
+        {
+          "type": "article",
+          "title": "Москва",
+          "url": "https://ru.wikipedia.org/w/index.php?oldid=156647392",
+          "content": "Москва́ (МФА: [mɐˈs̪kvä] ) — столица России, город федерального значения, административный центр Центрального федерального округа и центр Московской области, в состав которой не входит. Мегаполис; крупнейший по численности населения город России и её субъект — 13 274 285 человек (2025), что делает Москву 18-й среди городов мира по численности населения. Центр Московской городской агломерации. Самый крупный город Европы по площади и населению. По данным ООН, является лучшим городом мира по качеству жизни и развитию инфраструктуры.\nАрхеологические данные свидетельствуют о существовании городского поселения в районе будущего Кремля с XI века. История Москвы насчитывает, по меньшей мере, 879 лет: первое письменное упоминание о Москве относится к 1147 году. Москва — историческая столица Великого княжества Московского, Русского царства, Российской империи (в 1728—1732 годах), РСФСР и СССР. Город-герой. В Москве находятся федеральные органы государственной власти России (за исключением Конституционного суда), посольства иностранных государств, штаб-квартиры большинства крупнейших российских коммерческих организаций и общественных объединений.\nРасположена на западе России, на реке Москве в",
+          "metadata": {
+            "page_id": 71,
+            "revision": 156647392,
+            "canonical_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+            "entity_id": "Q649",
+            "format": "plain_text_extract",
+            "truncated": true,
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "fixture_excerpt": true
+          },
+          "license": "CC BY-SA 4.0",
+          "author": "Wikipedia contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Москва — высота над уровнем моря: 156 метр",
+          "url": "https://www.wikidata.org/wiki/Q649#P2044",
+          "content": "Москва — высота над уровнем моря: 156 метр",
+          "metadata": {
+            "root_entity_id": "Q649",
+            "subject_id": "Q649",
+            "subject_label": "Москва",
+            "property_id": "P2044",
+            "property_label": "высота над уровнем моря",
+            "statement_id": "Q649$DE27AE31-DFCB-4424-96D8-1A3044DAC792",
+            "rank": "normal",
+            "datatype": "quantity",
+            "value": {
+              "amount": "+156",
+              "unit": "http://www.wikidata.org/entity/Q11573"
+            },
+            "value_display": "156 метр",
+            "related_entity_ids": [
+              "Q11573"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "9a24f7c0208b05d6be97077d855671d1dfdbc0dd",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "d38375ffe6fe142663ff55cd783aa4df4301d83d",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 48183,
+                          "id": "Q48183"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2583332475,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Москва — участник организации или коллектива: Всемирная федерация туристических городов",
+          "url": "https://www.wikidata.org/wiki/Q649#P463",
+          "content": "Москва — участник организации или коллектива: Всемирная федерация туристических городов",
+          "metadata": {
+            "root_entity_id": "Q649",
+            "subject_id": "Q649",
+            "subject_label": "Москва",
+            "property_id": "P463",
+            "property_label": "участник организации или коллектива",
+            "statement_id": "Q649$53ce79c6-4867-263d-11f8-7b7004c64386",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 67652870,
+              "id": "Q67652870"
+            },
+            "value_display": "Всемирная федерация туристических городов",
+            "related_entity_ids": [
+              "Q67652870"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "4f9eec1247c010f5519914dc46c756c16af6ba20",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "fd30e5bff04bc543990900886672549187037650",
+                      "datavalue": {
+                        "value": "https://cn.wtcf.org.cn/citys/3472-2.html",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ],
+            "entity_revision": 2583332475,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Москва — участник организации или коллектива: Организация городов всемирного наследия",
+          "url": "https://www.wikidata.org/wiki/Q649#P463",
+          "content": "Москва — участник организации или коллектива: Организация городов всемирного наследия",
+          "metadata": {
+            "root_entity_id": "Q649",
+            "subject_id": "Q649",
+            "subject_label": "Москва",
+            "property_id": "P463",
+            "property_label": "участник организации или коллектива",
+            "statement_id": "Q649$B3E9B5FB-8D76-416C-B69C-3DC114CD1F42",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 734958,
+              "id": "Q734958"
+            },
+            "value_display": "Организация городов всемирного наследия",
+            "related_entity_ids": [
+              "Q734958"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "8cde831cbddc1c876529d8ffec6d52c4c3d874ea",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "e6bbec4d4f393333842c6ce50cb226192520bafc",
+                      "datavalue": {
+                        "value": "https://www.ovpm.org/wp-content/uploads/2024/03/liste-villes-en-regle-pour-page-web12-03-2024.pdf",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "8334de9e25d0fadb7848449e794b778e62ca67d0",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2023-12-31T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ],
+                  "P1065": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1065",
+                      "hash": "3dbc2b1d407fca75f89df1193a50b3758e70cd61",
+                      "datavalue": {
+                        "value": "https://web.archive.org/web/20240528143447/https://www.ovpm.org/members/cities/",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P813",
+                  "P1065"
+                ]
+              }
+            ],
+            "entity_revision": 2583332475,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "image",
+          "title": "Saint Basil's Cathedral and the Red Square.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg",
+          "content": null,
+          "metadata": {
+            "root_entity_id": "Q649",
+            "entity_id": "Q649",
+            "statement_id": "Q649$add54a66-4b3f-36dd-fd63-65d55f4d9804",
+            "property_id": "P18",
+            "qualifiers": {},
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg/960px-Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "url": "/media/3ecefe12f4f4135f6f8dfe45746d9cba770e1a599463c2a09ec7f5f56cdac4d0.jpg",
+            "license_url": null,
+            "attribution": "U.S. Department of State — Public domain; https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg",
+            "width": 960,
+            "height": 540,
+            "reported_width": 640,
+            "reported_height": 360,
+            "mime": "image/jpeg",
+            "original_width": 2499,
+            "original_height": 1406,
+            "original_mime": "image/jpeg",
+            "commons_sha1": "5ed02fad29a97f38381dc22cc417491c638a3767",
+            "sha256": "3ecefe12f4f4135f6f8dfe45746d9cba770e1a599463c2a09ec7f5f56cdac4d0"
+          },
+          "license": "Public domain",
+          "author": "U.S. Department of State",
+          "media_path": "3ecefe12f4f4135f6f8dfe45746d9cba770e1a599463c2a09ec7f5f56cdac4d0.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Титаник (фильм, 1997)",
+      "category": "cinema",
+      "page_id": 263587,
+      "entity_id": "Q44578",
+      "source_url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%BA_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1997)",
+      "assessment": {
+        "articles": 1,
+        "usable_facts": 20,
+        "distinct_properties": 5,
+        "images": 0,
+        "rejected": {
+          "property_not_supported": 392,
+          "non_best_rank": 6,
+          "missing_or_invalid_value": 5,
+          "no_reference": 4,
+          "qualified_statement": 44,
+          "entity_without_usable_image": 1
+        },
+        "shortcomings": [
+          "No verified licensed images"
+        ],
+        "generation_5x5": "not evaluated until I03"
+      },
+      "materials": [
+        {
+          "type": "article",
+          "title": "Титаник (фильм, 1997)",
+          "url": "https://ru.wikipedia.org/w/index.php?oldid=156202347",
+          "content": "«Тита́ник» (англ. Titanic) — американский эпический романтический фильм-катастрофа 1997 года режиссёра Джеймса Кэмерона, в котором показана гибель легендарного лайнера «Титаник». Герои фильма, будучи представителями разных социальных слоёв, влюбились друг в друга на борту лайнера, совершавшего свой первый и последний рейс через Атлантический океан в 1912 году. Главные роли исполнили Леонардо Ди Каприо и Кейт Уинслет.\nПремьера фильма в США состоялась 19 декабря 1997 года. Дистрибьютором фильма в Северной Америке выступила компания Paramount Pictures, во всём остальном мире — 20th Century Fox. Бюджет составил 200 млн долларов США — рекордный для своего времени. «Титаник» также установил рекорд кассовый, став первой картиной, преодолевшей рубеж в 1 млрд $, второй — в 2 млрд $, и самым кассовым фильмом за всю историю кинематографа, собрав в оригинальном прокате во всём мире свыше 1,8 миллиарда долларов, и удерживал этот показатель на протяжении 12 лет, пока оно не было побито фильмом того же режиссёра «Аватар». Помимо этого, он возглавлял американский бокс-офис 15 недель, что сделало его вторым фильмом после «Инопланетянина» (1982), который находился на этой позиции дольше всех — 16 не",
+          "metadata": {
+            "page_id": 263587,
+            "revision": 156202347,
+            "canonical_url": "https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D1%82%D0%B0%D0%BD%D0%B8%D0%BA_(%D1%84%D0%B8%D0%BB%D1%8C%D0%BC,_1997)",
+            "entity_id": "Q44578",
+            "format": "plain_text_extract",
+            "truncated": true,
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "fixture_excerpt": true
+          },
+          "license": "CC BY-SA 4.0",
+          "author": "Wikipedia contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — жанр: драматический фильм",
+          "url": "https://www.wikidata.org/wiki/Q44578#P136",
+          "content": "Титаник — жанр: драматический фильм",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P136",
+            "property_label": "жанр",
+            "statement_id": "Q44578$893CA0B5-66A3-4063-9E76-CE205EEF719B",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 130232,
+              "id": "Q130232"
+            },
+            "value_display": "драматический фильм",
+            "related_entity_ids": [
+              "Q130232"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — жанр: романтический фильм",
+          "url": "https://www.wikidata.org/wiki/Q44578#P136",
+          "content": "Титаник — жанр: романтический фильм",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P136",
+            "property_label": "жанр",
+            "statement_id": "Q44578$4F4AABCD-450D-49DA-98F7-122FDBA64DA4",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 1054574,
+              "id": "Q1054574"
+            },
+            "value_display": "романтический фильм",
+            "related_entity_ids": [
+              "Q1054574"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — жанр: флешбэк-фильм",
+          "url": "https://www.wikidata.org/wiki/Q44578#P136",
+          "content": "Титаник — жанр: флешбэк-фильм",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P136",
+            "property_label": "жанр",
+            "statement_id": "Q44578$EC8FAC1C-A177-4783-988D-F47199C4E279",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 21401869,
+              "id": "Q21401869"
+            },
+            "value_display": "флешбэк-фильм",
+            "related_entity_ids": [
+              "Q21401869"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "d4bd87b862b12d99d26e86472d44f26858dee639",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8447,
+                          "id": "Q8447"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Льюис Эбернэти",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Льюис Эбернэти",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$C9165698-ADC0-4B8F-BBE4-DB81B4C71F5A",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 11893776,
+              "id": "Q11893776"
+            },
+            "value_display": "Льюис Эбернэти",
+            "related_entity_ids": [
+              "Q11893776"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Ричард Грэхэм",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Ричард Грэхэм",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$C6FB9DED-970B-44CD-ABBE-052F9CA2E6DC",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3430805,
+              "id": "Q3430805"
+            },
+            "value_display": "Ричард Грэхэм",
+            "related_entity_ids": [
+              "Q3430805"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Джеймс Кэмерон",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Джеймс Кэмерон",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$E23A883C-FBAB-42FF-BFCB-4B3077CC4E43",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 42574,
+              "id": "Q42574"
+            },
+            "value_display": "Джеймс Кэмерон",
+            "related_entity_ids": [
+              "Q42574"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Сет Эдкинс",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Сет Эдкинс",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$2EFA9417-66D7-463A-B34B-4051CE0BDE5D",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 711941,
+              "id": "Q711941"
+            },
+            "value_display": "Сет Эдкинс",
+            "related_entity_ids": [
+              "Q711941"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Тришиа О’Нил",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Тришиа О’Нил",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$9ED96CA0-C63E-40F0-97D9-75F20D98DA73",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 275270,
+              "id": "Q275270"
+            },
+            "value_display": "Тришиа О’Нил",
+            "related_entity_ids": [
+              "Q275270"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Энн Флетчер",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Энн Флетчер",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$BA8A3810-1FE8-41E7-9182-4A97105564BB",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 242557,
+              "id": "Q242557"
+            },
+            "value_display": "Энн Флетчер",
+            "related_entity_ids": [
+              "Q242557"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Дженетт Голдстин",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Дженетт Голдстин",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$87725E0D-8789-4EE6-A1D9-E0BB02280E6E",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 263964,
+              "id": "Q263964"
+            },
+            "value_display": "Дженетт Голдстин",
+            "related_entity_ids": [
+              "Q263964"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Шарлотта Чаттон",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Шарлотта Чаттон",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$4CC85ED9-B2FF-4DAB-8233-84E3283C63B4",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 509442,
+              "id": "Q509442"
+            },
+            "value_display": "Шарлотта Чаттон",
+            "related_entity_ids": [
+              "Q509442"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Грег Эллис",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Грег Эллис",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$8930D733-77F4-4C55-AE62-4DF13ADFC60F",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 1332872,
+              "id": "Q1332872"
+            },
+            "value_display": "Грег Эллис",
+            "related_entity_ids": [
+              "Q1332872"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Барри Деннен",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Барри Деннен",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$5C342C00-715C-4E21-ADC7-7C8FFDBB1E82",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 809029,
+              "id": "Q809029"
+            },
+            "value_display": "Барри Деннен",
+            "related_entity_ids": [
+              "Q809029"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Мартин Лэйн",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Мартин Лэйн",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$A786FAD6-3CC0-4FE0-AEE4-3D0C239B8412",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3295501,
+              "id": "Q3295501"
+            },
+            "value_display": "Мартин Лэйн",
+            "related_entity_ids": [
+              "Q3295501"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Мартин Хьюб",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Мартин Хьюб",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$727E54E4-D025-4984-9802-F34E28CCC11C",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 12035731,
+              "id": "Q12035731"
+            },
+            "value_display": "Мартин Хьюб",
+            "related_entity_ids": [
+              "Q12035731"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "697ebe753b838814bf6eb9bc6d52bbae34d1a790",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "5b1d8822665b93354ad9e43cfd669997cf9bf44e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 3561957,
+                          "id": "Q3561957"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Анатолий Сагалевич",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Анатолий Сагалевич",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$7DB8B7D7-AA48-4CD0-BB9B-70A10B3287B3",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3182047,
+              "id": "Q3182047"
+            },
+            "value_display": "Анатолий Сагалевич",
+            "related_entity_ids": [
+              "Q3182047"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — в ролях: Edward Kamuda",
+          "url": "https://www.wikidata.org/wiki/Q44578#P161",
+          "content": "Титаник — в ролях: Edward Kamuda",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P161",
+            "property_label": "в ролях",
+            "statement_id": "Q44578$38FF62ED-993C-43C7-98DC-19F2CDB278FC",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 16859123,
+              "id": "Q16859123"
+            },
+            "value_display": "Edward Kamuda",
+            "related_entity_ids": [
+              "Q16859123"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 328,
+                          "id": "Q328"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — это частный случай понятия: фильм",
+          "url": "https://www.wikidata.org/wiki/Q44578#P31",
+          "content": "Титаник — это частный случай понятия: фильм",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P31",
+            "property_label": "это частный случай понятия",
+            "statement_id": "Q44578$3887E360-F018-4BDD-8379-6A3DE950325A",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 11424,
+              "id": "Q11424"
+            },
+            "value_display": "фильм",
+            "related_entity_ids": [
+              "Q11424"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "f277c95b38497a4897cbed24ec8b5d4b9572bedc",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "830e2ba6b63e0f2d275b572e494fdff62a833894",
+                      "datavalue": {
+                        "value": "https://www.bbc.com/serbian/lat/svet-56687819",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — язык оригинала фильма или телешоу: английский язык",
+          "url": "https://www.wikidata.org/wiki/Q44578#P364",
+          "content": "Титаник — язык оригинала фильма или телешоу: английский язык",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P364",
+            "property_label": "язык оригинала фильма или телешоу",
+            "statement_id": "Q44578$6D5EF746-E335-4A5E-969C-44078D3AEC6F",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 1860,
+              "id": "Q1860"
+            },
+            "value_display": "английский язык",
+            "related_entity_ids": [
+              "Q1860"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "85286a30892a5d3d6a503e9bd4640de380482b0d",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "2a15af8c2fc90cc03acc19e8f66ea016474af16e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 766705,
+                          "id": "Q766705"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Титаник — страна происхождения: США",
+          "url": "https://www.wikidata.org/wiki/Q44578#P495",
+          "content": "Титаник — страна происхождения: США",
+          "metadata": {
+            "root_entity_id": "Q44578",
+            "subject_id": "Q44578",
+            "subject_label": "Титаник",
+            "property_id": "P495",
+            "property_label": "страна происхождения",
+            "statement_id": "Q44578$5412D4A8-8FB0-4347-A5B7-4A50EEA44409",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 30,
+              "id": "Q30"
+            },
+            "value_display": "США",
+            "related_entity_ids": [
+              "Q30"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "ea45a86ba9dee720eeeb77117fea154d7961944d",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "2eb60b20b1927796b5d99ae136a3a0d6bdccd3b2",
+                      "datavalue": {
+                        "value": "https://www.europeanfilmawards.eu/en_EN/film/titanic.5495",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1065": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1065",
+                      "hash": "31cb57ab9915d425af56658c9b172ae93239574a",
+                      "datavalue": {
+                        "value": "https://web.archive.org/web/20200608210256/https://www.europeanfilmawards.eu/en_EN/film/titanic.5495",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "8107daf06a4066c83dc0db1fc6d3034d1774f97a",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2020-06-08T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1065",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2584014615,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        }
+      ]
+    },
+    {
+      "title": "Эйнштейн, Альберт",
+      "category": "person",
+      "page_id": 8503,
+      "entity_id": "Q937",
+      "source_url": "https://ru.wikipedia.org/wiki/%D0%AD%D0%B9%D0%BD%D1%88%D1%82%D0%B5%D0%B9%D0%BD,_%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82",
+      "assessment": {
+        "articles": 1,
+        "usable_facts": 11,
+        "distinct_properties": 3,
+        "images": 1,
+        "rejected": {
+          "property_not_supported": 631,
+          "qualified_statement": 24,
+          "no_reference": 4,
+          "missing_or_invalid_value": 4
+        },
+        "shortcomings": [],
+        "generation_5x5": "not evaluated until I03"
+      },
+      "materials": [
+        {
+          "type": "article",
+          "title": "Эйнштейн, Альберт",
+          "url": "https://ru.wikipedia.org/w/index.php?oldid=156726809",
+          "content": "Альбе́рт Эйнште́йн (нем. Albert Einstein МФА: , 14 марта 1879, Ульм, королевство Вюртемберг, Германская империя — 18 апреля 1955, Принстон, штат Нью-Джерси, США) — швейцарский, немецкий и американский физик-теоретик и общественный деятель-гуманист, один из основателей современной теоретической физики. Лауреат Нобелевской премии по физике 1921 года. Его теория относительности изменила основания физики, заменив классическую механику и закон всемирного тяготения Ньютона. Персона XX века по версии журнала Time.\nЖил в Германии (1879—1895, 1914—1933), Швейцарии (1895—1914), и с 1933 года до конца жизни — в США. Из Германии с приходом к власти нацистов был вынужден эмигрировать, и после публичного отказа от гражданства Германии (весной 1933 года) 24 марта 1934 года был его лишён. Гражданин США с 1940 года. Почётный доктор около 20 ведущих университетов мира, член многих Академий наук, в том числе иностранный почётный член АН СССР (1926).\nЭйнштейн — автор более 300 научных работ по физике, а также около 150 книг и статей в области философии и истории науки, публицистики и других. Он разработал несколько фундаментальных физических теорий:\n\nСпециальная теория относительности (1905).\nВ её рам",
+          "metadata": {
+            "page_id": 8503,
+            "revision": 156726809,
+            "canonical_url": "https://ru.wikipedia.org/wiki/%D0%AD%D0%B9%D0%BD%D1%88%D1%82%D0%B5%D0%B9%D0%BD,_%D0%90%D0%BB%D1%8C%D0%B1%D0%B5%D1%80%D1%82",
+            "entity_id": "Q937",
+            "format": "plain_text_extract",
+            "truncated": true,
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "fixture_excerpt": true
+          },
+          "license": "CC BY-SA 4.0",
+          "author": "Wikipedia contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — род занятий: философ науки",
+          "url": "https://www.wikidata.org/wiki/Q937#P106",
+          "content": "Альберт Эйнштейн — род занятий: философ науки",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P106",
+            "property_label": "род занятий",
+            "statement_id": "Q937$A7B3AD70-40BE-47D2-B39D-1C8A00014F4C",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 16389557,
+              "id": "Q16389557"
+            },
+            "value_display": "философ науки",
+            "related_entity_ids": [
+              "Q16389557"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "45995935afc338d83b11f4f9ef7edfc31adb160d",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "b949f92475f866250da42294babf8ea294fd253f",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 48952,
+                          "id": "Q48952"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — род занятий: изобретатель",
+          "url": "https://www.wikidata.org/wiki/Q937#P106",
+          "content": "Альберт Эйнштейн — род занятий: изобретатель",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P106",
+            "property_label": "род занятий",
+            "statement_id": "Q937$FB7CA2E9-67D5-474B-BF78-FC78DDD78C88",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 205375,
+              "id": "Q205375"
+            },
+            "value_display": "изобретатель",
+            "related_entity_ids": [
+              "Q205375"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "45995935afc338d83b11f4f9ef7edfc31adb160d",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "b949f92475f866250da42294babf8ea294fd253f",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 48952,
+                          "id": "Q48952"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — род занятий: научный писатель",
+          "url": "https://www.wikidata.org/wiki/Q937#P106",
+          "content": "Альберт Эйнштейн — род занятий: научный писатель",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P106",
+            "property_label": "род занятий",
+            "statement_id": "Q937$FA010268-D5E2-486D-AEAC-2D1542189E95",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 3745071,
+              "id": "Q3745071"
+            },
+            "value_display": "научный писатель",
+            "related_entity_ids": [
+              "Q3745071"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "45995935afc338d83b11f4f9ef7edfc31adb160d",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "b949f92475f866250da42294babf8ea294fd253f",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 48952,
+                          "id": "Q48952"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — род занятий: физик",
+          "url": "https://www.wikidata.org/wiki/Q937#P106",
+          "content": "Альберт Эйнштейн — род занятий: физик",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P106",
+            "property_label": "род занятий",
+            "statement_id": "Q937$CD15AE8D-589B-4A06-B136-D181FE5FCF08",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 169470,
+              "id": "Q169470"
+            },
+            "value_display": "физик",
+            "related_entity_ids": [
+              "Q169470"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "882e20aa6ec8583e887f175409662c481ae5f967",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "aaabf97fd7e7dbcb0129151479a5c9837f762199",
+                      "datavalue": {
+                        "value": "http://www.nytimes.com/1993/11/25/obituaries/zhou-peiyuan-is-dead-educator-scientist-91.html",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "5d9d526cc3efbfb6486b998140ed418c628dc8f7",
+                      "datavalue": {
+                        "value": {
+                          "text": "Zhou Peiyuan Is Dead; Educator-Scientist, 91",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              },
+              {
+                "hash": "4bf52462ff3e53851aff22832d78e07d215e4a78",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9490f4d0268c67488e9e166814c4746c6bb80556",
+                      "datavalue": {
+                        "value": "http://www.nytimes.com/1995/10/23/theater/theater-review-a-fantasy-meeting-of-minds.html",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "e0f7f40f3258bc37082f58d9caaf3828325c6d00",
+                      "datavalue": {
+                        "value": {
+                          "text": "THEATER REVIEW;A Fantasy Meeting of Minds",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              },
+              {
+                "hash": "f8a8ba34c0460203a6d7a13721f7bc6ff7ab1e7f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d1e923075a89220a981d8c2511065b97bcf4dc5c",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 77541206,
+                          "id": "Q77541206"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P7796": [
+                    {
+                      "snaktype": "value",
+                      "property": "P7796",
+                      "hash": "5fefdf51c39eaca5df049f427664bc8332e7a18e",
+                      "datavalue": {
+                        "value": "3852",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "a2c482c4381b8ce33ae32b3998e8ec614fedebb7",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2021-02-13T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P7796",
+                  "P813"
+                ]
+              },
+              {
+                "hash": "580d68f834ec5a65f914f22787b95cafbe37da6a",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d090d15da7d9e694e4007fa21232edb621e67ba3",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 107456632,
+                          "id": "Q107456632"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P6844": [
+                    {
+                      "snaktype": "value",
+                      "property": "P6844",
+                      "hash": "258524b3a122bcf9fa701429899163a06328cd3f",
+                      "datavalue": {
+                        "value": "16734",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "6f8f333cebfac92bb111b2fdd9fcbf7697285918",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2021-04-01T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P6844",
+                  "P813"
+                ]
+              },
+              {
+                "hash": "f3a9490b3d9475ae69597013485656e9b7db1076",
+                "snaks": {
+                  "P227": [
+                    {
+                      "snaktype": "value",
+                      "property": "P227",
+                      "hash": "27ded07d8633b55573ca0c6bde49abccd2ec48c4",
+                      "datavalue": {
+                        "value": "118529579",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "61cfaea163998911779c4b634aba7f200ab3e0d0",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 23833686,
+                          "id": "Q23833686"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "5907b88f77e0d92443251a704778c8facc10b894",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2024-05-03T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P227",
+                  "P248",
+                  "P813"
+                ]
+              },
+              {
+                "hash": "3f0039606e1d80012c0462d3a02c1a496de4768a",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 36578,
+                          "id": "Q36578"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P227": [
+                    {
+                      "snaktype": "value",
+                      "property": "P227",
+                      "hash": "27ded07d8633b55573ca0c6bde49abccd2ec48c4",
+                      "datavalue": {
+                        "value": "118529579",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "207eee837bd6cbcb9596045fd18598dbfd0c5b0a",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2026-04-20T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P227",
+                  "P813"
+                ]
+              },
+              {
+                "hash": "42e8204a02b1c7d927ef38f59ebffa7deaa9a22f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "3c979eda03c2f7d2774921aec8cf62409e72081e",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 18029622,
+                          "id": "Q18029622"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P7842": [
+                    {
+                      "snaktype": "value",
+                      "property": "P7842",
+                      "hash": "7a7d904bb43dbd100cc34317faf0796a9fa76a01",
+                      "datavalue": {
+                        "value": "11782",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "79d3bde9c69b66f4f4f898db618340a4622452a4",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2026-11-13T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P7842",
+                  "P813"
+                ]
+              },
+              {
+                "hash": "8da15a8d2fe354603e3062f6461eac0119f112a6",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "feb50d85f98ce31b4fa9fda26cd9b5433763580f",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 1202222,
+                          "id": "Q1202222"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P7902": [
+                    {
+                      "snaktype": "value",
+                      "property": "P7902",
+                      "hash": "fe035e29e30ab3d0838fbaae13ad7ef3801803c4",
+                      "datavalue": {
+                        "value": "118529579",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "70ee1b8443a4ea2236c69b2b3956601308e2f615",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2026-12-09T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P7902",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — род занятий: философ",
+          "url": "https://www.wikidata.org/wiki/Q937#P106",
+          "content": "Альберт Эйнштейн — род занятий: философ",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P106",
+            "property_label": "род занятий",
+            "statement_id": "Q937$62F61C96-F754-4389-A0BC-8BBC37C4242A",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 4964182,
+              "id": "Q4964182"
+            },
+            "value_display": "философ",
+            "related_entity_ids": [
+              "Q4964182"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "295583eda445db8c7bfbf1052c31bddd605c2dd3",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "7f06900bda1c49aac4fb58adde027653edd3277d",
+                      "datavalue": {
+                        "value": "http://www.tandfonline.com/doi/full/10.1080/13528165.2012.728445",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "178f6d8f0cb1c2c70aefdbeae2089bd0b8f5cac9",
+                      "datavalue": {
+                        "value": {
+                          "text": "The Speed of Broken Light: A meditation on duration and performance by Ted Hiebert",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              },
+              {
+                "hash": "3c89f2157488abb56932903dc33841d609c349b5",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "f246eb0b9290a1b6fa57e326f8e597883a210466",
+                      "datavalue": {
+                        "value": "http://www.tandfonline.com/doi/full/10.1080/09515081003690418",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "f8c44a7b00348374fa90fac59152446dcd4688d0",
+                      "datavalue": {
+                        "value": {
+                          "text": "Neutral monism reconsidered by Erik C. Banks",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              },
+              {
+                "hash": "f8a8ba34c0460203a6d7a13721f7bc6ff7ab1e7f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d1e923075a89220a981d8c2511065b97bcf4dc5c",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 77541206,
+                          "id": "Q77541206"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P7796": [
+                    {
+                      "snaktype": "value",
+                      "property": "P7796",
+                      "hash": "5fefdf51c39eaca5df049f427664bc8332e7a18e",
+                      "datavalue": {
+                        "value": "3852",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "a2c482c4381b8ce33ae32b3998e8ec614fedebb7",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2021-02-13T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P7796",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — род занятий: писатель",
+          "url": "https://www.wikidata.org/wiki/Q937#P106",
+          "content": "Альберт Эйнштейн — род занятий: писатель",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P106",
+            "property_label": "род занятий",
+            "statement_id": "Q937$57118ACC-3565-418C-A41E-8E040C128A78",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 36180,
+              "id": "Q36180"
+            },
+            "value_display": "писатель",
+            "related_entity_ids": [
+              "Q36180"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "1ed012aed4209e865903e17c3207a2cecb68ff53",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "19d31578c18dc15d1f56ef1fac37b57f1bdc9346",
+                      "datavalue": {
+                        "value": "http://www.smh.com.au/news/book-reviews/einstein-his-life-and-universe/2007/06/22/1182019350450.html?page=fullpage",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "2cd5a76b23d5d4f58c65ed3afa0024c5a92b106e",
+                      "datavalue": {
+                        "value": {
+                          "text": "Einstein: his life and universe",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              },
+              {
+                "hash": "656f7be310b8472c5eb76157f1ee9a87c3b0af82",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "2ea879016df54cc1e9a162892ebf5fe28ab21436",
+                      "datavalue": {
+                        "value": "http://bleacherreport.com/articles/2172365-modern-day-einstein-smashes-flaming-golf-ball-sets-pants-on-fire",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "4918c88445c2fc925f48420c6aa18aeded047bf5",
+                      "datavalue": {
+                        "value": {
+                          "text": "Modern-Day Einstein Smashes Flaming Golf Ball, Sets Pants on Fire",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — род занятий: математик",
+          "url": "https://www.wikidata.org/wiki/Q937#P106",
+          "content": "Альберт Эйнштейн — род занятий: математик",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P106",
+            "property_label": "род занятий",
+            "statement_id": "Q937$F1AF73AB-29CA-43CD-BB66-DFDFEB455A32",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 170790,
+              "id": "Q170790"
+            },
+            "value_display": "математик",
+            "related_entity_ids": [
+              "Q170790"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "78decb7c315eace22a050428db522f3e2fd048fa",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "d4f75556c51959cf592206e8c466258d3a4aec1a",
+                      "datavalue": {
+                        "value": "http://www.bbc.co.uk/programmes/b00srz5b/episodes/player",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "cb34e0de9d0526e086a49cdf942394c97078d57e",
+                      "datavalue": {
+                        "value": {
+                          "text": "A brief history of mathematics Episodes",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              },
+              {
+                "hash": "bae9c3191fb74cdd553cf50bfffce63918abb499",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "9a53e6d3259aed43c62f9f1be55fa54c621d2b2f",
+                      "datavalue": {
+                        "value": "http://www.bbc.co.uk/norfolk/kids/science/az_alberteinstein.shtml",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P1476": [
+                    {
+                      "snaktype": "value",
+                      "property": "P1476",
+                      "hash": "b8a0803618c6ad64eb1faf061d93a71f10d28aee",
+                      "datavalue": {
+                        "value": {
+                          "text": "A-Z for Norfolk Science, A:Albert Einstein",
+                          "language": "en"
+                        },
+                        "type": "monolingualtext"
+                      },
+                      "datatype": "monolingualtext"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P1476"
+                ]
+              },
+              {
+                "hash": "f8a8ba34c0460203a6d7a13721f7bc6ff7ab1e7f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d1e923075a89220a981d8c2511065b97bcf4dc5c",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 77541206,
+                          "id": "Q77541206"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P7796": [
+                    {
+                      "snaktype": "value",
+                      "property": "P7796",
+                      "hash": "5fefdf51c39eaca5df049f427664bc8332e7a18e",
+                      "datavalue": {
+                        "value": "3852",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "a2c482c4381b8ce33ae32b3998e8ec614fedebb7",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2021-02-13T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P7796",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — род занятий: пацифист",
+          "url": "https://www.wikidata.org/wiki/Q937#P106",
+          "content": "Альберт Эйнштейн — род занятий: пацифист",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P106",
+            "property_label": "род занятий",
+            "statement_id": "Q937$5D381634-7466-4919-A345-CFBA7A2A5F5B",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 16003550,
+              "id": "Q16003550"
+            },
+            "value_display": "пацифист",
+            "related_entity_ids": [
+              "Q16003550"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "f3a9490b3d9475ae69597013485656e9b7db1076",
+                "snaks": {
+                  "P227": [
+                    {
+                      "snaktype": "value",
+                      "property": "P227",
+                      "hash": "27ded07d8633b55573ca0c6bde49abccd2ec48c4",
+                      "datavalue": {
+                        "value": "118529579",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "61cfaea163998911779c4b634aba7f200ab3e0d0",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 23833686,
+                          "id": "Q23833686"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "5907b88f77e0d92443251a704778c8facc10b894",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2024-05-03T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P227",
+                  "P248",
+                  "P813"
+                ]
+              },
+              {
+                "hash": "3f0039606e1d80012c0462d3a02c1a496de4768a",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "019a50b7de741e0068bde41c9d9955b22a5de47b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 36578,
+                          "id": "Q36578"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P227": [
+                    {
+                      "snaktype": "value",
+                      "property": "P227",
+                      "hash": "27ded07d8633b55573ca0c6bde49abccd2ec48c4",
+                      "datavalue": {
+                        "value": "118529579",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "207eee837bd6cbcb9596045fd18598dbfd0c5b0a",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2026-04-20T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P227",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — это частный случай понятия: человек",
+          "url": "https://www.wikidata.org/wiki/Q937#P31",
+          "content": "Альберт Эйнштейн — это частный случай понятия: человек",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P31",
+            "property_label": "это частный случай понятия",
+            "statement_id": "Q937$ED5C61AE-EA02-4E78-932B-FF21A34714EB",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 5,
+              "id": "Q5"
+            },
+            "value_display": "человек",
+            "related_entity_ids": [
+              "Q5"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "81879642224ecc141500846bdf64e0cc71170210",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "def9f19d84b65167a2a17ce38364d264c16127fc",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 19938912,
+                          "id": "Q19938912"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P268": [
+                    {
+                      "snaktype": "value",
+                      "property": "P268",
+                      "hash": "7502b674b3ce130a850c3ff68487516dcbadd7f2",
+                      "datavalue": {
+                        "value": "119016075",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "d6162a1716489623c6e595e448b17f8dca4fb2e8",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2015-10-10T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P268",
+                  "P813"
+                ]
+              },
+              {
+                "hash": "f8a8ba34c0460203a6d7a13721f7bc6ff7ab1e7f",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "d1e923075a89220a981d8c2511065b97bcf4dc5c",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 77541206,
+                          "id": "Q77541206"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P7796": [
+                    {
+                      "snaktype": "value",
+                      "property": "P7796",
+                      "hash": "5fefdf51c39eaca5df049f427664bc8332e7a18e",
+                      "datavalue": {
+                        "value": "3852",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "a2c482c4381b8ce33ae32b3998e8ec614fedebb7",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2021-02-13T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P7796",
+                  "P813"
+                ]
+              },
+              {
+                "hash": "f3a9490b3d9475ae69597013485656e9b7db1076",
+                "snaks": {
+                  "P227": [
+                    {
+                      "snaktype": "value",
+                      "property": "P227",
+                      "hash": "27ded07d8633b55573ca0c6bde49abccd2ec48c4",
+                      "datavalue": {
+                        "value": "118529579",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "61cfaea163998911779c4b634aba7f200ab3e0d0",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 23833686,
+                          "id": "Q23833686"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "5907b88f77e0d92443251a704778c8facc10b894",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2024-05-03T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P227",
+                  "P248",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — участник организации или коллектива: Бразильская академия наук",
+          "url": "https://www.wikidata.org/wiki/Q937#P463",
+          "content": "Альберт Эйнштейн — участник организации или коллектива: Бразильская академия наук",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P463",
+            "property_label": "участник организации или коллектива",
+            "statement_id": "Q937$2a97ea20-4b54-a2f7-b2aa-682efb715bc2",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 2497232,
+              "id": "Q2497232"
+            },
+            "value_display": "Бразильская академия наук",
+            "related_entity_ids": [
+              "Q2497232"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "d464e419a5ee00253b9661ec7e89452a7d61cacd",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "d88ffed482916dd71e18153005bbb7f7d13a8774",
+                      "datavalue": {
+                        "value": "http://www.dichistoriasaude.coc.fiocruz.br/iah/pt/verbetes/acadbrci.htm",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              },
+              {
+                "hash": "04d0f1ad637a49ef5a735fb07e0839c1c0abaa87",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "e393ad52ebad5e023019c49561a4671fba7b5874",
+                      "datavalue": {
+                        "value": "http://www.abc.org.br/membro/albert-einstein/",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Альберт Эйнштейн — участник организации или коллектива: Международный центр синтеза",
+          "url": "https://www.wikidata.org/wiki/Q937#P463",
+          "content": "Альберт Эйнштейн — участник организации или коллектива: Международный центр синтеза",
+          "metadata": {
+            "root_entity_id": "Q937",
+            "subject_id": "Q937",
+            "subject_label": "Альберт Эйнштейн",
+            "property_id": "P463",
+            "property_label": "участник организации или коллектива",
+            "statement_id": "Q937$fb68e164-4300-788d-b577-2b38bc419789",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 2945826,
+              "id": "Q2945826"
+            },
+            "value_display": "Международный центр синтеза",
+            "related_entity_ids": [
+              "Q2945826"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "d48f0056c5361b7a073bb652f005f015f0ced203",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8447,
+                          "id": "Q8447"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P4656": [
+                    {
+                      "snaktype": "value",
+                      "property": "P4656",
+                      "hash": "8b3dd6b9a964cda31b2ec45c8857686110a135af",
+                      "datavalue": {
+                        "value": "https://fr.wikipedia.org/w/index.php?title=Centre_international_de_synth%C3%A8se&oldid=159820946",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143",
+                  "P4656"
+                ]
+              }
+            ],
+            "entity_revision": 2584058446,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "image",
+          "title": "Albert Einstein Head cleaned.jpg",
+          "url": "https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+          "content": null,
+          "metadata": {
+            "root_entity_id": "Q937",
+            "entity_id": "Q937",
+            "statement_id": "Q937$FA7B8B7C-B29F-4EAD-A9EE-5F11C77E09D0",
+            "property_id": "P18",
+            "qualifiers": {},
+            "image_url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Albert_Einstein_Head_cleaned.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+            "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Albert_Einstein_Head_cleaned.jpg/960px-Albert_Einstein_Head_cleaned.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+            "url": "/media/388f83a8a2d300ae7474c18b6f7df8b7ef126d5b2d9e392d12e5e95a1cdc7a9e.jpg",
+            "license_url": null,
+            "attribution": "Oren Jack Turner — Public domain; https://commons.wikimedia.org/wiki/File:Albert_Einstein_Head_cleaned.jpg",
+            "width": 960,
+            "height": 1188,
+            "reported_width": 640,
+            "reported_height": 792,
+            "mime": "image/jpeg",
+            "original_width": 4530,
+            "original_height": 5607,
+            "original_mime": "image/jpeg",
+            "commons_sha1": "b24ebe645f1de2478e4af29019d7b5a1602080b0",
+            "sha256": "388f83a8a2d300ae7474c18b6f7df8b7ef126d5b2d9e392d12e5e95a1cdc7a9e"
+          },
+          "license": "Public domain",
+          "author": "Oren Jack Turner",
+          "media_path": "388f83a8a2d300ae7474c18b6f7df8b7ef126d5b2d9e392d12e5e95a1cdc7a9e.jpg"
+        }
+      ]
+    },
+    {
+      "title": "Мона Лиза",
+      "category": "culture",
+      "page_id": 34248,
+      "entity_id": "Q12418",
+      "source_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B0_%D0%9B%D0%B8%D0%B7%D0%B0",
+      "assessment": {
+        "articles": 1,
+        "usable_facts": 6,
+        "distinct_properties": 6,
+        "images": 1,
+        "rejected": {
+          "property_not_supported": 161,
+          "non_best_rank": 1,
+          "no_reference": 4,
+          "missing_or_invalid_value": 3,
+          "qualified_statement": 1,
+          "image: Image license URL does not match": 1,
+          "entity_without_usable_image": 1
+        },
+        "shortcomings": [],
+        "generation_5x5": "not evaluated until I03"
+      },
+      "materials": [
+        {
+          "type": "article",
+          "title": "Мона Лиза",
+          "url": "https://ru.wikipedia.org/w/index.php?oldid=156726087",
+          "content": "«Мо́на Ли́за», или «Джоко́нда» (итал. Mona Lisa, La Gioconda, полное название — «Портре́т госпожи́ Ли́зы дель Джоко́ндо», итал. Ritratto di Monna Lisa del Giocondo) — картина Леонардо да Винчи, одно из самых известных произведений живописи. Точная дата написания неизвестна (по некоторым сведениям, написана между 1503 и 1505 годами). Ныне хранится в Лувре. Считается, что на картине изображена Лиза Герардини, супруга флорентийского торговца шёлком Франческо дель Джокондо.\n\n\n== История создания картины ==\nЕщё первые итальянские биографы Леонардо да Винчи писали о месте, которое занимала эта картина в творчестве художника. От работы над «Моной Лизой» Леонардо не уклонялся — как это было со многими другими заказами, а, наоборот, отдавался ей с какой-то страстью. Ей было посвящено всё время, остававшееся у него от работы над «Битвой при Ангиари». Он потратил на него значительное время и, покидая Италию в зрелом возрасте, увёз с собой во Францию в числе некоторых других избранных картин. Да Винчи испытывал особенную привязанность к этому портрету, а также много размышлял во время процесса его создания, в «Трактате о живописи» и в тех заметках о технике живописи, которые не вошли в него, м",
+          "metadata": {
+            "page_id": 34248,
+            "revision": 156726087,
+            "canonical_url": "https://ru.wikipedia.org/wiki/%D0%9C%D0%BE%D0%BD%D0%B0_%D0%9B%D0%B8%D0%B7%D0%B0",
+            "entity_id": "Q12418",
+            "format": "plain_text_extract",
+            "truncated": true,
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "fixture_excerpt": true
+          },
+          "license": "CC BY-SA 4.0",
+          "author": "Wikipedia contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Мона Лиза — жанр: портрет",
+          "url": "https://www.wikidata.org/wiki/Q12418#P136",
+          "content": "Мона Лиза — жанр: портрет",
+          "metadata": {
+            "root_entity_id": "Q12418",
+            "subject_id": "Q12418",
+            "subject_label": "Мона Лиза",
+            "property_id": "P136",
+            "property_label": "жанр",
+            "statement_id": "Q12418$17d2ec7a-4710-b013-1fdd-50e78328b80f",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 134307,
+              "id": "Q134307"
+            },
+            "value_display": "портрет",
+            "related_entity_ids": [
+              "Q134307"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "35563134fb483e8f1cdb862ec460edd16efe962e",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "9f516329332f9ac33d857d2c5e80aa16b649ee5a",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 17299580,
+                          "id": "Q17299580"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P350": [
+                    {
+                      "snaktype": "value",
+                      "property": "P350",
+                      "hash": "ce75586f1e2f6bcd5fea4749ebc3505f342c34db",
+                      "datavalue": {
+                        "value": "302327",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "e59a1eb3d80f2433d1aa8c07dc939fdee0586bfc",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2022-12-24T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P350",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2583787728,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Мона Лиза — высота/рост: 79.4 сантиметр",
+          "url": "https://www.wikidata.org/wiki/Q12418#P2048",
+          "content": "Мона Лиза — высота/рост: 79.4 сантиметр",
+          "metadata": {
+            "root_entity_id": "Q12418",
+            "subject_id": "Q12418",
+            "subject_label": "Мона Лиза",
+            "property_id": "P2048",
+            "property_label": "высота/рост",
+            "statement_id": "Q12418$b4004341-4231-c50f-b70f-b29c0c1e4e20",
+            "rank": "normal",
+            "datatype": "quantity",
+            "value": {
+              "amount": "+79.4",
+              "unit": "http://www.wikidata.org/entity/Q174728"
+            },
+            "value_display": "79.4 сантиметр",
+            "related_entity_ids": [
+              "Q174728"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "ac8dcc690de826cfb759582325e4261901f091a5",
+                "snaks": {
+                  "P9394": [
+                    {
+                      "snaktype": "value",
+                      "property": "P9394",
+                      "hash": "ca7e6abde3fd3e8a9c4df4d8070fbaddf0cd0ed1",
+                      "datavalue": {
+                        "value": "010062370",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "36a9468eaabd35590f412b0b2fd75f497bd4d216",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2022-07-31T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P9394",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2583787728,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Мона Лиза — ширина: 53.4 сантиметр",
+          "url": "https://www.wikidata.org/wiki/Q12418#P2049",
+          "content": "Мона Лиза — ширина: 53.4 сантиметр",
+          "metadata": {
+            "root_entity_id": "Q12418",
+            "subject_id": "Q12418",
+            "subject_label": "Мона Лиза",
+            "property_id": "P2049",
+            "property_label": "ширина",
+            "statement_id": "Q12418$5a9b61a4-423f-05d5-58ad-857cfa0ac5bf",
+            "rank": "normal",
+            "datatype": "quantity",
+            "value": {
+              "amount": "+53.4",
+              "unit": "http://www.wikidata.org/entity/Q174728"
+            },
+            "value_display": "53.4 сантиметр",
+            "related_entity_ids": [
+              "Q174728"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "ac8dcc690de826cfb759582325e4261901f091a5",
+                "snaks": {
+                  "P9394": [
+                    {
+                      "snaktype": "value",
+                      "property": "P9394",
+                      "hash": "ca7e6abde3fd3e8a9c4df4d8070fbaddf0cd0ed1",
+                      "datavalue": {
+                        "value": "010062370",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "36a9468eaabd35590f412b0b2fd75f497bd4d216",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2022-07-31T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P9394",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2583787728,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Мона Лиза — местонахождение: 711-й зал Лувра",
+          "url": "https://www.wikidata.org/wiki/Q12418#P276",
+          "content": "Мона Лиза — местонахождение: 711-й зал Лувра",
+          "metadata": {
+            "root_entity_id": "Q12418",
+            "subject_id": "Q12418",
+            "subject_label": "Мона Лиза",
+            "property_id": "P276",
+            "property_label": "местонахождение",
+            "statement_id": "Q12418$67BBD0F2-0DBE-42A5-9874-ED80A10CC824",
+            "rank": "preferred",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 10292830,
+              "id": "Q10292830"
+            },
+            "value_display": "711-й зал Лувра",
+            "related_entity_ids": [
+              "Q10292830"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "debd170a6984f13ec678274dbaeb4acadcb4020a",
+                "snaks": {
+                  "P854": [
+                    {
+                      "snaktype": "value",
+                      "property": "P854",
+                      "hash": "cd855aaeecc95c7b9085de2c2ad54fac5a6b1ef8",
+                      "datavalue": {
+                        "value": "http://cartelfr.louvre.fr/cartelfr/visite?srv=car_not_frame&idNotice=14153",
+                        "type": "string"
+                      },
+                      "datatype": "url"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "25649f227d831f6ec5a282af33ccfad52a48aece",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2017-09-23T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P854",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2583787728,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "Мона Лиза — страна происхождения: Флорентийская республика",
+          "url": "https://www.wikidata.org/wiki/Q12418#P495",
+          "content": "Мона Лиза — страна происхождения: Флорентийская республика",
+          "metadata": {
+            "root_entity_id": "Q12418",
+            "subject_id": "Q12418",
+            "subject_label": "Мона Лиза",
+            "property_id": "P495",
+            "property_label": "страна происхождения",
+            "statement_id": "Q12418$8d4ab278-46f1-7513-af76-32f4425786a8",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 148540,
+              "id": "Q148540"
+            },
+            "value_display": "Флорентийская республика",
+            "related_entity_ids": [
+              "Q148540"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "c589d00e779708e9d3ba366c108a84a5e77f533e",
+                "snaks": {
+                  "P248": [
+                    {
+                      "snaktype": "value",
+                      "property": "P248",
+                      "hash": "9f516329332f9ac33d857d2c5e80aa16b649ee5a",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 17299580,
+                          "id": "Q17299580"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ],
+                  "P350": [
+                    {
+                      "snaktype": "value",
+                      "property": "P350",
+                      "hash": "ce75586f1e2f6bcd5fea4749ebc3505f342c34db",
+                      "datavalue": {
+                        "value": "302327",
+                        "type": "string"
+                      },
+                      "datatype": "external-id"
+                    }
+                  ],
+                  "P813": [
+                    {
+                      "snaktype": "value",
+                      "property": "P813",
+                      "hash": "8fed83fb795ec56be90b0003d802d97e9045fbff",
+                      "datavalue": {
+                        "value": {
+                          "time": "+2022-08-13T00:00:00Z",
+                          "timezone": 0,
+                          "before": 0,
+                          "after": 0,
+                          "precision": 11,
+                          "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                        },
+                        "type": "time"
+                      },
+                      "datatype": "time"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P350",
+                  "P813"
+                ]
+              }
+            ],
+            "entity_revision": 2583787728,
+            "relation_statement_id": null
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        },
+        {
+          "type": "fact",
+          "title": "711-й зал Лувра — государство: Франция",
+          "url": "https://www.wikidata.org/wiki/Q10292830#P17",
+          "content": "711-й зал Лувра — государство: Франция",
+          "metadata": {
+            "root_entity_id": "Q12418",
+            "subject_id": "Q10292830",
+            "subject_label": "711-й зал Лувра",
+            "property_id": "P17",
+            "property_label": "государство",
+            "statement_id": "Q10292830$9EFCD5AD-6AB8-4E17-84F9-9E9D10309B10",
+            "rank": "normal",
+            "datatype": "wikibase-item",
+            "value": {
+              "entity-type": "item",
+              "numeric-id": 142,
+              "id": "Q142"
+            },
+            "value_display": "Франция",
+            "related_entity_ids": [
+              "Q142"
+            ],
+            "qualifiers": {},
+            "references": [
+              {
+                "hash": "d4bd87b862b12d99d26e86472d44f26858dee639",
+                "snaks": {
+                  "P143": [
+                    {
+                      "snaktype": "value",
+                      "property": "P143",
+                      "hash": "f30cbd35620c4ea6d0633aaf0210a8916130469b",
+                      "datavalue": {
+                        "value": {
+                          "entity-type": "item",
+                          "numeric-id": 8447,
+                          "id": "Q8447"
+                        },
+                        "type": "wikibase-entityid"
+                      },
+                      "datatype": "wikibase-item"
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ],
+            "entity_revision": 2581750203,
+            "relation_statement_id": "Q12418$67BBD0F2-0DBE-42A5-9874-ED80A10CC824"
+          },
+          "license": "CC0",
+          "author": "Wikidata contributors",
+          "media_path": null
+        }
+      ]
+    }
+  ]
+}

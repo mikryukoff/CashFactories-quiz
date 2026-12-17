@@ -1,3 +1,6 @@
+import hashlib
+import json
+
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -15,6 +18,46 @@ class SourceRepository:
 
     async def get_by_id(self, entity_id: int) -> SourceORM | None:
         return await self._session.get(SourceORM, entity_id)
+
+    async def add_versions(
+        self, topic_id: int, sources: list[SourceORM]
+    ) -> list[SourceORM]:
+        """Caller holds the topic row lock for the enclosing transaction."""
+        saved = {
+            row.source_metadata.get("fingerprint"): row
+            for row in await self.list_for_topic(topic_id)
+            if row.source_metadata.get("fingerprint")
+        }
+        result = []
+        for source in sources:
+            if source.topic_id != topic_id:
+                raise ValueError("Source belongs to another topic")
+            document = json.dumps(
+                [
+                    source.type.value,
+                    source.title,
+                    source.url,
+                    source.content,
+                    source.license,
+                    source.author,
+                    source.media_path,
+                    source.source_metadata,
+                ],
+                sort_keys=True,
+                ensure_ascii=False,
+                separators=(",", ":"),
+            )
+            fingerprint = hashlib.sha256(document.encode()).hexdigest()
+            existing = saved.get(fingerprint)
+            if existing is None:
+                source.source_metadata = {
+                    **source.source_metadata,
+                    "fingerprint": fingerprint,
+                }
+                existing = await self.add(source)
+                saved[fingerprint] = existing
+            result.append(existing)
+        return result
 
     async def list_for_topic(self, topic_id: int) -> list[SourceORM]:
         result = await self._session.scalars(
