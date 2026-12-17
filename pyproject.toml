@@ -1,0 +1,65 @@
+[project]
+name = "quiz-factory"
+version = "0.1.0"
+description = "quiz-factory API"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "aiomysql>=0.3.2",
+    "alembic>=1.20.0",
+    "cryptography>=46.0.0",
+    "environs>=14.5.0",
+    "fastapi>=0.128.0",
+    "httpx>=0.28.0",
+    "loguru>=0.7.3",
+    "pydantic>=2.12.5",
+    "python-multipart>=0.0.21",
+    "sqlalchemy>=2.0.45",
+    "uvicorn>=0.40.0",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.13.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["backend/tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that call external services",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "T20", "TID", "S307", "E722"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Path",
+    "backend.app.api.dependencies.require_roles",
+]
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "parents"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"requests".msg = "Use httpx."
+"urllib.request".msg = "Use httpx."
+
+[tool.mypy]
+python_version = "3.13"
+explicit_package_bases = true
+check_untyped_defs = true
+warn_unused_ignores = true
+files = ["backend/app"]

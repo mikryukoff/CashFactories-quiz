@@ -1,0 +1,28 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.sema/
+
+.pytest_cache/
+.mypy_cache/
+.coverage
+.env.*
+!.env.example
+.ruff_cache/
+# Secrets and local data
+.env
+data/logs/
+data/users/
+data/uploads/
+logs/
+*.enc
+# Local IDE / MCP overrides (keep examples in repo)
+.cursor/mcp.json
+.claude/mcp.json

@@ -1,0 +1,14 @@
+.venv/
+.git/
+.env
+data/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.claude/
+.cursor/
+.sema/
+.codex/
+.agents/
