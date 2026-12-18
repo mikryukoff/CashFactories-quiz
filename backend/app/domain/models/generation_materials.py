@@ -1,5 +1,6 @@
 """Provider-independent input snapshots for question generation."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from decimal import Decimal
@@ -87,7 +88,7 @@ class MaterialEvidence:
     excerpt: str
     author: str | None = None
     license: str | None = None
-    references: tuple[dict[str, object], ...] = ()
+    references: tuple[Mapping[str, object], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)
