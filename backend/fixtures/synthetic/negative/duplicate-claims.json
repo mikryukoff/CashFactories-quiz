@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "topic": {
+    "id": "synthetic:duplicate-claims",
+    "root_entity_id": "synthetic:duplicate-claims/entity/arel",
+    "title": "Арель Венн",
+    "description": "Синтетический диагностический набор: duplicate-claims.",
+    "category": "person"
+  },
+  "origin": {
+    "kind": "synthetic",
+    "provider": "fixture",
+    "dataset_id": "synthetic:duplicate-claims",
+    "revision": "r1"
+  },
+  "entities": [
+    {
+      "id": "synthetic:duplicate-claims/entity/arel",
+      "label": "Арель Венн",
+      "entity_type": "person",
+      "aliases": [
+        "А. Венн"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/arel"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/mira",
+      "label": "Мира Сольвен",
+      "entity_type": "person",
+      "aliases": [
+        "М. Сольвен"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/mira"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/daro",
+      "label": "Даро Линн",
+      "entity_type": "person",
+      "aliases": [
+        "Д. Линн"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/daro"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/nela",
+      "label": "Нела Тарис",
+      "entity_type": "person",
+      "aliases": [
+        "Н. Тарис"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/nela"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/selmir",
+      "label": "Сельмир",
+      "entity_type": "city",
+      "aliases": [
+        "Selmir"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/selmir"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/avora",
+      "label": "Авора",
+      "entity_type": "city",
+      "aliases": [
+        "Avora"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/avora"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/tirnel",
+      "label": "Тирнель",
+      "entity_type": "city",
+      "aliases": [
+        "Tirnel"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/tirnel"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/ormis",
+      "label": "Ормис",
+      "entity_type": "city",
+      "aliases": [
+        "Ormis"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/ormis"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/compass",
+      "label": "Лазурный компас",
+      "entity_type": "instrument",
+      "aliases": [
+        "Компас Венна"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/compass"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/map",
+      "label": "Карта семи мысов",
+      "entity_type": "instrument",
+      "aliases": [
+        "Карта мысов"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/map"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/telescope",
+      "label": "Труба северного света",
+      "entity_type": "instrument",
+      "aliases": [
+        "Северная труба"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/telescope"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/sundial",
+      "label": "Солнечный круг",
+      "entity_type": "instrument",
+      "aliases": [
+        "Круг Тарис"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/sundial"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/sextant",
+      "label": "Медный секстант",
+      "entity_type": "instrument",
+      "aliases": [
+        "Секстант Линна"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/sextant"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/atlas",
+      "label": "Атласная академия",
+      "entity_type": "organization",
+      "aliases": [
+        "АА"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/atlas"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/guild",
+      "label": "Союз меридианов",
+      "entity_type": "organization",
+      "aliases": [
+        "СМ"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/guild"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/lumen",
+      "label": "Общество Люмен",
+      "entity_type": "organization",
+      "aliases": [
+        "ОЛ"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/lumen"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/entity/archive",
+      "label": "Архив приливов",
+      "entity_type": "organization",
+      "aliases": [
+        "АП"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/entity/archive"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/birth/1",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/birth",
+      "value": {
+        "kind": "date",
+        "value": "1842-03-08",
+        "precision": "day"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/birth/1"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/birthplace/3",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/birthplace",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:duplicate-claims/entity/selmir"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/birthplace/3"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/mentor/5",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/mentor",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:duplicate-claims/entity/mira"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/mentor/5"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/profession/7",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/profession",
+      "value": {
+        "kind": "text",
+        "text": "картограф"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/profession/7"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/profession/8",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/profession",
+      "value": {
+        "kind": "text",
+        "text": "мастер оптических приборов"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/profession/8"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/created-instrument/15",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/created-instrument",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:duplicate-claims/entity/compass"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/created-instrument/15"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/created-instrument/16",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/created-instrument",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:duplicate-claims/entity/map"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/created-instrument/16"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/created-instrument/17",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/created-instrument",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:duplicate-claims/entity/telescope"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/created-instrument/17"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:duplicate-claims/fact/arel/birth/1-duplicate",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/birth",
+      "value": {
+        "kind": "date",
+        "value": "1842-03-08",
+        "precision": "day"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/fact/arel/birth/1"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    }
+  ],
+  "properties": [
+    {
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/birth",
+      "property_label": "рождение",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/birthplace",
+      "property_label": "место рождения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/mentor",
+      "property_label": "наставник",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/profession",
+      "property_label": "род занятий",
+      "cardinality": "multiple",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "property_id": "synthetic:duplicate-claims/property/created-instrument",
+      "property_label": "созданный прибор",
+      "cardinality": "multiple",
+      "complete": true,
+      "subject_revision": "r1"
+    }
+  ],
+  "images": [
+    {
+      "id": "synthetic:duplicate-claims/image/compass",
+      "entity_id": "synthetic:duplicate-claims/entity/compass",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/image/compass"
+      ],
+      "resource": "bio-compass.png",
+      "sha256": "52c0a382daa91a165bbac558d91aee10d9869aef158453de1e104a32a74acca2",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    },
+    {
+      "id": "synthetic:duplicate-claims/image/map",
+      "entity_id": "synthetic:duplicate-claims/entity/map",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/image/map"
+      ],
+      "resource": "bio-map.png",
+      "sha256": "f93291ba0effe24ef65c2adb139478b61ee55de4a64ee7367e6216395c51f96e",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    },
+    {
+      "id": "synthetic:duplicate-claims/image/telescope",
+      "entity_id": "synthetic:duplicate-claims/entity/telescope",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:duplicate-claims/evidence/image/telescope"
+      ],
+      "resource": "bio-telescope.png",
+      "sha256": "eddc772d2121ab8d487840e4db6c6aec72c3e12d2d2a7e242273b9406824f7a0",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    }
+  ],
+  "pools": [
+    {
+      "id": "synthetic:duplicate-claims/pool/person",
+      "entity_type": "person",
+      "entity_ids": [
+        "synthetic:duplicate-claims/entity/arel",
+        "synthetic:duplicate-claims/entity/mira",
+        "synthetic:duplicate-claims/entity/daro",
+        "synthetic:duplicate-claims/entity/nela"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/pool/city",
+      "entity_type": "city",
+      "entity_ids": [
+        "synthetic:duplicate-claims/entity/selmir",
+        "synthetic:duplicate-claims/entity/avora",
+        "synthetic:duplicate-claims/entity/tirnel",
+        "synthetic:duplicate-claims/entity/ormis"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/pool/instrument",
+      "entity_type": "instrument",
+      "entity_ids": [
+        "synthetic:duplicate-claims/entity/compass",
+        "synthetic:duplicate-claims/entity/map",
+        "synthetic:duplicate-claims/entity/telescope",
+        "synthetic:duplicate-claims/entity/sundial",
+        "synthetic:duplicate-claims/entity/sextant"
+      ]
+    },
+    {
+      "id": "synthetic:duplicate-claims/pool/organization",
+      "entity_type": "organization",
+      "entity_ids": [
+        "synthetic:duplicate-claims/entity/atlas",
+        "synthetic:duplicate-claims/entity/guild",
+        "synthetic:duplicate-claims/entity/lumen",
+        "synthetic:duplicate-claims/entity/archive"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/arel",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/arel",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн (А. Венн). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/mira",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/mira",
+      "subject_id": "synthetic:duplicate-claims/entity/mira",
+      "revision": "r1",
+      "excerpt": "Мира Сольвен (М. Сольвен). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/daro",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/daro",
+      "subject_id": "synthetic:duplicate-claims/entity/daro",
+      "revision": "r1",
+      "excerpt": "Даро Линн (Д. Линн). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/nela",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/nela",
+      "subject_id": "synthetic:duplicate-claims/entity/nela",
+      "revision": "r1",
+      "excerpt": "Нела Тарис (Н. Тарис). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/selmir",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/selmir",
+      "subject_id": "synthetic:duplicate-claims/entity/selmir",
+      "revision": "r1",
+      "excerpt": "Сельмир (Selmir). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/avora",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/avora",
+      "subject_id": "synthetic:duplicate-claims/entity/avora",
+      "revision": "r1",
+      "excerpt": "Авора (Avora). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/tirnel",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/tirnel",
+      "subject_id": "synthetic:duplicate-claims/entity/tirnel",
+      "revision": "r1",
+      "excerpt": "Тирнель (Tirnel). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/ormis",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/ormis",
+      "subject_id": "synthetic:duplicate-claims/entity/ormis",
+      "revision": "r1",
+      "excerpt": "Ормис (Ormis). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/compass",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/compass",
+      "subject_id": "synthetic:duplicate-claims/entity/compass",
+      "revision": "r1",
+      "excerpt": "Лазурный компас (Компас Венна). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/map",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/map",
+      "subject_id": "synthetic:duplicate-claims/entity/map",
+      "revision": "r1",
+      "excerpt": "Карта семи мысов (Карта мысов). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/telescope",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/telescope",
+      "subject_id": "synthetic:duplicate-claims/entity/telescope",
+      "revision": "r1",
+      "excerpt": "Труба северного света (Северная труба). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/sundial",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/sundial",
+      "subject_id": "synthetic:duplicate-claims/entity/sundial",
+      "revision": "r1",
+      "excerpt": "Солнечный круг (Круг Тарис). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/sextant",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/sextant",
+      "subject_id": "synthetic:duplicate-claims/entity/sextant",
+      "revision": "r1",
+      "excerpt": "Медный секстант (Секстант Линна). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/atlas",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/atlas",
+      "subject_id": "synthetic:duplicate-claims/entity/atlas",
+      "revision": "r1",
+      "excerpt": "Атласная академия (АА). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/guild",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/guild",
+      "subject_id": "synthetic:duplicate-claims/entity/guild",
+      "revision": "r1",
+      "excerpt": "Союз меридианов (СМ). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/lumen",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/lumen",
+      "subject_id": "synthetic:duplicate-claims/entity/lumen",
+      "revision": "r1",
+      "excerpt": "Общество Люмен (ОЛ). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/entity/archive",
+      "source_type": "article",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/entity/archive",
+      "subject_id": "synthetic:duplicate-claims/entity/archive",
+      "revision": "r1",
+      "excerpt": "Архив приливов (АП). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/fact/arel/birth/1",
+      "source_type": "fact",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/fact/arel/birth/1",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — рождение: 1842-03-08."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/fact/arel/birthplace/3",
+      "source_type": "fact",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/fact/arel/birthplace/3",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — место рождения: Сельмир."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/fact/arel/mentor/5",
+      "source_type": "fact",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/fact/arel/mentor/5",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — наставник: Мира Сольвен."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/fact/arel/profession/7",
+      "source_type": "fact",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/fact/arel/profession/7",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — род занятий: картограф."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/fact/arel/profession/8",
+      "source_type": "fact",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/fact/arel/profession/8",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — род занятий: мастер оптических приборов."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/fact/arel/created-instrument/15",
+      "source_type": "fact",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/fact/arel/created-instrument/15",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — созданный прибор: Лазурный компас."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/fact/arel/created-instrument/16",
+      "source_type": "fact",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/fact/arel/created-instrument/16",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — созданный прибор: Карта семи мысов."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/fact/arel/created-instrument/17",
+      "source_type": "fact",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/fact/arel/created-instrument/17",
+      "subject_id": "synthetic:duplicate-claims/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — созданный прибор: Труба северного света."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/image/compass",
+      "source_type": "image",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/image/compass",
+      "subject_id": "synthetic:duplicate-claims/entity/compass",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Лазурный компас». Ресурс: bio-compass.png."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/image/map",
+      "source_type": "image",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/image/map",
+      "subject_id": "synthetic:duplicate-claims/entity/map",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Карта семи мысов». Ресурс: bio-map.png."
+    },
+    {
+      "id": "synthetic:duplicate-claims/evidence/image/telescope",
+      "source_type": "image",
+      "locator": "synthetic:duplicate-claims.json#synthetic:duplicate-claims/evidence/image/telescope",
+      "subject_id": "synthetic:duplicate-claims/entity/telescope",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Труба северного света». Ресурс: bio-telescope.png."
+    }
+  ]
+}

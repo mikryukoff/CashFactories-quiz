@@ -1,0 +1,1748 @@
+{
+  "schema_version": 1,
+  "topic": {
+    "id": "synthetic:culture",
+    "root_entity_id": "synthetic:culture/entity/sun",
+    "title": "Солнце над стеклянными холмами",
+    "description": "Вымышленный каталог геометрической живописи и её автора.",
+    "category": "culture"
+  },
+  "origin": {
+    "kind": "synthetic",
+    "provider": "fixture",
+    "dataset_id": "synthetic:culture",
+    "revision": "r1"
+  },
+  "entities": [
+    {
+      "id": "synthetic:culture/entity/sun",
+      "label": "Солнце над стеклянными холмами",
+      "entity_type": "artwork",
+      "aliases": [
+        "Стеклянные холмы"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/sun"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/garden",
+      "label": "Сад пяти кругов",
+      "entity_type": "artwork",
+      "aliases": [
+        "Пять кругов"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/garden"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/river",
+      "label": "Синяя река без берегов",
+      "entity_type": "artwork",
+      "aliases": [
+        "Река без берегов"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/river"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/moon",
+      "label": "Луна над янтарным лесом",
+      "entity_type": "artwork",
+      "aliases": [
+        "Янтарный лес"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/moon"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/wind",
+      "label": "Ветер в белых башнях",
+      "entity_type": "artwork",
+      "aliases": [
+        "Белые башни"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/wind"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/vera",
+      "label": "Вера Номель",
+      "entity_type": "person",
+      "aliases": [
+        "В. Номель"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/vera"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/toma",
+      "label": "Тома Лискар",
+      "entity_type": "person",
+      "aliases": [
+        "Т. Лискар"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/toma"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/reno",
+      "label": "Рено Вальм",
+      "entity_type": "person",
+      "aliases": [
+        "Р. Вальм"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/reno"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/lina",
+      "label": "Лина Арвен",
+      "entity_type": "person",
+      "aliases": [
+        "Л. Арвен"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/lina"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/glass",
+      "label": "Галерея Стекла",
+      "entity_type": "museum",
+      "aliases": [
+        "Стекло"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/glass"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/amber",
+      "label": "Музей Янтарных Форм",
+      "entity_type": "museum",
+      "aliases": [
+        "Янтарные Формы"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/amber"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/circle",
+      "label": "Двор Кругов",
+      "entity_type": "museum",
+      "aliases": [
+        "Круги"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/circle"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/blue",
+      "label": "Дом Синих Линий",
+      "entity_type": "museum",
+      "aliases": [
+        "Синие Линии"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/blue"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/noris",
+      "label": "Норис",
+      "entity_type": "city",
+      "aliases": [
+        "Noris"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/noris"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/belmir",
+      "label": "Бельмир",
+      "entity_type": "city",
+      "aliases": [
+        "Belmir"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/belmir"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/salven",
+      "label": "Сальвен",
+      "entity_type": "city",
+      "aliases": [
+        "Salven"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/salven"
+      ]
+    },
+    {
+      "id": "synthetic:culture/entity/orvel",
+      "label": "Орвель",
+      "entity_type": "city",
+      "aliases": [
+        "Orvel"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/entity/orvel"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "synthetic:culture/fact/sun/creator/1",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/creator",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/vera"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/creator/1"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/created/2",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/created",
+      "value": {
+        "kind": "date",
+        "value": "1924-05-12",
+        "precision": "day"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/created/2"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/genre/3",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/genre",
+      "value": {
+        "kind": "text",
+        "text": "геометрический пейзаж"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/genre/3"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/medium/4",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/medium",
+      "value": {
+        "kind": "text",
+        "text": "темпера на панели"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/medium/4"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/height/5",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/height",
+      "value": {
+        "kind": "quantity",
+        "amount": "80",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/height/5"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/width/6",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/width",
+      "value": {
+        "kind": "quantity",
+        "amount": "120",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/width/6"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/collection/7",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/collection",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/glass"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/collection/7"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/origin-city/8",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/origin-city",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/noris"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/origin-city/8"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/series/9",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/series",
+      "value": {
+        "kind": "text",
+        "text": "Формы тишины"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/series/9"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/palette/10",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/palette",
+      "value": {
+        "kind": "text",
+        "text": "коралловый"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/palette/10"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/palette/11",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/palette",
+      "value": {
+        "kind": "text",
+        "text": "охристый"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/palette/11"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/acquired/12",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/acquired",
+      "value": {
+        "kind": "date",
+        "value": "1931",
+        "precision": "year"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/acquired/12"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/companion/13",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/companion",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/garden"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/companion/13"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/sun/companion/14",
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/companion",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/river"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/sun/companion/14"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/creator/15",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/creator",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/vera"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/creator/15"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/created/16",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/created",
+      "value": {
+        "kind": "date",
+        "value": "1925-09",
+        "precision": "month"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/created/16"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/genre/17",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/genre",
+      "value": {
+        "kind": "text",
+        "text": "абстрактный сад"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/genre/17"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/medium/18",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/medium",
+      "value": {
+        "kind": "text",
+        "text": "гуашь на бумаге"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/medium/18"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/width/19",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/width",
+      "value": {
+        "kind": "quantity",
+        "amount": "44",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/width/19"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/height/20",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/height",
+      "value": {
+        "kind": "quantity",
+        "amount": "32",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/height/20"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/collection/21",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/collection",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/circle"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/collection/21"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/motifs/22",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/motifs",
+      "value": {
+        "kind": "quantity",
+        "amount": "5",
+        "unit": "1"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/motifs/22"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/garden/origin-city/23",
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/origin-city",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/belmir"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/garden/origin-city/23"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/creator/24",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/creator",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/vera"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/creator/24"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/created/25",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/created",
+      "value": {
+        "kind": "date",
+        "value": "1927",
+        "precision": "year"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/created/25"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/genre/26",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/genre",
+      "value": {
+        "kind": "text",
+        "text": "абстрактный речной пейзаж"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/genre/26"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/medium/27",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/medium",
+      "value": {
+        "kind": "text",
+        "text": "масло на холсте"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/medium/27"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/width/28",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/width",
+      "value": {
+        "kind": "quantity",
+        "amount": "96",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/width/28"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/height/29",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/height",
+      "value": {
+        "kind": "quantity",
+        "amount": "65",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/height/29"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/collection/30",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/collection",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/blue"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/collection/30"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/origin-city/31",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/origin-city",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/salven"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/origin-city/31"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/river/acquired/32",
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/acquired",
+      "value": {
+        "kind": "date",
+        "value": "1940",
+        "precision": "year"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/river/acquired/32"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/vera/birth/33",
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/birth",
+      "value": {
+        "kind": "date",
+        "value": "1890-07-14",
+        "precision": "day"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/vera/birth/33"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/vera/birthplace/34",
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/birthplace",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/orvel"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/vera/birthplace/34"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/vera/mentor/35",
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/mentor",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/toma"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/vera/mentor/35"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/vera/profession/36",
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/profession",
+      "value": {
+        "kind": "text",
+        "text": "художник"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/vera/profession/36"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/vera/exhibitions/37",
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/exhibitions",
+      "value": {
+        "kind": "quantity",
+        "amount": "9",
+        "unit": "1"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/vera/exhibitions/37"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/glass/location/38",
+      "subject_id": "synthetic:culture/entity/glass",
+      "property_id": "synthetic:culture/property/location",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/noris"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/glass/location/38"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/glass/founded/39",
+      "subject_id": "synthetic:culture/entity/glass",
+      "property_id": "synthetic:culture/property/founded",
+      "value": {
+        "kind": "date",
+        "value": "1904",
+        "precision": "year"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/glass/founded/39"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/circle/location/40",
+      "subject_id": "synthetic:culture/entity/circle",
+      "property_id": "synthetic:culture/property/location",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/belmir"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/circle/location/40"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:culture/fact/blue/location/41",
+      "subject_id": "synthetic:culture/entity/blue",
+      "property_id": "synthetic:culture/property/location",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:culture/entity/salven"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/fact/blue/location/41"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    }
+  ],
+  "properties": [
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/creator",
+      "property_label": "автор",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/created",
+      "property_label": "дата завершения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/genre",
+      "property_label": "жанр",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/medium",
+      "property_label": "материал",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/height",
+      "property_label": "высота",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/width",
+      "property_label": "ширина",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/collection",
+      "property_label": "коллекция",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/origin-city",
+      "property_label": "город создания",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/series",
+      "property_label": "название серии",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/palette",
+      "property_label": "основной цвет",
+      "cardinality": "multiple",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/acquired",
+      "property_label": "год приобретения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/sun",
+      "property_id": "synthetic:culture/property/companion",
+      "property_label": "связанная работа",
+      "cardinality": "multiple",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/creator",
+      "property_label": "автор",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/created",
+      "property_label": "дата завершения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/genre",
+      "property_label": "жанр",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/medium",
+      "property_label": "материал",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/width",
+      "property_label": "ширина",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/height",
+      "property_label": "высота",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/collection",
+      "property_label": "коллекция",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/motifs",
+      "property_label": "число круговых мотивов",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/garden",
+      "property_id": "synthetic:culture/property/origin-city",
+      "property_label": "город создания",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/creator",
+      "property_label": "автор",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/created",
+      "property_label": "дата завершения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/genre",
+      "property_label": "жанр",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/medium",
+      "property_label": "материал",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/width",
+      "property_label": "ширина",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/height",
+      "property_label": "высота",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/collection",
+      "property_label": "коллекция",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/origin-city",
+      "property_label": "город создания",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/river",
+      "property_id": "synthetic:culture/property/acquired",
+      "property_label": "год приобретения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/birth",
+      "property_label": "рождение",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/birthplace",
+      "property_label": "место рождения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/mentor",
+      "property_label": "наставник",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/profession",
+      "property_label": "род занятий",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/vera",
+      "property_id": "synthetic:culture/property/exhibitions",
+      "property_label": "число персональных выставок",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/glass",
+      "property_id": "synthetic:culture/property/location",
+      "property_label": "город музея",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/glass",
+      "property_id": "synthetic:culture/property/founded",
+      "property_label": "год открытия",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/circle",
+      "property_id": "synthetic:culture/property/location",
+      "property_label": "город музея",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:culture/entity/blue",
+      "property_id": "synthetic:culture/property/location",
+      "property_label": "город музея",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    }
+  ],
+  "images": [
+    {
+      "id": "synthetic:culture/image/sun",
+      "entity_id": "synthetic:culture/entity/sun",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/image/sun"
+      ],
+      "resource": "culture-sun.png",
+      "sha256": "a72f2dbb833b4ced6f07a76fb1a0212e22bd9be5f90580ab2cb6822adc995ec6",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    },
+    {
+      "id": "synthetic:culture/image/garden",
+      "entity_id": "synthetic:culture/entity/garden",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/image/garden"
+      ],
+      "resource": "culture-garden.png",
+      "sha256": "eb1ecfea58ae0fe3c6939d3eeb9c58b70173199ee15ec15aca5f6d5e28a087b0",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    },
+    {
+      "id": "synthetic:culture/image/river",
+      "entity_id": "synthetic:culture/entity/river",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:culture/evidence/image/river"
+      ],
+      "resource": "culture-river.png",
+      "sha256": "605747919af1ef060ed915b456bf4320a29efa2bbffea69b659c6fdfde870cc8",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    }
+  ],
+  "pools": [
+    {
+      "id": "synthetic:culture/pool/artwork",
+      "entity_type": "artwork",
+      "entity_ids": [
+        "synthetic:culture/entity/sun",
+        "synthetic:culture/entity/garden",
+        "synthetic:culture/entity/river",
+        "synthetic:culture/entity/moon",
+        "synthetic:culture/entity/wind"
+      ]
+    },
+    {
+      "id": "synthetic:culture/pool/person",
+      "entity_type": "person",
+      "entity_ids": [
+        "synthetic:culture/entity/vera",
+        "synthetic:culture/entity/toma",
+        "synthetic:culture/entity/reno",
+        "synthetic:culture/entity/lina"
+      ]
+    },
+    {
+      "id": "synthetic:culture/pool/museum",
+      "entity_type": "museum",
+      "entity_ids": [
+        "synthetic:culture/entity/glass",
+        "synthetic:culture/entity/amber",
+        "synthetic:culture/entity/circle",
+        "synthetic:culture/entity/blue"
+      ]
+    },
+    {
+      "id": "synthetic:culture/pool/city",
+      "entity_type": "city",
+      "entity_ids": [
+        "synthetic:culture/entity/noris",
+        "synthetic:culture/entity/belmir",
+        "synthetic:culture/entity/salven",
+        "synthetic:culture/entity/orvel"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "synthetic:culture/evidence/entity/sun",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/sun",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами (Стеклянные холмы). Тип в вымышленном каталоге: artwork."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/garden",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/garden",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов (Пять кругов). Тип в вымышленном каталоге: artwork."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/river",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/river",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов (Река без берегов). Тип в вымышленном каталоге: artwork."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/moon",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/moon",
+      "subject_id": "synthetic:culture/entity/moon",
+      "revision": "r1",
+      "excerpt": "Луна над янтарным лесом (Янтарный лес). Тип в вымышленном каталоге: artwork."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/wind",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/wind",
+      "subject_id": "synthetic:culture/entity/wind",
+      "revision": "r1",
+      "excerpt": "Ветер в белых башнях (Белые башни). Тип в вымышленном каталоге: artwork."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/vera",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/vera",
+      "subject_id": "synthetic:culture/entity/vera",
+      "revision": "r1",
+      "excerpt": "Вера Номель (В. Номель). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/toma",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/toma",
+      "subject_id": "synthetic:culture/entity/toma",
+      "revision": "r1",
+      "excerpt": "Тома Лискар (Т. Лискар). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/reno",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/reno",
+      "subject_id": "synthetic:culture/entity/reno",
+      "revision": "r1",
+      "excerpt": "Рено Вальм (Р. Вальм). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/lina",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/lina",
+      "subject_id": "synthetic:culture/entity/lina",
+      "revision": "r1",
+      "excerpt": "Лина Арвен (Л. Арвен). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/glass",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/glass",
+      "subject_id": "synthetic:culture/entity/glass",
+      "revision": "r1",
+      "excerpt": "Галерея Стекла (Стекло). Тип в вымышленном каталоге: museum."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/amber",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/amber",
+      "subject_id": "synthetic:culture/entity/amber",
+      "revision": "r1",
+      "excerpt": "Музей Янтарных Форм (Янтарные Формы). Тип в вымышленном каталоге: museum."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/circle",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/circle",
+      "subject_id": "synthetic:culture/entity/circle",
+      "revision": "r1",
+      "excerpt": "Двор Кругов (Круги). Тип в вымышленном каталоге: museum."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/blue",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/blue",
+      "subject_id": "synthetic:culture/entity/blue",
+      "revision": "r1",
+      "excerpt": "Дом Синих Линий (Синие Линии). Тип в вымышленном каталоге: museum."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/noris",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/noris",
+      "subject_id": "synthetic:culture/entity/noris",
+      "revision": "r1",
+      "excerpt": "Норис (Noris). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/belmir",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/belmir",
+      "subject_id": "synthetic:culture/entity/belmir",
+      "revision": "r1",
+      "excerpt": "Бельмир (Belmir). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/salven",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/salven",
+      "subject_id": "synthetic:culture/entity/salven",
+      "revision": "r1",
+      "excerpt": "Сальвен (Salven). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:culture/evidence/entity/orvel",
+      "source_type": "article",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/entity/orvel",
+      "subject_id": "synthetic:culture/entity/orvel",
+      "revision": "r1",
+      "excerpt": "Орвель (Orvel). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/creator/1",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/creator/1",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — автор: Вера Номель."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/created/2",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/created/2",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — дата завершения: 1924-05-12."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/genre/3",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/genre/3",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — жанр: геометрический пейзаж."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/medium/4",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/medium/4",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — материал: темпера на панели."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/height/5",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/height/5",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — высота: 80 cm."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/width/6",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/width/6",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — ширина: 120 cm."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/collection/7",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/collection/7",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — коллекция: Галерея Стекла."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/origin-city/8",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/origin-city/8",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — город создания: Норис."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/series/9",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/series/9",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — название серии: Формы тишины."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/palette/10",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/palette/10",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — основной цвет: коралловый."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/palette/11",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/palette/11",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — основной цвет: охристый."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/acquired/12",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/acquired/12",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — год приобретения: 1931."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/companion/13",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/companion/13",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — связанная работа: Сад пяти кругов."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/sun/companion/14",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/sun/companion/14",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Солнце над стеклянными холмами — связанная работа: Синяя река без берегов."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/creator/15",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/creator/15",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — автор: Вера Номель."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/created/16",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/created/16",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — дата завершения: 1925-09."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/genre/17",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/genre/17",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — жанр: абстрактный сад."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/medium/18",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/medium/18",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — материал: гуашь на бумаге."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/width/19",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/width/19",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — ширина: 44 cm."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/height/20",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/height/20",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — высота: 32 cm."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/collection/21",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/collection/21",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — коллекция: Двор Кругов."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/motifs/22",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/motifs/22",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — число круговых мотивов: 5 1."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/garden/origin-city/23",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/garden/origin-city/23",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Сад пяти кругов — город создания: Бельмир."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/creator/24",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/creator/24",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — автор: Вера Номель."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/created/25",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/created/25",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — дата завершения: 1927."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/genre/26",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/genre/26",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — жанр: абстрактный речной пейзаж."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/medium/27",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/medium/27",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — материал: масло на холсте."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/width/28",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/width/28",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — ширина: 96 cm."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/height/29",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/height/29",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — высота: 65 cm."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/collection/30",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/collection/30",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — коллекция: Дом Синих Линий."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/origin-city/31",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/origin-city/31",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — город создания: Сальвен."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/river/acquired/32",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/river/acquired/32",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Синяя река без берегов — год приобретения: 1940."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/vera/birth/33",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/vera/birth/33",
+      "subject_id": "synthetic:culture/entity/vera",
+      "revision": "r1",
+      "excerpt": "Вера Номель — рождение: 1890-07-14."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/vera/birthplace/34",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/vera/birthplace/34",
+      "subject_id": "synthetic:culture/entity/vera",
+      "revision": "r1",
+      "excerpt": "Вера Номель — место рождения: Орвель."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/vera/mentor/35",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/vera/mentor/35",
+      "subject_id": "synthetic:culture/entity/vera",
+      "revision": "r1",
+      "excerpt": "Вера Номель — наставник: Тома Лискар."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/vera/profession/36",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/vera/profession/36",
+      "subject_id": "synthetic:culture/entity/vera",
+      "revision": "r1",
+      "excerpt": "Вера Номель — род занятий: художник."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/vera/exhibitions/37",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/vera/exhibitions/37",
+      "subject_id": "synthetic:culture/entity/vera",
+      "revision": "r1",
+      "excerpt": "Вера Номель — число персональных выставок: 9 1."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/glass/location/38",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/glass/location/38",
+      "subject_id": "synthetic:culture/entity/glass",
+      "revision": "r1",
+      "excerpt": "Галерея Стекла — город музея: Норис."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/glass/founded/39",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/glass/founded/39",
+      "subject_id": "synthetic:culture/entity/glass",
+      "revision": "r1",
+      "excerpt": "Галерея Стекла — год открытия: 1904."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/circle/location/40",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/circle/location/40",
+      "subject_id": "synthetic:culture/entity/circle",
+      "revision": "r1",
+      "excerpt": "Двор Кругов — город музея: Бельмир."
+    },
+    {
+      "id": "synthetic:culture/evidence/fact/blue/location/41",
+      "source_type": "fact",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/fact/blue/location/41",
+      "subject_id": "synthetic:culture/entity/blue",
+      "revision": "r1",
+      "excerpt": "Дом Синих Линий — город музея: Сальвен."
+    },
+    {
+      "id": "synthetic:culture/evidence/image/sun",
+      "source_type": "image",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/image/sun",
+      "subject_id": "synthetic:culture/entity/sun",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Солнце над стеклянными холмами». Ресурс: culture-sun.png."
+    },
+    {
+      "id": "synthetic:culture/evidence/image/garden",
+      "source_type": "image",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/image/garden",
+      "subject_id": "synthetic:culture/entity/garden",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Сад пяти кругов». Ресурс: culture-garden.png."
+    },
+    {
+      "id": "synthetic:culture/evidence/image/river",
+      "source_type": "image",
+      "locator": "synthetic:culture.json#synthetic:culture/evidence/image/river",
+      "subject_id": "synthetic:culture/entity/river",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Синяя река без берегов». Ресурс: culture-river.png."
+    }
+  ]
+}

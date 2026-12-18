@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "topic": {
+    "id": "synthetic:no-images",
+    "root_entity_id": "synthetic:no-images/entity/arel",
+    "title": "Арель Венн",
+    "description": "Синтетический диагностический набор: no-images.",
+    "category": "person"
+  },
+  "origin": {
+    "kind": "synthetic",
+    "provider": "fixture",
+    "dataset_id": "synthetic:no-images",
+    "revision": "r1"
+  },
+  "entities": [
+    {
+      "id": "synthetic:no-images/entity/arel",
+      "label": "Арель Венн",
+      "entity_type": "person",
+      "aliases": [
+        "А. Венн"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/arel"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/mira",
+      "label": "Мира Сольвен",
+      "entity_type": "person",
+      "aliases": [
+        "М. Сольвен"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/mira"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/daro",
+      "label": "Даро Линн",
+      "entity_type": "person",
+      "aliases": [
+        "Д. Линн"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/daro"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/nela",
+      "label": "Нела Тарис",
+      "entity_type": "person",
+      "aliases": [
+        "Н. Тарис"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/nela"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/selmir",
+      "label": "Сельмир",
+      "entity_type": "city",
+      "aliases": [
+        "Selmir"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/selmir"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/avora",
+      "label": "Авора",
+      "entity_type": "city",
+      "aliases": [
+        "Avora"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/avora"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/tirnel",
+      "label": "Тирнель",
+      "entity_type": "city",
+      "aliases": [
+        "Tirnel"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/tirnel"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/ormis",
+      "label": "Ормис",
+      "entity_type": "city",
+      "aliases": [
+        "Ormis"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/ormis"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/compass",
+      "label": "Лазурный компас",
+      "entity_type": "instrument",
+      "aliases": [
+        "Компас Венна"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/compass"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/map",
+      "label": "Карта семи мысов",
+      "entity_type": "instrument",
+      "aliases": [
+        "Карта мысов"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/map"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/telescope",
+      "label": "Труба северного света",
+      "entity_type": "instrument",
+      "aliases": [
+        "Северная труба"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/telescope"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/sundial",
+      "label": "Солнечный круг",
+      "entity_type": "instrument",
+      "aliases": [
+        "Круг Тарис"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/sundial"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/sextant",
+      "label": "Медный секстант",
+      "entity_type": "instrument",
+      "aliases": [
+        "Секстант Линна"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/sextant"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/atlas",
+      "label": "Атласная академия",
+      "entity_type": "organization",
+      "aliases": [
+        "АА"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/atlas"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/guild",
+      "label": "Союз меридианов",
+      "entity_type": "organization",
+      "aliases": [
+        "СМ"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/guild"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/lumen",
+      "label": "Общество Люмен",
+      "entity_type": "organization",
+      "aliases": [
+        "ОЛ"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/lumen"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/entity/archive",
+      "label": "Архив приливов",
+      "entity_type": "organization",
+      "aliases": [
+        "АП"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/entity/archive"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "synthetic:no-images/fact/arel/birth/1",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/birth",
+      "value": {
+        "kind": "date",
+        "value": "1842-03-08",
+        "precision": "day"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/fact/arel/birth/1"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:no-images/fact/arel/birthplace/3",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/birthplace",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:no-images/entity/selmir"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/fact/arel/birthplace/3"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:no-images/fact/arel/mentor/5",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/mentor",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:no-images/entity/mira"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/fact/arel/mentor/5"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:no-images/fact/arel/profession/7",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/profession",
+      "value": {
+        "kind": "text",
+        "text": "картограф"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/fact/arel/profession/7"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:no-images/fact/arel/profession/8",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/profession",
+      "value": {
+        "kind": "text",
+        "text": "мастер оптических приборов"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/fact/arel/profession/8"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:no-images/fact/arel/created-instrument/15",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/created-instrument",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:no-images/entity/compass"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/fact/arel/created-instrument/15"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:no-images/fact/arel/created-instrument/16",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/created-instrument",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:no-images/entity/map"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/fact/arel/created-instrument/16"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:no-images/fact/arel/created-instrument/17",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/created-instrument",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:no-images/entity/telescope"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:no-images/evidence/fact/arel/created-instrument/17"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    }
+  ],
+  "properties": [
+    {
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/birth",
+      "property_label": "рождение",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/birthplace",
+      "property_label": "место рождения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/mentor",
+      "property_label": "наставник",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/profession",
+      "property_label": "род занятий",
+      "cardinality": "multiple",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:no-images/entity/arel",
+      "property_id": "synthetic:no-images/property/created-instrument",
+      "property_label": "созданный прибор",
+      "cardinality": "multiple",
+      "complete": true,
+      "subject_revision": "r1"
+    }
+  ],
+  "images": [],
+  "pools": [
+    {
+      "id": "synthetic:no-images/pool/person",
+      "entity_type": "person",
+      "entity_ids": [
+        "synthetic:no-images/entity/arel",
+        "synthetic:no-images/entity/mira",
+        "synthetic:no-images/entity/daro",
+        "synthetic:no-images/entity/nela"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/pool/city",
+      "entity_type": "city",
+      "entity_ids": [
+        "synthetic:no-images/entity/selmir",
+        "synthetic:no-images/entity/avora",
+        "synthetic:no-images/entity/tirnel",
+        "synthetic:no-images/entity/ormis"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/pool/instrument",
+      "entity_type": "instrument",
+      "entity_ids": [
+        "synthetic:no-images/entity/compass",
+        "synthetic:no-images/entity/map",
+        "synthetic:no-images/entity/telescope",
+        "synthetic:no-images/entity/sundial",
+        "synthetic:no-images/entity/sextant"
+      ]
+    },
+    {
+      "id": "synthetic:no-images/pool/organization",
+      "entity_type": "organization",
+      "entity_ids": [
+        "synthetic:no-images/entity/atlas",
+        "synthetic:no-images/entity/guild",
+        "synthetic:no-images/entity/lumen",
+        "synthetic:no-images/entity/archive"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "synthetic:no-images/evidence/entity/arel",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/arel",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн (А. Венн). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/mira",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/mira",
+      "subject_id": "synthetic:no-images/entity/mira",
+      "revision": "r1",
+      "excerpt": "Мира Сольвен (М. Сольвен). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/daro",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/daro",
+      "subject_id": "synthetic:no-images/entity/daro",
+      "revision": "r1",
+      "excerpt": "Даро Линн (Д. Линн). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/nela",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/nela",
+      "subject_id": "synthetic:no-images/entity/nela",
+      "revision": "r1",
+      "excerpt": "Нела Тарис (Н. Тарис). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/selmir",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/selmir",
+      "subject_id": "synthetic:no-images/entity/selmir",
+      "revision": "r1",
+      "excerpt": "Сельмир (Selmir). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/avora",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/avora",
+      "subject_id": "synthetic:no-images/entity/avora",
+      "revision": "r1",
+      "excerpt": "Авора (Avora). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/tirnel",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/tirnel",
+      "subject_id": "synthetic:no-images/entity/tirnel",
+      "revision": "r1",
+      "excerpt": "Тирнель (Tirnel). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/ormis",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/ormis",
+      "subject_id": "synthetic:no-images/entity/ormis",
+      "revision": "r1",
+      "excerpt": "Ормис (Ormis). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/compass",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/compass",
+      "subject_id": "synthetic:no-images/entity/compass",
+      "revision": "r1",
+      "excerpt": "Лазурный компас (Компас Венна). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/map",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/map",
+      "subject_id": "synthetic:no-images/entity/map",
+      "revision": "r1",
+      "excerpt": "Карта семи мысов (Карта мысов). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/telescope",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/telescope",
+      "subject_id": "synthetic:no-images/entity/telescope",
+      "revision": "r1",
+      "excerpt": "Труба северного света (Северная труба). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/sundial",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/sundial",
+      "subject_id": "synthetic:no-images/entity/sundial",
+      "revision": "r1",
+      "excerpt": "Солнечный круг (Круг Тарис). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/sextant",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/sextant",
+      "subject_id": "synthetic:no-images/entity/sextant",
+      "revision": "r1",
+      "excerpt": "Медный секстант (Секстант Линна). Тип в вымышленном каталоге: instrument."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/atlas",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/atlas",
+      "subject_id": "synthetic:no-images/entity/atlas",
+      "revision": "r1",
+      "excerpt": "Атласная академия (АА). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/guild",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/guild",
+      "subject_id": "synthetic:no-images/entity/guild",
+      "revision": "r1",
+      "excerpt": "Союз меридианов (СМ). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/lumen",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/lumen",
+      "subject_id": "synthetic:no-images/entity/lumen",
+      "revision": "r1",
+      "excerpt": "Общество Люмен (ОЛ). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:no-images/evidence/entity/archive",
+      "source_type": "article",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/entity/archive",
+      "subject_id": "synthetic:no-images/entity/archive",
+      "revision": "r1",
+      "excerpt": "Архив приливов (АП). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:no-images/evidence/fact/arel/birth/1",
+      "source_type": "fact",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/fact/arel/birth/1",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — рождение: 1842-03-08."
+    },
+    {
+      "id": "synthetic:no-images/evidence/fact/arel/birthplace/3",
+      "source_type": "fact",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/fact/arel/birthplace/3",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — место рождения: Сельмир."
+    },
+    {
+      "id": "synthetic:no-images/evidence/fact/arel/mentor/5",
+      "source_type": "fact",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/fact/arel/mentor/5",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — наставник: Мира Сольвен."
+    },
+    {
+      "id": "synthetic:no-images/evidence/fact/arel/profession/7",
+      "source_type": "fact",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/fact/arel/profession/7",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — род занятий: картограф."
+    },
+    {
+      "id": "synthetic:no-images/evidence/fact/arel/profession/8",
+      "source_type": "fact",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/fact/arel/profession/8",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — род занятий: мастер оптических приборов."
+    },
+    {
+      "id": "synthetic:no-images/evidence/fact/arel/created-instrument/15",
+      "source_type": "fact",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/fact/arel/created-instrument/15",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — созданный прибор: Лазурный компас."
+    },
+    {
+      "id": "synthetic:no-images/evidence/fact/arel/created-instrument/16",
+      "source_type": "fact",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/fact/arel/created-instrument/16",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — созданный прибор: Карта семи мысов."
+    },
+    {
+      "id": "synthetic:no-images/evidence/fact/arel/created-instrument/17",
+      "source_type": "fact",
+      "locator": "synthetic:no-images.json#synthetic:no-images/evidence/fact/arel/created-instrument/17",
+      "subject_id": "synthetic:no-images/entity/arel",
+      "revision": "r1",
+      "excerpt": "Арель Венн — созданный прибор: Труба северного света."
+    }
+  ]
+}

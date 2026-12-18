@@ -8,6 +8,9 @@
 [схему БД](docs/database.md), [спецификацию](docs/SPECIFICATION.md)
 и [правила](AGENTS.md). Настройка источников и demo-набор описаны в
 [документации Wikimedia](docs/wikimedia.md).
+Контракт поставщика и автономные синтетические материалы для разработки
+генератора описаны в [materials_provider.md](docs/materials_provider.md).
+Расширение реальных данных запланировано в [I08R](docs/REAL_DATA_BACKLOG.md).
 
 ## Локальный запуск
 

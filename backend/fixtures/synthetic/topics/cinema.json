@@ -1,0 +1,1920 @@
+{
+  "schema_version": 1,
+  "topic": {
+    "id": "synthetic:cinema",
+    "root_entity_id": "synthetic:cinema/entity/film",
+    "title": "Кинофильм «Огни над Орвелем»",
+    "description": "Вымышленный фильм, съёмочная группа и реквизит.",
+    "category": "cinema"
+  },
+  "origin": {
+    "kind": "synthetic",
+    "provider": "fixture",
+    "dataset_id": "synthetic:cinema",
+    "revision": "r1"
+  },
+  "entities": [
+    {
+      "id": "synthetic:cinema/entity/film",
+      "label": "Кинофильм «Огни над Орвелем»",
+      "entity_type": "film",
+      "aliases": [
+        "Огни над Орвелем"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/film"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/prequel",
+      "label": "Кинофильм «Письма из Нориса»",
+      "entity_type": "film",
+      "aliases": [
+        "Письма из Нориса"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/prequel"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/sequel",
+      "label": "Кинофильм «Тихий причал»",
+      "entity_type": "film",
+      "aliases": [
+        "Тихий причал"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/sequel"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/otherfilm",
+      "label": "Кинофильм «Снежный меридиан»",
+      "entity_type": "film",
+      "aliases": [
+        "Снежный меридиан"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/otherfilm"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/ida",
+      "label": "Ида Мерн",
+      "entity_type": "person",
+      "aliases": [
+        "И. Мерн"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/ida"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/olaf",
+      "label": "Олаф Сейр",
+      "entity_type": "person",
+      "aliases": [
+        "О. Сейр"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/olaf"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/sava",
+      "label": "Сава Эрнель",
+      "entity_type": "person",
+      "aliases": [
+        "С. Эрнель"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/sava"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/rima",
+      "label": "Рима Дель",
+      "entity_type": "person",
+      "aliases": [
+        "Р. Дель"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/rima"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/tess",
+      "label": "Тесс Альмор",
+      "entity_type": "person",
+      "aliases": [
+        "Т. Альмор"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/tess"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/ludo",
+      "label": "Лудо Вирен",
+      "entity_type": "person",
+      "aliases": [
+        "Л. Вирен"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/ludo"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/lantern",
+      "label": "Рубиновый фонарь",
+      "entity_type": "prop",
+      "aliases": [
+        "Фонарь Орвеля"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/lantern"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/mask",
+      "label": "Маска сумерек",
+      "entity_type": "prop",
+      "aliases": [
+        "Сумеречная маска"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/mask"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/key",
+      "label": "Ключ из башни",
+      "entity_type": "prop",
+      "aliases": [
+        "Башенный ключ"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/key"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/ring",
+      "label": "Перстень ветра",
+      "entity_type": "prop",
+      "aliases": [
+        "Кольцо ветра"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/ring"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/book",
+      "label": "Путевой блокнот",
+      "entity_type": "prop",
+      "aliases": [
+        "Блокнот Иды"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/book"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/orvel",
+      "label": "Орвель",
+      "entity_type": "city",
+      "aliases": [
+        "Orvel"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/orvel"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/noris",
+      "label": "Норис",
+      "entity_type": "city",
+      "aliases": [
+        "Noris"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/noris"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/miren",
+      "label": "Мирен",
+      "entity_type": "city",
+      "aliases": [
+        "Miren"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/miren"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/salven",
+      "label": "Сальвен",
+      "entity_type": "city",
+      "aliases": [
+        "Salven"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/salven"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/studio",
+      "label": "Студия Лазурный Кадр",
+      "entity_type": "organization",
+      "aliases": [
+        "Лазурный Кадр"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/studio"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/museum",
+      "label": "Музей кино Орвеля",
+      "entity_type": "organization",
+      "aliases": [
+        "МКO"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/museum"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/atelier",
+      "label": "Мастерская Линия",
+      "entity_type": "organization",
+      "aliases": [
+        "Линия"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/atelier"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/entity/archive",
+      "label": "Архив Северного Экрана",
+      "entity_type": "organization",
+      "aliases": [
+        "АСЭ"
+      ],
+      "revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/entity/archive"
+      ]
+    }
+  ],
+  "facts": [
+    {
+      "id": "synthetic:cinema/fact/film/director/1",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/director",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/ida"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/director/1"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/writer/2",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/writer",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/olaf"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/writer/2"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/composer/3",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/composer",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/sava"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/composer/3"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/producer/4",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/producer",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/ludo"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/producer/4"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/cast/5",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/cast",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/rima"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/cast/5"
+      ],
+      "qualifiers": [
+        {
+          "property_id": "synthetic:cinema/property/role",
+          "value": {
+            "kind": "text",
+            "text": "Ночная смотрительница"
+          }
+        }
+      ],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/cast/6",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/cast",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/tess"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/cast/6"
+      ],
+      "qualifiers": [
+        {
+          "property_id": "synthetic:cinema/property/role",
+          "value": {
+            "kind": "text",
+            "text": "Хранитель башни"
+          }
+        }
+      ],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/release/7",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/release",
+      "value": {
+        "kind": "date",
+        "value": "1986-10-03",
+        "precision": "day"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/release/7"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/duration/8",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/duration",
+      "value": {
+        "kind": "quantity",
+        "amount": "104",
+        "unit": "min"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/duration/8"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/genre/9",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/genre",
+      "value": {
+        "kind": "text",
+        "text": "приключенческая драма"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/genre/9"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/filming-city/10",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/filming-city",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/orvel"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/filming-city/10"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/studio/11",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/studio",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/studio"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/studio/11"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/previous/12",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/previous",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/prequel"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/previous/12"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/next/13",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/next",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/sequel"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/next/13"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/budget/14",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/budget",
+      "value": {
+        "kind": "quantity",
+        "amount": "240000",
+        "unit": "fictional-credit"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/budget/14"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/scenes/15",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/scenes",
+      "value": {
+        "kind": "quantity",
+        "amount": "46",
+        "unit": "1"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/scenes/15"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/prop/16",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/prop",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/lantern"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/prop/16"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/prop/17",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/prop",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/mask"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/prop/17"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/film/prop/18",
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/prop",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/key"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/film/prop/18"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/lantern/maker/19",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/maker",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/atelier"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/lantern/maker/19"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/lantern/material/20",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/material",
+      "value": {
+        "kind": "text",
+        "text": "крашеная жесть"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/lantern/material/20"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/lantern/height/21",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/height",
+      "value": {
+        "kind": "quantity",
+        "amount": "27",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/lantern/height/21"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/lantern/mass/22",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/mass",
+      "value": {
+        "kind": "quantity",
+        "amount": "680",
+        "unit": "g"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/lantern/mass/22"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/lantern/scene/23",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/scene",
+      "value": {
+        "kind": "quantity",
+        "amount": "3",
+        "unit": "1"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/lantern/scene/23"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/lantern/collection/24",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/collection",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/museum"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/lantern/collection/24"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/mask/maker/25",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/maker",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/atelier"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/mask/maker/25"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/mask/material/26",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/material",
+      "value": {
+        "kind": "text",
+        "text": "папье-маше"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/mask/material/26"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/mask/width/27",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/width",
+      "value": {
+        "kind": "quantity",
+        "amount": "22",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/mask/width/27"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/mask/height/28",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/height",
+      "value": {
+        "kind": "quantity",
+        "amount": "17",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/mask/height/28"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/mask/scene/29",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/scene",
+      "value": {
+        "kind": "quantity",
+        "amount": "12",
+        "unit": "1"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/mask/scene/29"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/mask/collection/30",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/collection",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/archive"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/mask/collection/30"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/key/maker/31",
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/maker",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/atelier"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/key/maker/31"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/key/material/32",
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/material",
+      "value": {
+        "kind": "text",
+        "text": "дерево с покрытием"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/key/material/32"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/key/length/33",
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/length",
+      "value": {
+        "kind": "quantity",
+        "amount": "19",
+        "unit": "cm"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/key/length/33"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/key/mass/34",
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/mass",
+      "value": {
+        "kind": "quantity",
+        "amount": "85",
+        "unit": "g"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/key/mass/34"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/key/scene/35",
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/scene",
+      "value": {
+        "kind": "quantity",
+        "amount": "28",
+        "unit": "1"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/key/scene/35"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/key/collection/36",
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/collection",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/museum"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/key/collection/36"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/ida/birth/37",
+      "subject_id": "synthetic:cinema/entity/ida",
+      "property_id": "synthetic:cinema/property/birth",
+      "value": {
+        "kind": "date",
+        "value": "1952",
+        "precision": "year"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/ida/birth/37"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/ida/birthplace/38",
+      "subject_id": "synthetic:cinema/entity/ida",
+      "property_id": "synthetic:cinema/property/birthplace",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/miren"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/ida/birthplace/38"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/prequel/release/39",
+      "subject_id": "synthetic:cinema/entity/prequel",
+      "property_id": "synthetic:cinema/property/release",
+      "value": {
+        "kind": "date",
+        "value": "1982-04-20",
+        "precision": "day"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/prequel/release/39"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/sequel/release/40",
+      "subject_id": "synthetic:cinema/entity/sequel",
+      "property_id": "synthetic:cinema/property/release",
+      "value": {
+        "kind": "date",
+        "value": "1989-11-17",
+        "precision": "day"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/sequel/release/40"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/studio/location/41",
+      "subject_id": "synthetic:cinema/entity/studio",
+      "property_id": "synthetic:cinema/property/location",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/noris"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/studio/location/41"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    },
+    {
+      "id": "synthetic:cinema/fact/museum/location/42",
+      "subject_id": "synthetic:cinema/entity/museum",
+      "property_id": "synthetic:cinema/property/location",
+      "value": {
+        "kind": "entity",
+        "entity_id": "synthetic:cinema/entity/orvel"
+      },
+      "subject_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/fact/museum/location/42"
+      ],
+      "qualifiers": [],
+      "rank": "normal"
+    }
+  ],
+  "properties": [
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/director",
+      "property_label": "режиссёр",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/writer",
+      "property_label": "автор сценария",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/composer",
+      "property_label": "композитор",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/producer",
+      "property_label": "продюсер",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/cast",
+      "property_label": "исполнитель роли",
+      "cardinality": "multiple",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/release",
+      "property_label": "премьера",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/duration",
+      "property_label": "длительность",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/genre",
+      "property_label": "жанр",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/filming-city",
+      "property_label": "город съёмки",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/studio",
+      "property_label": "студия",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/previous",
+      "property_label": "предыдущая часть",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/next",
+      "property_label": "следующая часть",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/budget",
+      "property_label": "бюджет",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/scenes",
+      "property_label": "число сцен",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/film",
+      "property_id": "synthetic:cinema/property/prop",
+      "property_label": "предмет реквизита",
+      "cardinality": "multiple",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/maker",
+      "property_label": "создатель реквизита",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/material",
+      "property_label": "материал",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/height",
+      "property_label": "высота",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/mass",
+      "property_label": "масса",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/scene",
+      "property_label": "сцена первого появления",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "property_id": "synthetic:cinema/property/collection",
+      "property_label": "место хранения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/maker",
+      "property_label": "создатель реквизита",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/material",
+      "property_label": "материал",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/width",
+      "property_label": "ширина",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/height",
+      "property_label": "высота",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/scene",
+      "property_label": "сцена первого появления",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/mask",
+      "property_id": "synthetic:cinema/property/collection",
+      "property_label": "место хранения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/maker",
+      "property_label": "создатель реквизита",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/material",
+      "property_label": "материал",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/length",
+      "property_label": "длина",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/mass",
+      "property_label": "масса",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/scene",
+      "property_label": "сцена первого появления",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/key",
+      "property_id": "synthetic:cinema/property/collection",
+      "property_label": "место хранения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/ida",
+      "property_id": "synthetic:cinema/property/birth",
+      "property_label": "рождение",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/ida",
+      "property_id": "synthetic:cinema/property/birthplace",
+      "property_label": "место рождения",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/prequel",
+      "property_id": "synthetic:cinema/property/release",
+      "property_label": "премьера",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/sequel",
+      "property_id": "synthetic:cinema/property/release",
+      "property_label": "премьера",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/studio",
+      "property_id": "synthetic:cinema/property/location",
+      "property_label": "город студии",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    },
+    {
+      "subject_id": "synthetic:cinema/entity/museum",
+      "property_id": "synthetic:cinema/property/location",
+      "property_label": "город музея",
+      "cardinality": "single",
+      "complete": true,
+      "subject_revision": "r1"
+    }
+  ],
+  "images": [
+    {
+      "id": "synthetic:cinema/image/lantern",
+      "entity_id": "synthetic:cinema/entity/lantern",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/image/lantern"
+      ],
+      "resource": "cinema-lantern.png",
+      "sha256": "e062358d186a8be4135b7cf47edb5299eac24e7b1659e63ce21a6e2eba782dd7",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    },
+    {
+      "id": "synthetic:cinema/image/mask",
+      "entity_id": "synthetic:cinema/entity/mask",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/image/mask"
+      ],
+      "resource": "cinema-mask.png",
+      "sha256": "3593b9e3e1a9c2a950d7fad762920eb90fa4e1019fe80806743c48f11d955fa9",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    },
+    {
+      "id": "synthetic:cinema/image/key",
+      "entity_id": "synthetic:cinema/entity/key",
+      "entity_revision": "r1",
+      "evidence_ids": [
+        "synthetic:cinema/evidence/image/key"
+      ],
+      "resource": "cinema-key.png",
+      "sha256": "dd7cd4a0e72caef0b111bdc234be9b5ad37e5a7c8eb499563b709105850f673f",
+      "mime": "image/png",
+      "width": 320,
+      "height": 240,
+      "license": "CC0 1.0",
+      "author": "QuizFactory synthetic fixtures"
+    }
+  ],
+  "pools": [
+    {
+      "id": "synthetic:cinema/pool/film",
+      "entity_type": "film",
+      "entity_ids": [
+        "synthetic:cinema/entity/film",
+        "synthetic:cinema/entity/prequel",
+        "synthetic:cinema/entity/sequel",
+        "synthetic:cinema/entity/otherfilm"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/pool/person",
+      "entity_type": "person",
+      "entity_ids": [
+        "synthetic:cinema/entity/ida",
+        "synthetic:cinema/entity/olaf",
+        "synthetic:cinema/entity/sava",
+        "synthetic:cinema/entity/rima",
+        "synthetic:cinema/entity/tess",
+        "synthetic:cinema/entity/ludo"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/pool/prop",
+      "entity_type": "prop",
+      "entity_ids": [
+        "synthetic:cinema/entity/lantern",
+        "synthetic:cinema/entity/mask",
+        "synthetic:cinema/entity/key",
+        "synthetic:cinema/entity/ring",
+        "synthetic:cinema/entity/book"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/pool/city",
+      "entity_type": "city",
+      "entity_ids": [
+        "synthetic:cinema/entity/orvel",
+        "synthetic:cinema/entity/noris",
+        "synthetic:cinema/entity/miren",
+        "synthetic:cinema/entity/salven"
+      ]
+    },
+    {
+      "id": "synthetic:cinema/pool/organization",
+      "entity_type": "organization",
+      "entity_ids": [
+        "synthetic:cinema/entity/studio",
+        "synthetic:cinema/entity/museum",
+        "synthetic:cinema/entity/atelier",
+        "synthetic:cinema/entity/archive"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "synthetic:cinema/evidence/entity/film",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/film",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» (Огни над Орвелем). Тип в вымышленном каталоге: film."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/prequel",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/prequel",
+      "subject_id": "synthetic:cinema/entity/prequel",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Письма из Нориса» (Письма из Нориса). Тип в вымышленном каталоге: film."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/sequel",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/sequel",
+      "subject_id": "synthetic:cinema/entity/sequel",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Тихий причал» (Тихий причал). Тип в вымышленном каталоге: film."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/otherfilm",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/otherfilm",
+      "subject_id": "synthetic:cinema/entity/otherfilm",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Снежный меридиан» (Снежный меридиан). Тип в вымышленном каталоге: film."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/ida",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/ida",
+      "subject_id": "synthetic:cinema/entity/ida",
+      "revision": "r1",
+      "excerpt": "Ида Мерн (И. Мерн). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/olaf",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/olaf",
+      "subject_id": "synthetic:cinema/entity/olaf",
+      "revision": "r1",
+      "excerpt": "Олаф Сейр (О. Сейр). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/sava",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/sava",
+      "subject_id": "synthetic:cinema/entity/sava",
+      "revision": "r1",
+      "excerpt": "Сава Эрнель (С. Эрнель). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/rima",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/rima",
+      "subject_id": "synthetic:cinema/entity/rima",
+      "revision": "r1",
+      "excerpt": "Рима Дель (Р. Дель). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/tess",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/tess",
+      "subject_id": "synthetic:cinema/entity/tess",
+      "revision": "r1",
+      "excerpt": "Тесс Альмор (Т. Альмор). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/ludo",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/ludo",
+      "subject_id": "synthetic:cinema/entity/ludo",
+      "revision": "r1",
+      "excerpt": "Лудо Вирен (Л. Вирен). Тип в вымышленном каталоге: person."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/lantern",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/lantern",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "revision": "r1",
+      "excerpt": "Рубиновый фонарь (Фонарь Орвеля). Тип в вымышленном каталоге: prop."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/mask",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/mask",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "revision": "r1",
+      "excerpt": "Маска сумерек (Сумеречная маска). Тип в вымышленном каталоге: prop."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/key",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/key",
+      "subject_id": "synthetic:cinema/entity/key",
+      "revision": "r1",
+      "excerpt": "Ключ из башни (Башенный ключ). Тип в вымышленном каталоге: prop."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/ring",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/ring",
+      "subject_id": "synthetic:cinema/entity/ring",
+      "revision": "r1",
+      "excerpt": "Перстень ветра (Кольцо ветра). Тип в вымышленном каталоге: prop."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/book",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/book",
+      "subject_id": "synthetic:cinema/entity/book",
+      "revision": "r1",
+      "excerpt": "Путевой блокнот (Блокнот Иды). Тип в вымышленном каталоге: prop."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/orvel",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/orvel",
+      "subject_id": "synthetic:cinema/entity/orvel",
+      "revision": "r1",
+      "excerpt": "Орвель (Orvel). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/noris",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/noris",
+      "subject_id": "synthetic:cinema/entity/noris",
+      "revision": "r1",
+      "excerpt": "Норис (Noris). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/miren",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/miren",
+      "subject_id": "synthetic:cinema/entity/miren",
+      "revision": "r1",
+      "excerpt": "Мирен (Miren). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/salven",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/salven",
+      "subject_id": "synthetic:cinema/entity/salven",
+      "revision": "r1",
+      "excerpt": "Сальвен (Salven). Тип в вымышленном каталоге: city."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/studio",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/studio",
+      "subject_id": "synthetic:cinema/entity/studio",
+      "revision": "r1",
+      "excerpt": "Студия Лазурный Кадр (Лазурный Кадр). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/museum",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/museum",
+      "subject_id": "synthetic:cinema/entity/museum",
+      "revision": "r1",
+      "excerpt": "Музей кино Орвеля (МКO). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/atelier",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/atelier",
+      "subject_id": "synthetic:cinema/entity/atelier",
+      "revision": "r1",
+      "excerpt": "Мастерская Линия (Линия). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:cinema/evidence/entity/archive",
+      "source_type": "article",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/entity/archive",
+      "subject_id": "synthetic:cinema/entity/archive",
+      "revision": "r1",
+      "excerpt": "Архив Северного Экрана (АСЭ). Тип в вымышленном каталоге: organization."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/director/1",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/director/1",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — режиссёр: Ида Мерн."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/writer/2",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/writer/2",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — автор сценария: Олаф Сейр."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/composer/3",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/composer/3",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — композитор: Сава Эрнель."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/producer/4",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/producer/4",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — продюсер: Лудо Вирен."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/cast/5",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/cast/5",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — исполнитель роли: Рима Дель (role: Ночная смотрительница)."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/cast/6",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/cast/6",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — исполнитель роли: Тесс Альмор (role: Хранитель башни)."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/release/7",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/release/7",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — премьера: 1986-10-03."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/duration/8",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/duration/8",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — длительность: 104 min."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/genre/9",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/genre/9",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — жанр: приключенческая драма."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/filming-city/10",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/filming-city/10",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — город съёмки: Орвель."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/studio/11",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/studio/11",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — студия: Студия Лазурный Кадр."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/previous/12",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/previous/12",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — предыдущая часть: Кинофильм «Письма из Нориса»."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/next/13",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/next/13",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — следующая часть: Кинофильм «Тихий причал»."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/budget/14",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/budget/14",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — бюджет: 240000 fictional-credit."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/scenes/15",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/scenes/15",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — число сцен: 46 1."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/prop/16",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/prop/16",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — предмет реквизита: Рубиновый фонарь."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/prop/17",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/prop/17",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — предмет реквизита: Маска сумерек."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/film/prop/18",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/film/prop/18",
+      "subject_id": "synthetic:cinema/entity/film",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Огни над Орвелем» — предмет реквизита: Ключ из башни."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/lantern/maker/19",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/lantern/maker/19",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "revision": "r1",
+      "excerpt": "Рубиновый фонарь — создатель реквизита: Мастерская Линия."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/lantern/material/20",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/lantern/material/20",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "revision": "r1",
+      "excerpt": "Рубиновый фонарь — материал: крашеная жесть."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/lantern/height/21",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/lantern/height/21",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "revision": "r1",
+      "excerpt": "Рубиновый фонарь — высота: 27 cm."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/lantern/mass/22",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/lantern/mass/22",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "revision": "r1",
+      "excerpt": "Рубиновый фонарь — масса: 680 g."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/lantern/scene/23",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/lantern/scene/23",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "revision": "r1",
+      "excerpt": "Рубиновый фонарь — сцена первого появления: 3 1."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/lantern/collection/24",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/lantern/collection/24",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "revision": "r1",
+      "excerpt": "Рубиновый фонарь — место хранения: Музей кино Орвеля."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/mask/maker/25",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/mask/maker/25",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "revision": "r1",
+      "excerpt": "Маска сумерек — создатель реквизита: Мастерская Линия."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/mask/material/26",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/mask/material/26",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "revision": "r1",
+      "excerpt": "Маска сумерек — материал: папье-маше."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/mask/width/27",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/mask/width/27",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "revision": "r1",
+      "excerpt": "Маска сумерек — ширина: 22 cm."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/mask/height/28",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/mask/height/28",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "revision": "r1",
+      "excerpt": "Маска сумерек — высота: 17 cm."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/mask/scene/29",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/mask/scene/29",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "revision": "r1",
+      "excerpt": "Маска сумерек — сцена первого появления: 12 1."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/mask/collection/30",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/mask/collection/30",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "revision": "r1",
+      "excerpt": "Маска сумерек — место хранения: Архив Северного Экрана."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/key/maker/31",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/key/maker/31",
+      "subject_id": "synthetic:cinema/entity/key",
+      "revision": "r1",
+      "excerpt": "Ключ из башни — создатель реквизита: Мастерская Линия."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/key/material/32",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/key/material/32",
+      "subject_id": "synthetic:cinema/entity/key",
+      "revision": "r1",
+      "excerpt": "Ключ из башни — материал: дерево с покрытием."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/key/length/33",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/key/length/33",
+      "subject_id": "synthetic:cinema/entity/key",
+      "revision": "r1",
+      "excerpt": "Ключ из башни — длина: 19 cm."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/key/mass/34",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/key/mass/34",
+      "subject_id": "synthetic:cinema/entity/key",
+      "revision": "r1",
+      "excerpt": "Ключ из башни — масса: 85 g."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/key/scene/35",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/key/scene/35",
+      "subject_id": "synthetic:cinema/entity/key",
+      "revision": "r1",
+      "excerpt": "Ключ из башни — сцена первого появления: 28 1."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/key/collection/36",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/key/collection/36",
+      "subject_id": "synthetic:cinema/entity/key",
+      "revision": "r1",
+      "excerpt": "Ключ из башни — место хранения: Музей кино Орвеля."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/ida/birth/37",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/ida/birth/37",
+      "subject_id": "synthetic:cinema/entity/ida",
+      "revision": "r1",
+      "excerpt": "Ида Мерн — рождение: 1952."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/ida/birthplace/38",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/ida/birthplace/38",
+      "subject_id": "synthetic:cinema/entity/ida",
+      "revision": "r1",
+      "excerpt": "Ида Мерн — место рождения: Мирен."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/prequel/release/39",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/prequel/release/39",
+      "subject_id": "synthetic:cinema/entity/prequel",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Письма из Нориса» — премьера: 1982-04-20."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/sequel/release/40",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/sequel/release/40",
+      "subject_id": "synthetic:cinema/entity/sequel",
+      "revision": "r1",
+      "excerpt": "Кинофильм «Тихий причал» — премьера: 1989-11-17."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/studio/location/41",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/studio/location/41",
+      "subject_id": "synthetic:cinema/entity/studio",
+      "revision": "r1",
+      "excerpt": "Студия Лазурный Кадр — город студии: Норис."
+    },
+    {
+      "id": "synthetic:cinema/evidence/fact/museum/location/42",
+      "source_type": "fact",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/fact/museum/location/42",
+      "subject_id": "synthetic:cinema/entity/museum",
+      "revision": "r1",
+      "excerpt": "Музей кино Орвеля — город музея: Орвель."
+    },
+    {
+      "id": "synthetic:cinema/evidence/image/lantern",
+      "source_type": "image",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/image/lantern",
+      "subject_id": "synthetic:cinema/entity/lantern",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Рубиновый фонарь». Ресурс: cinema-lantern.png."
+    },
+    {
+      "id": "synthetic:cinema/evidence/image/mask",
+      "source_type": "image",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/image/mask",
+      "subject_id": "synthetic:cinema/entity/mask",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Маска сумерек». Ресурс: cinema-mask.png."
+    },
+    {
+      "id": "synthetic:cinema/evidence/image/key",
+      "source_type": "image",
+      "locator": "synthetic:cinema.json#synthetic:cinema/evidence/image/key",
+      "subject_id": "synthetic:cinema/entity/key",
+      "revision": "r1",
+      "excerpt": "Авторская тестовая иллюстрация вымышленного объекта «Ключ из башни». Ресурс: cinema-key.png."
+    }
+  ]
+}
