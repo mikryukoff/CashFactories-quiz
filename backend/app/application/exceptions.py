@@ -14,6 +14,8 @@ __all__ = [
     "ApplicationError",
     "ConflictError",
     "ForbiddenError",
+    "InsufficientGenerationMaterialsError",
+    "InvalidGeneratedPackageError",
     "NotFoundError",
     "TooManyRequestsError",
     "UnauthorizedError",
@@ -41,3 +43,11 @@ class UsernameTakenError(ConflictError):
             f"Username '{username}' is already taken",
             details={"username": username},
         )
+
+
+class InsufficientGenerationMaterialsError(ValidationError):
+    error_code = "insufficient_generation_materials"
+
+
+class InvalidGeneratedPackageError(ValidationError):
+    error_code = "invalid_generated_package"

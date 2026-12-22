@@ -1,11 +1,12 @@
 """Rule-based text candidate generation from normalized evidence."""
 
 import re
-from collections import Counter, defaultdict, deque
+from collections import Counter, defaultdict
 from dataclasses import dataclass
 from random import Random
 
 from backend.app.domain.enums import Difficulty, QuestionType
+from backend.app.domain.generation_paths import confirmed_paths, fact_sort_key
 from backend.app.domain.models.generation_materials import (
     DateValue,
     EntityValue,
@@ -32,6 +33,7 @@ from backend.app.domain.question_distractors import (
     DistractorGenerator,
     entity_label,
     make_option,
+    prompt_contains_name,
     quote,
     render_date_context,
     render_value,
@@ -60,55 +62,6 @@ class _AnswerContext:
     qualifier: MaterialValue | None = None
 
 
-def _fact_key(fact: NormalizedFact) -> tuple:
-    return (
-        fact.subject_id,
-        fact.property_id,
-        fact.subject_revision,
-        fact.qualifier_key,
-        fact.comparison_key,
-        fact.source_fact_ids,
-    )
-
-
-def _paths(
-    snapshot: NormalizedSnapshot, distractors: DistractorGenerator
-) -> dict[str, tuple[NormalizedRelation, ...]]:
-    adjacency: dict[str, list[NormalizedRelation]] = defaultdict(list)
-    facts = set(snapshot.facts)
-    reachable = set(snapshot.reachable_entity_ids)
-    root = snapshot.topic.root_entity_id
-    if root not in reachable or root not in distractors.entities:
-        return {}
-    if not distractors.entity_supported(distractors.entities[root]):
-        return {}
-    for edge in sorted(
-        snapshot.relations, key=lambda item: (_fact_key(item.fact), item.target_id)
-    ):
-        fact = edge.fact
-        target = distractors.entities.get(edge.target_id)
-        if (
-            fact in facts
-            and isinstance(fact.value, EntityValue)
-            and fact.value.entity_id == edge.target_id
-            and edge.target_id in reachable
-            and edge.subject_id in reachable
-            and target is not None
-            and distractors.entity_supported(target)
-            and distractors.fact_supported(fact)
-        ):
-            adjacency[edge.subject_id].append(edge)
-    result: dict[str, tuple[NormalizedRelation, ...]] = {root: ()}
-    pending = deque([root])
-    while pending:
-        subject = pending.popleft()
-        for edge in adjacency.get(subject, []):
-            if edge.target_id not in result:
-                result[edge.target_id] = (*result[subject], edge)
-                pending.append(edge.target_id)
-    return result
-
-
 def _same_context(left: MaterialValue, right: MaterialValue) -> bool:
     if isinstance(left, DateValue) and isinstance(right, DateValue):
         return dates_overlap(left, right)
@@ -117,7 +70,7 @@ def _same_context(left: MaterialValue, right: MaterialValue) -> bool:
     return left == right
 
 
-def _answer_context(
+def answer_context(
     template: TextTemplate,
     fact: NormalizedFact,
     groups: tuple[NormalizedGroup, ...],
@@ -136,7 +89,7 @@ def _answer_context(
     ):
         return None, "incomplete_answer_set"
     all_facts = tuple(
-        sorted((item for group in groups for item in group.facts), key=_fact_key)
+        sorted((item for group in groups for item in group.facts), key=fact_sort_key)
     )
     if fact not in all_facts or any(
         not distractors.fact_supported(item) for item in all_facts
@@ -190,10 +143,6 @@ def _answer_context(
     return _AnswerContext(all_facts), ""
 
 
-def _words(value: str) -> tuple[str, ...]:
-    return tuple(re.findall(r"\w+", name_key(value)))
-
-
 def _city_name_forms(label: str) -> set[str]:
     """Conservative prompt-leak detection; never an identity or display rule."""
     word = name_key(label)
@@ -208,10 +157,9 @@ def _city_name_forms(label: str) -> set[str]:
     return set()
 
 
-def _answer_in_prompt(
+def answer_in_prompt(
     prompt: str, fact: NormalizedFact, answer: str, distractors: DistractorGenerator
 ) -> bool:
-    text = " " + " ".join(_words(prompt)) + " "
     labels = {answer}
     if isinstance(fact.value, EntityValue):
         labels.update(distractors.names.get(fact.value.entity_id, set()))
@@ -222,13 +170,10 @@ def _answer_in_prompt(
         amount = fact.value.amount
         if amount in _NUMBER_WORDS:
             labels.update(_NUMBER_WORDS[int(amount)])
-    return any(
-        bool(words := _words(label)) and " " + " ".join(words) + " " in text
-        for label in labels
-    )
+    return prompt_contains_name(prompt, labels)
 
 
-def _difficulty(
+def text_difficulty(
     template: TextTemplate, fact: NormalizedFact, path: tuple[NormalizedRelation, ...]
 ) -> Difficulty:
     level = int(template.difficulty) + min(len(path), 2)
@@ -239,13 +184,50 @@ def _difficulty(
     return Difficulty(min(level, 3))
 
 
+def render_text_question(
+    template: TextTemplate,
+    fact: NormalizedFact,
+    title: str,
+    answer: str,
+    related_title: str,
+    context: _AnswerContext,
+    distractors: DistractorGenerator,
+) -> tuple[str, str]:
+    qualifier_display = ""
+    if isinstance(context.qualifier, DateValue):
+        qualifier_display = render_date_context(context.qualifier)
+    elif isinstance(context.qualifier, TextValue):
+        qualifier_display = quote(context.qualifier.text)
+    prompt = template.question
+    if isinstance(fact.value, DateValue) and prompt.startswith("Когда "):
+        precision_prompt = {
+            "year": "В каком году",
+            "month": "В каком месяце и году",
+            "day": "Когда",
+        }[fact.value.precision]
+        prompt = prompt.replace("Когда", precision_prompt, 1)
+    question = prompt.format(
+        subject=quote(title), context=qualifier_display, related=related_title
+    )
+    suffix = ""
+    if context.qualifier is not None:
+        rendered = render_value(context.qualifier, distractors.entities)
+        suffix = f" ({template.qualifier_label} — {rendered})"
+    if related_title:
+        suffix = f" (фильм {related_title})"
+    explanation = (
+        f"{quote(title)}. {template.answer_label.capitalize()}{suffix} — {answer}."
+    )
+    return question, explanation
+
+
 class _TextGenerator:
     def __init__(self, snapshot: NormalizedSnapshot, seed: int) -> None:
         self.snapshot = snapshot
         self.seed = seed
         self.distractors = DistractorGenerator(snapshot)
         self.usable_facts = set(snapshot.facts)
-        self.paths = _paths(snapshot, self.distractors)
+        self.paths = confirmed_paths(snapshot, self.distractors)
         self.groups: dict[tuple[str, str], list[NormalizedGroup]] = defaultdict(list)
         for group in snapshot.groups:
             self.groups[group.subject_id, group.property_id].append(group)
@@ -256,7 +238,7 @@ class _TextGenerator:
     ) -> tuple[NormalizedRelation | None, str]:
         owners: dict[str, NormalizedRelation] = {}
         for edge in sorted(
-            self.snapshot.relations, key=lambda item: _fact_key(item.fact)
+            self.snapshot.relations, key=lambda item: fact_sort_key(item.fact)
         ):
             if (
                 edge.target_id == fact.subject_id
@@ -315,7 +297,7 @@ class _TextGenerator:
             self.reject("ambiguous_subject_name", fact, template.id)
             return None
         groups = tuple(self.groups[fact.subject_id, fact.property_id])
-        context, reason = _answer_context(template, fact, groups, self.distractors)
+        context, reason = answer_context(template, fact, groups, self.distractors)
         if context is None:
             self.reject(reason, fact, template.id)
             return None
@@ -350,23 +332,10 @@ class _TextGenerator:
             evidence_ids = tuple(sorted(set(evidence_ids) | set(entity.evidence_ids)))
             entity_revision = entity.revision
         answer = render_value(value, self.distractors.entities)
-        qualifier_display = ""
-        if isinstance(context.qualifier, DateValue):
-            qualifier_display = render_date_context(context.qualifier)
-        elif isinstance(context.qualifier, TextValue):
-            qualifier_display = quote(context.qualifier.text)
-        prompt = template.question
-        if isinstance(value, DateValue) and prompt.startswith("Когда "):
-            precision_prompt = {
-                "year": "В каком году",
-                "month": "В каком месяце и году",
-                "day": "Когда",
-            }[value.precision]
-            prompt = prompt.replace("Когда", precision_prompt, 1)
-        question = prompt.format(
-            subject=quote(title), context=qualifier_display, related=related_title
+        question, explanation = render_text_question(
+            template, fact, title, answer, related_title, context, self.distractors
         )
-        if _answer_in_prompt(question, fact, answer, self.distractors):
+        if answer_in_prompt(question, fact, answer, self.distractors):
             self.reject("answer_in_prompt", fact, template.id)
             return None
         goal = SemanticGoal(
@@ -415,15 +384,6 @@ class _TextGenerator:
             return None
         options = [correct, *alternatives.options]
         rng.shuffle(options)
-        suffix = ""
-        if context.qualifier is not None:
-            rendered = render_value(context.qualifier, self.distractors.entities)
-            suffix = f" ({template.qualifier_label} — {rendered})"
-        if related_title:
-            suffix = f" (фильм {related_title})"
-        explanation = (
-            f"{quote(title)}. {template.answer_label.capitalize()}{suffix} — {answer}."
-        )
         return QuestionCandidate(
             candidate_id,
             self.snapshot.topic.id,
@@ -433,7 +393,7 @@ class _TextGenerator:
             tuple(options),
             correct.id,
             explanation,
-            _difficulty(template, fact, path),
+            text_difficulty(template, fact, path),
             path,
             goal,
             origin,
@@ -445,7 +405,7 @@ class _TextGenerator:
         candidates = []
         applications = 0
         applicable = set()
-        facts = sorted(self.snapshot.facts, key=_fact_key)
+        facts = sorted(self.snapshot.facts, key=fact_sort_key)
         for fact in facts:
             templates = [
                 template

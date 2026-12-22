@@ -33,6 +33,14 @@ class QuizRepository:
         )
         return list(result)
 
+    async def list_for_job(self, job_id: int) -> list[QuizORM]:
+        result = await self._session.scalars(
+            select(QuizORM)
+            .where(QuizORM.generation_job_id == job_id)
+            .order_by(QuizORM.variant)
+        )
+        return list(result)
+
     async def add_question(self, entity: QuestionORM) -> QuestionORM:
         self._session.add(entity)
         await self._session.flush()

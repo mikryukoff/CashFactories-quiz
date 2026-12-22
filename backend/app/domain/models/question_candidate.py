@@ -1,13 +1,23 @@
 """Immutable question candidates before persistence and package composition."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Literal
 
 from backend.app.domain.enums import Difficulty, QuestionType
-from backend.app.domain.models.generation_materials import MaterialOrigin, MaterialValue
-from backend.app.domain.models.material_values import QualifierKey, ValueKey, name_key
+from backend.app.domain.models.generation_materials import (
+    EntityValue,
+    MaterialOrigin,
+    MaterialValue,
+)
+from backend.app.domain.models.material_values import (
+    QualifierKey,
+    ValueKey,
+    name_key,
+    value_key,
+)
 from backend.app.domain.models.normalized_materials import (
     NormalizedFact,
+    NormalizedImage,
     NormalizedRelation,
 )
 
@@ -43,6 +53,8 @@ class SemanticGoal:
     answer_key: ValueKey
     source_fact_ids: tuple[str, ...]
     context_entity_ids: tuple[str, ...] = ()
+    # Evidence is provenance, not a different knowledge target.
+    evidence_ids: tuple[str, ...] = field(default=(), compare=False)
 
 
 @dataclass(frozen=True, slots=True)
@@ -62,6 +74,7 @@ class QuestionCandidate:
     schema_version: Literal[1]
     fact: NormalizedFact | None = None
     image_source_id: str | None = None
+    image: NormalizedImage | None = None
 
     def __post_init__(self) -> None:
         if len(self.options) != 4 or len({option.id for option in self.options}) != 4:
@@ -96,8 +109,35 @@ class QuestionCandidate:
                 "All options must have the supported value type and a label"
             )
         Difficulty(self.difficulty)
-        if self.type == QuestionType.IMAGE_GUESS and self.image_source_id is None:
-            raise ValueError("Image question requires a material image")
+        if self.type == QuestionType.IMAGE_GUESS:
+            if self.image is None or self.image_source_id != self.image.source.id:
+                raise ValueError("Image question requires its material image")
+            source = self.image.source
+            if (
+                self.fact is not None
+                or not isinstance(correct.value, EntityValue)
+                or correct.value.entity_id != source.entity_id
+                or self.semantic_goal.subject_id != source.entity_id
+                or self.semantic_goal.property_id != "image_identity"
+                or correct.provenance.method != "image"
+                or correct.provenance.entity_revision != source.entity_revision
+                or not source.evidence_ids
+                or not set(source.evidence_ids) <= set(correct.provenance.evidence_ids)
+                or not set(source.evidence_ids) <= set(self.semantic_goal.evidence_ids)
+                or any(
+                    not isinstance(option.value, EntityValue)
+                    or option.comparison_key != value_key(option.value)
+                    for option in self.options
+                )
+            ):
+                raise ValueError(
+                    "Image answer and evidence must match the depicted entity"
+                )
+            if (
+                self.relation_path
+                and self.relation_path[-1].target_id != source.entity_id
+            ):
+                raise ValueError("Image path must reach the depicted entity")
 
     @property
     def correct_value(self) -> MaterialValue:
@@ -165,3 +205,21 @@ class TextGenerationReport:
 class TextGenerationResult:
     candidates: tuple[QuestionCandidate, ...]
     report: TextGenerationReport
+
+
+@dataclass(frozen=True, slots=True)
+class ImageGenerationReport:
+    considered_images: int
+    generated_candidates: int
+    rejected_images: int
+    considered_unique_entities: int
+    unique_image_entities: int
+    by_entity_type: tuple[tuple[str, int], ...]
+    by_difficulty: tuple[tuple[int, int], ...]
+    issues: tuple[GenerationIssue, ...]
+
+
+@dataclass(frozen=True, slots=True)
+class ImageGenerationResult:
+    candidates: tuple[QuestionCandidate, ...]
+    report: ImageGenerationReport

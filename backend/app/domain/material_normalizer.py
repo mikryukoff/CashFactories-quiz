@@ -8,6 +8,11 @@ from types import MappingProxyType
 from typing import Protocol
 
 from backend.app.domain.enums import SourceType
+from backend.app.domain.material_provenance import (
+    evidence_belongs,
+    origin_matches,
+    record_belongs,
+)
 from backend.app.domain.models.generation_materials import (
     DateValue,
     EntityValue,
@@ -147,37 +152,12 @@ class _Normalizer:
         return result
 
     def belongs(self, identifier: str) -> bool:
-        origin = self.bundle.origin
-        if origin.kind == "synthetic":
-            prefix = origin.dataset_id + "/"
-            return identifier.startswith(prefix) and identifier != prefix
-        return bool(identifier.strip()) and not identifier.startswith("synthetic:")
+        return record_belongs(self.bundle.origin, identifier)
 
     def valid_origin(self) -> bool:
-        origin = self.bundle.origin
-        valid = (
-            self.bundle.schema_version == 1
-            and origin.kind in ("synthetic", "real")
-            and bool(self.bundle.topic.id.strip() and self.bundle.topic.title.strip())
-            and bool(
-                origin.provider.strip()
-                and origin.dataset_id.strip()
-                and origin.revision.strip()
-            )
-            and self.belongs(self.bundle.topic.root_entity_id)
+        valid = origin_matches(
+            self.bundle.origin, self.bundle.topic, self.bundle.schema_version
         )
-        if origin.kind == "synthetic":
-            valid = (
-                valid
-                and origin.dataset_id.startswith("synthetic:")
-                and origin.dataset_id == self.bundle.topic.id
-            )
-        else:
-            valid = (
-                valid
-                and not origin.dataset_id.startswith("synthetic:")
-                and not self.bundle.topic.id.startswith("synthetic:")
-            )
         if not valid:
             self.issue("origin_mismatch", "snapshot", self.bundle.topic.id)
             self.issue(
@@ -201,13 +181,7 @@ class _Normalizer:
             if not any(char.isalnum() for char in clean_text(item.excerpt)):
                 self.issue("empty_evidence", "evidence", item.id)
                 continue
-            if origin.kind == "synthetic":
-                slug = origin.dataset_id.removeprefix("synthetic:")
-                expected = f"synthetic:{slug}.json#{item.id}"
-                if item.locator != expected or item.references:
-                    self.issue("origin_mismatch", "evidence", item.id)
-                    continue
-            elif not item.locator.strip() or item.locator.startswith("synthetic:"):
+            if not evidence_belongs(origin, item):
                 self.issue("origin_mismatch", "evidence", item.id)
                 continue
             try:

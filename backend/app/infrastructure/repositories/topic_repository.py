@@ -18,8 +18,15 @@ class TopicRepository:
         await self._session.flush()
         return entity
 
-    async def get_by_id(self, entity_id: int) -> TopicORM | None:
-        return await self._session.get(TopicORM, entity_id)
+    async def get_by_id(
+        self, entity_id: int, *, for_update: bool = False
+    ) -> TopicORM | None:
+        return await self._session.get(
+            TopicORM,
+            entity_id,
+            with_for_update=for_update,
+            populate_existing=for_update,
+        )
 
     async def upsert(self, topic: Topic) -> TopicORM:
         values = asdict(topic)

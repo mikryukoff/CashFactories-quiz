@@ -106,7 +106,10 @@ class FixtureProvider(MaterialsProvider):
         ):
             raise ValidationError("Synthetic evidence must use a local locator")
 
-    def _check_image(self, image: MaterialImage) -> None:
+    async def read_image(self, image: MaterialImage) -> bytes:
+        return await asyncio.to_thread(self._check_image, image)
+
+    def _check_image(self, image: MaterialImage) -> bytes:
         if not _MEDIA_NAME.fullmatch(image.resource):
             raise ValidationError("Invalid synthetic image resource")
         path = self._media / image.resource
@@ -134,3 +137,4 @@ class FixtureProvider(MaterialsProvider):
             raise ValidationError("Invalid synthetic image data") from exc
         if (width, height) != (image.width, image.height):
             raise ValidationError("Synthetic image dimensions differ")
+        return data

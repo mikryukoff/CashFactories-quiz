@@ -8,6 +8,7 @@ from pathlib import Path
 import httpx
 from PIL import Image
 
+from backend.app.domain.models.generation_materials import MaterialImage
 from backend.app.infrastructure.clients.dto import ImageInfo
 from backend.app.infrastructure.clients.http import (
     MEDIA_HOSTS,
@@ -153,6 +154,24 @@ def _save(root: Path, data: bytes, filename: str) -> None:
         temporary.replace(target)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+async def store_material_image(root: Path, image: MaterialImage, data: bytes) -> str:
+    """Store verified provider bytes using the existing immutable media cache."""
+    digest = hashlib.sha256(data).hexdigest()
+    if len(data) > 5_000_000 or digest != image.sha256.lower():
+        raise WikimediaError("Material image checksum or size mismatch")
+    extension, width, height = await asyncio.to_thread(
+        validate_image, data, image.mime, (image.width, image.height)
+    )
+    if (width, height) != (image.width, image.height):
+        raise WikimediaError("Material image dimensions mismatch")
+    filename = f"{digest}.{extension}"
+    try:
+        await asyncio.to_thread(_save, root, data, filename)
+    except OSError as exc:
+        raise WikimediaError("Could not save material image") from exc
+    return filename
 
 
 class WikimediaMediaStore:

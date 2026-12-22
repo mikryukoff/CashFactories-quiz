@@ -3,7 +3,9 @@
 Основа Common (`web --jobs`) включает авторизацию,
 администрирование и MySQL 8. Добавлены доменные сущности, репозитории
 и 11 таблиц QuizFactory. Реализовано получение тем и материалов Wikimedia.
-Генерация и прохождение викторин запланированы
+Генератор по правилам формирует проверенные пакеты из пяти викторин по пять
+вопросов на синтетических материалах и атомарно сохраняет их в MySQL в статусе
+`draft`. Фоновые задания, LLM, редактор и прохождение запланированы
 в следующих итерациях. См. [план](docs/IMPLEMENTATION_PLAN.md),
 [схему БД](docs/database.md), [спецификацию](docs/SPECIFICATION.md)
 и [правила](AGENTS.md). Настройка источников и demo-набор описаны в
@@ -11,6 +13,8 @@
 Контракт поставщика и автономные синтетические материалы для разработки
 генератора описаны в [materials_provider.md](docs/materials_provider.md).
 Расширение реальных данных запланировано в [I08R](docs/REAL_DATA_BACKLOG.md).
+Правила компоновки, проверки доказательств и сохранения пакетов описаны в
+[generation.md](docs/generation.md).
 
 ## Локальный запуск
 
@@ -87,6 +91,8 @@ uv run ruff check backend tools
 uv run ruff format --check backend tools
 uv run mypy
 uv run python -m tools.sync_rules --check
+uv run python -m tools.check_generation --synthetic --mechanic package
+uv run python -m tools.check_generation --synthetic --negative --mechanic package
 uv run pytest -q -m "not integration"
 uv run python -m tools.check_mysql
 ```

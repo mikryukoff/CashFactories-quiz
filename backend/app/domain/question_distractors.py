@@ -2,18 +2,21 @@
 
 import hashlib
 import json
-from collections.abc import Mapping
+import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal, localcontext
 from random import Random
 
 from backend.app.domain.enums import SourceType
+from backend.app.domain.material_provenance import evidence_belongs, record_belongs
 from backend.app.domain.models.generation_materials import (
     DateValue,
     EntityValue,
     MaterialEntity,
     MaterialEvidence,
+    MaterialOrigin,
     MaterialValue,
     QuantityValue,
     TextValue,
@@ -97,6 +100,15 @@ def quote(text: str) -> str:
     return "«" + text.replace("«", "„").replace("»", "“") + "»"
 
 
+def prompt_contains_name(prompt: str, labels: Iterable[str]) -> bool:
+    text = " " + " ".join(re.findall(r"\w+", name_key(prompt))) + " "
+    return any(
+        bool(words := re.findall(r"\w+", name_key(label)))
+        and " " + " ".join(words) + " " in text
+        for label in labels
+    )
+
+
 def quantity_label(value: QuantityValue, places: int | None = None) -> str:
     amount = canonical_amount(value.amount)
     exponent = amount.as_tuple().exponent
@@ -141,13 +153,17 @@ def evidence_matches(
     ids: tuple[str, ...],
     subject_id: str,
     revision: str,
+    *,
+    allowed_types: tuple[SourceType, ...] = (SourceType.ARTICLE, SourceType.FACT),
+    origin: MaterialOrigin | None = None,
 ) -> bool:
     return bool(ids) and all(
         (item := evidence.get(key)) is not None
         and item.subject_id == subject_id
         and item.revision == revision
-        and item.source_type in (SourceType.ARTICLE, SourceType.FACT)
+        and item.source_type in allowed_types
         and any(char.isalnum() for char in item.excerpt)
+        and (origin is None or evidence_belongs(origin, item))
         for key in ids
     )
 
@@ -210,14 +226,26 @@ class DistractorGenerator:
             subject is not None
             and subject.revision == fact.subject_revision
             and bool(fact.source_fact_ids)
+            and all(
+                record_belongs(self.snapshot.origin, key)
+                for key in fact.source_fact_ids
+            )
             and evidence_matches(
-                self.evidence, fact.evidence_ids, fact.subject_id, fact.subject_revision
+                self.evidence,
+                fact.evidence_ids,
+                fact.subject_id,
+                fact.subject_revision,
+                origin=self.snapshot.origin,
             )
         )
 
     def entity_supported(self, entity: MaterialEntity) -> bool:
-        return evidence_matches(
-            self.evidence, entity.evidence_ids, entity.id, entity.revision
+        return record_belongs(self.snapshot.origin, entity.id) and evidence_matches(
+            self.evidence,
+            entity.evidence_ids,
+            entity.id,
+            entity.revision,
+            origin=self.snapshot.origin,
         )
 
     def entity_options(
@@ -229,7 +257,39 @@ class DistractorGenerator:
     ) -> DistractorResult:
         assert isinstance(fact.value, EntityValue)
         correct = self.entities.get(fact.value.entity_id)
-        if correct is None or correct.entity_type not in template.target_types:
+        if correct is None:
+            return DistractorResult(reason="invalid_answer_type")
+        true_ids = {
+            item.value.entity_id
+            for item in true_facts
+            if isinstance(item.value, EntityValue)
+        }
+        true_ids.add(correct.id)
+        true_names = {name for key in true_ids for name in self.names.get(key, set())}
+        return self.comparable_entity_options(
+            candidate_id,
+            correct,
+            template.target_types,
+            excluded_entity_ids=true_ids | {fact.subject_id},
+            excluded_names=true_names,
+            relation_subject_id=fact.subject_id,
+        )
+
+    def comparable_entity_options(
+        self,
+        candidate_id: str,
+        correct: MaterialEntity,
+        allowed_types: tuple[str, ...],
+        *,
+        excluded_entity_ids: set[str],
+        excluded_names: set[str],
+        relation_subject_id: str | None = None,
+    ) -> DistractorResult:
+        """Candidates from a curated pool containing the supported correct entity."""
+        if (
+            self.entities.get(correct.id) != correct
+            or correct.entity_type not in allowed_types
+        ):
             return DistractorResult(reason="invalid_answer_type")
         if not self.entity_supported(correct):
             return DistractorResult(reason="missing_evidence", detail=correct.id)
@@ -237,21 +297,18 @@ class DistractorGenerator:
             return DistractorResult(
                 reason="conflicting_option_names", detail=correct.id
             )
-        if correct.id == fact.subject_id:
+        if correct.id == relation_subject_id:
             return DistractorResult(reason="ambiguous_context", detail="self_relation")
-        true_ids = {
-            item.value.entity_id
-            for item in true_facts
-            if isinstance(item.value, EntityValue)
-        }
-        true_ids.add(correct.id)
-        excluded = true_ids | self.ambiguous_ids | {fact.subject_id}
-        true_names = {name for key in true_ids for name in self.names.get(key, set())}
+        excluded = excluded_entity_ids | self.ambiguous_ids | {correct.id}
+        blocked_names = {name_key(name) for name in excluded_names} | self.names[
+            correct.id
+        ]
         eligible_pools: dict[str, set[str]] = {}
         for pool in self.snapshot.pools:
             if (
                 pool.entity_type != correct.entity_type
                 or correct.id not in pool.entity_ids
+                or not record_belongs(self.snapshot.origin, pool.id)
             ):
                 continue
             for key in pool.entity_ids:
@@ -263,7 +320,7 @@ class DistractorGenerator:
                 entity is None
                 or entity.entity_type != correct.entity_type
                 or key in excluded
-                or self.names[key] & true_names
+                or self.names[key] & blocked_names
                 or not self.entity_supported(entity)
             ):
                 continue
@@ -486,6 +543,22 @@ class DistractorGenerator:
             tuple(options.values()), detail=f"comparable_text_values={len(options)}"
         )
 
+    def eligible_options(
+        self,
+        candidate_id: str,
+        template: TextTemplate,
+        fact: NormalizedFact,
+        true_facts: tuple[NormalizedFact, ...],
+    ) -> DistractorResult:
+        value = fact.value
+        if isinstance(value, EntityValue):
+            return self.entity_options(candidate_id, template, fact, true_facts)
+        if isinstance(value, DateValue):
+            return self.date_options(candidate_id, value, true_facts)
+        if isinstance(value, QuantityValue):
+            return self.quantity_options(candidate_id, template, fact, true_facts)
+        return self.text_options(candidate_id, fact, true_facts)
+
     def generate(
         self,
         candidate_id: str,
@@ -495,32 +568,31 @@ class DistractorGenerator:
         correct: CandidateOption,
         rng: Random,
     ) -> DistractorResult:
-        value = fact.value
-        if isinstance(value, EntityValue):
-            result = self.entity_options(candidate_id, template, fact, true_facts)
-        elif isinstance(value, DateValue):
-            result = self.date_options(candidate_id, value, true_facts)
-        elif isinstance(value, QuantityValue):
-            result = self.quantity_options(candidate_id, template, fact, true_facts)
-        else:
-            result = self.text_options(candidate_id, fact, true_facts)
-        if result.reason is not None:
-            return result
-        candidates = sorted(result.options, key=lambda o: (o.comparison_key, o.id))
-        rng.shuffle(candidates)
-        used_keys = {correct.comparison_key}
-        used_names = {name_key(correct.text)}
-        selected = []
-        for option in candidates:
-            key = name_key(option.text)
-            if option.comparison_key in used_keys or key in used_names:
-                continue
-            used_keys.add(option.comparison_key)
-            used_names.add(key)
-            selected.append(option)
-            if len(selected) == 3:
-                return DistractorResult(tuple(selected))
-        return DistractorResult(
-            reason="insufficient_distractors",
-            detail=f"{result.detail};distinct_alternatives={len(selected)}",
-        )
+        result = self.eligible_options(candidate_id, template, fact, true_facts)
+        return select_three_distractors(result, correct, rng)
+
+
+def select_three_distractors(
+    result: DistractorResult, correct: CandidateOption, rng: Random
+) -> DistractorResult:
+    """Select three distinct alternatives with an unchanged local RNG order."""
+    if result.reason is not None:
+        return result
+    candidates = sorted(result.options, key=lambda o: (o.comparison_key, o.id))
+    rng.shuffle(candidates)
+    used_keys = {correct.comparison_key}
+    used_names = {name_key(correct.text)}
+    selected = []
+    for option in candidates:
+        key = name_key(option.text)
+        if option.comparison_key in used_keys or key in used_names:
+            continue
+        used_keys.add(option.comparison_key)
+        used_names.add(key)
+        selected.append(option)
+        if len(selected) == 3:
+            return DistractorResult(tuple(selected))
+    return DistractorResult(
+        reason="insufficient_distractors",
+        detail=f"{result.detail};distinct_alternatives={len(selected)}",
+    )
