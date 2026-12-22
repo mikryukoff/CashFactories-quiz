@@ -13,15 +13,21 @@ from backend.app.api.middleware.cache_control import register_cache_control
 from backend.app.api.middleware.request_logging import request_logging
 from backend.app.api.routers.admin import router as admin_router
 from backend.app.api.routers.auth import router as auth_router
+from backend.app.api.routers.generation import router as generation_router
 from backend.app.api.routers.health import router as health_router
 from backend.app.api.routers.topics import router as topics_router
 from backend.app.api.schemas.error_response import ErrorResponse
 from backend.app.application.health import check_ready
+from backend.app.application.jobs.worker import GenerationWorker
 from backend.app.application.security.bootstrap_admin import ensure_admin_user_from_env
+from backend.app.application.services.generation_service import GenerationService
+from backend.app.application.services.llm_generation import LLMGenerator
 from backend.app.application.services.topic_service import TopicService
 from backend.app.config import get_config
 from backend.app.infrastructure.clients.http import WikimediaHTTP, create_http_client
+from backend.app.infrastructure.clients.llm import OpenAICompatibleClient
 from backend.app.infrastructure.db.database import close_database
+from backend.app.infrastructure.files.fixture_provider import FixtureProvider
 from backend.app.shared.logging_config import (
     get_logger,
     setup_logger,
@@ -45,8 +51,30 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         )
         log.info("App startup completed")
         async with create_http_client() as client:
-            app.state.topic_service = TopicService(WikimediaHTTP(client))
-            yield
+            provider = FixtureProvider()
+            app.state.topic_service = TopicService(WikimediaHTTP(client), provider)
+            config = get_config()
+            llm = (
+                LLMGenerator(OpenAICompatibleClient(client, config.llm))
+                if config.llm.enabled
+                else None
+            )
+            worker = GenerationWorker(
+                GenerationService(
+                    provider,
+                    Path(config.user_data.base_path) / "media",
+                    llm=llm,
+                )
+            )
+            task = asyncio.create_task(worker.run(), name="generation-worker")
+            try:
+                yield
+            finally:
+                task.cancel()
+                try:
+                    await task
+                except asyncio.CancelledError:
+                    pass
     finally:
         await close_database()
         log.info("App shutdown")
@@ -73,6 +101,7 @@ def create_app() -> FastAPI:
     application.include_router(auth_router)
     application.include_router(admin_router)
     application.include_router(topics_router)
+    application.include_router(generation_router)
     application.mount(
         "/media",
         PublicMediaFiles(

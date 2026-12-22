@@ -31,4 +31,8 @@ os.environ.update(
     FORCE_RELOGIN_ON_RESTART="false",
     LOG_BODY_ENABLED="false",
     LOG_VERBOSE_HTTP="false",
+    LLM_ENABLED="false",
+    LLM_BASE_URL="",
+    LLM_API_KEY="",
+    LLM_MODEL="",
 )

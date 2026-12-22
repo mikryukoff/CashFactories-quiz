@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, model_validator
 
 
 class TopicOut(BaseModel):
@@ -18,3 +18,9 @@ class TopicOut(BaseModel):
     popularity_date: date
     fetched_at: datetime
     popularity_source: str = "ru.wikipedia.org pageviews (all-access)"
+
+    @model_validator(mode="after")
+    def synthetic_source(self) -> "TopicOut":
+        if self.external_id.startswith("synthetic:"):
+            self.popularity_source = "synthetic fixture (offline)"
+        return self

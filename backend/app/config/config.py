@@ -1,6 +1,7 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 
+import httpx
 from environs import Env
 
 
@@ -72,6 +73,32 @@ class Security:
 
 
 @dataclass(frozen=True, slots=True)
+class LLM:
+    enabled: bool = False
+    base_url: str = ""
+    api_key: str = field(default="", repr=False)
+    model: str = ""
+
+    def __post_init__(self) -> None:
+        if not self.enabled:
+            return
+        try:
+            url = httpx.URL(self.base_url)
+        except httpx.InvalidURL:
+            raise ValueError("Invalid LLM_BASE_URL") from None
+        if (
+            url.scheme not in ("http", "https")
+            or not url.host
+            or url.userinfo
+            or url.query
+            or url.fragment
+        ):
+            raise ValueError("Invalid LLM_BASE_URL")
+        if not self.model.strip():
+            raise ValueError("Set LLM_MODEL when LLM_ENABLED is true")
+
+
+@dataclass(frozen=True, slots=True)
 class Config:
     """Корневая конфигурация приложения."""
 
@@ -80,6 +107,7 @@ class Config:
     logger: Logger
     user_data: UserData
     security: Security
+    llm: LLM = field(default_factory=LLM)
 
 
 _DEFAULT_SECRET_VALUES = {
@@ -240,6 +268,12 @@ def load_config(path: str | None = None) -> Config:
                 False,
             ),
             force_relogin_on_restart=env.bool("FORCE_RELOGIN_ON_RESTART", False),
+        ),
+        llm=LLM(
+            enabled=env.bool("LLM_ENABLED", False),
+            base_url=env("LLM_BASE_URL", "").strip().rstrip("/"),
+            api_key=env("LLM_API_KEY", "").strip(),
+            model=env("LLM_MODEL", "").strip(),
         ),
     )
     sec, db = config.security, config.database

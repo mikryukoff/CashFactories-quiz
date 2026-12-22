@@ -2,8 +2,13 @@ import asyncio
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
+from typing import Literal
 
 from backend.app.application.exceptions import NotFoundError
+from backend.app.application.services.material_sources import (
+    prepare_material_images,
+    save_material_sources,
+)
 from backend.app.application.services.media_service import MediaService
 from backend.app.application.services.source_service import (
     MaterialReport,
@@ -11,6 +16,8 @@ from backend.app.application.services.source_service import (
 )
 from backend.app.config import get_config
 from backend.app.domain.enums import SourceStatus, SourceType
+from backend.app.domain.material_normalizer import normalize_materials
+from backend.app.domain.models.generation_materials import MaterialsProvider
 from backend.app.domain.models.materials import (
     classify,
     eligible_entity,
@@ -30,6 +37,7 @@ from backend.app.infrastructure.clients.wikidata import WikidataClient
 from backend.app.infrastructure.clients.wikipedia import WikipediaClient
 from backend.app.infrastructure.db.database import get_session_factory
 from backend.app.infrastructure.db.models.catalog import SourceORM, TopicORM
+from backend.app.infrastructure.files.fixture_provider import FixtureProvider
 from backend.app.infrastructure.files.wikimedia_media import WikimediaMediaStore
 from backend.app.infrastructure.repositories.source_repository import SourceRepository
 from backend.app.infrastructure.repositories.topic_repository import TopicRepository
@@ -53,7 +61,9 @@ class Candidate:
 
 
 class TopicService:
-    def __init__(self, http: WikimediaHTTP) -> None:
+    def __init__(
+        self, http: WikimediaHTTP, provider: MaterialsProvider | None = None
+    ) -> None:
         self.ranking = PageviewsClient(http)
         self.wikipedia = WikipediaClient(http)
         self.wikidata = WikidataClient(http)
@@ -63,10 +73,19 @@ class TopicService:
             WikimediaMediaStore(http, Path(get_config().user_data.base_path) / "media"),
         )
         self._refresh_lock = asyncio.Lock()
+        self.provider = provider or FixtureProvider()
 
-    async def list_topics(self, limit: int, offset: int) -> list[TopicORM]:
+    async def list_topics(
+        self,
+        limit: int,
+        offset: int,
+        source: Literal["wikimedia", "synthetic"] = "wikimedia",
+    ) -> list[TopicORM]:
         async with get_session_factory()() as session:
-            return await TopicRepository(session).list_popular(
+            repo = TopicRepository(session)
+            if source == "synthetic":
+                return await repo.list_synthetic(limit=limit, offset=offset)
+            return await repo.list_popular(
                 limit=limit, offset=offset, materialized_only=True
             )
 
@@ -113,7 +132,57 @@ class TopicService:
         )
         return Candidate(topic, page, entity, materials)
 
-    async def refresh(self, limit: int = 6) -> list[TopicORM]:
+    async def _refresh_synthetic(self, limit: int) -> list[TopicORM]:
+        """Register the offline inputs explicitly for the same generation API."""
+        prepared = []
+        topics = await self.provider.list_topics()
+        for rank, material_topic in enumerate(topics[:limit], 1):
+            bundle = await self.provider.load(material_topic.id)
+            if bundle.origin.kind != "synthetic":
+                raise SourceUnavailableError("Synthetic materials are unavailable")
+            snapshot = (await asyncio.to_thread(normalize_materials, bundle)).snapshot
+            images = tuple(item.source for item in snapshot.images)
+            media = {
+                image.id: await self.provider.read_image(image) for image in images
+            }
+            metadata = await prepare_material_images(
+                Path(get_config().user_data.base_path) / "media", images, media
+            )
+            now = datetime.now(UTC).replace(tzinfo=None)
+            topic = Topic(
+                external_id=bundle.topic.id,
+                title=bundle.topic.title,
+                description=bundle.topic.description,
+                category=bundle.topic.category,
+                source_url=bundle.topic.id,
+                image_url=None,
+                popularity_value=0,
+                popularity_rank=rank,
+                popularity_date=now.date(),
+                fetched_at=now,
+            )
+            used = (
+                {key for fact in snapshot.facts for key in fact.evidence_ids}
+                | {key for entity in snapshot.entities for key in entity.evidence_ids}
+                | set(metadata)
+            )
+            prepared.append((topic, snapshot, used, metadata))
+        async with get_session_factory().begin() as session:
+            repo = TopicRepository(session)
+            result = []
+            for input_topic, snapshot, used, metadata in prepared:
+                topic_row = await repo.upsert(input_topic)
+                await save_material_sources(
+                    session, topic_row.id, snapshot, used, metadata
+                )
+                result.append(topic_row)
+            return result
+
+    async def refresh(
+        self, limit: int = 6, source: Literal["wikimedia", "synthetic"] = "wikimedia"
+    ) -> list[TopicORM]:
+        if source == "synthetic":
+            return await self._refresh_synthetic(limit)
         async with self._refresh_lock:
             try:
                 day, ranking = await self.ranking.latest(datetime.now(UTC).date())

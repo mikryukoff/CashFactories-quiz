@@ -33,12 +33,17 @@ class QuizRepository:
         )
         return list(result)
 
-    async def list_for_job(self, job_id: int) -> list[QuizORM]:
-        result = await self._session.scalars(
+    async def list_for_job(
+        self, job_id: int, *, for_update: bool = False
+    ) -> list[QuizORM]:
+        stmt = (
             select(QuizORM)
             .where(QuizORM.generation_job_id == job_id)
             .order_by(QuizORM.variant)
         )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
+        result = await self._session.scalars(stmt)
         return list(result)
 
     async def add_question(self, entity: QuestionORM) -> QuestionORM:

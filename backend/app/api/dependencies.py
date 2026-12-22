@@ -6,6 +6,7 @@ from fastapi import Depends, Request
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.application.exceptions import ForbiddenError, UnauthorizedError
+from backend.app.application.jobs.service import GenerationJobService
 from backend.app.application.security.audit_service import AuditService, record_denial
 from backend.app.application.services.admin_users_service import AdminUsersService
 from backend.app.application.services.auth_service import AuthService
@@ -173,6 +174,12 @@ def require_roles(
 def get_topic_service(request: Request) -> TopicService:
     service: TopicService = request.app.state.topic_service
     return service
+
+
+def get_generation_service(
+    config: Config = Depends(get_config),
+) -> GenerationJobService:
+    return GenerationJobService(llm_enabled=config.llm.enabled)
 
 
 async def get_refresh_editor(request: Request) -> UserORM:

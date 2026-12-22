@@ -79,9 +79,15 @@ def compose_package(
     )
 
 
-def generate_package(snapshot: NormalizedSnapshot, *, seed: int = 42) -> QuizPackage:
+def generate_candidates(
+    snapshot: NormalizedSnapshot, *, seed: int = 42
+) -> tuple[QuestionCandidate, ...]:
     text = generate_text_candidates(snapshot, seed=seed)
     image = generate_image_candidates(snapshot, seed=seed)
+    return (*text.candidates, *image.candidates)
+
+
+def generate_package(snapshot: NormalizedSnapshot, *, seed: int = 42) -> QuizPackage:
     return compose_package(
-        snapshot.topic.id, (*text.candidates, *image.candidates), seed=seed
+        snapshot.topic.id, generate_candidates(snapshot, seed=seed), seed=seed
     )

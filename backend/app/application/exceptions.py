@@ -16,6 +16,7 @@ __all__ = [
     "ForbiddenError",
     "InsufficientGenerationMaterialsError",
     "InvalidGeneratedPackageError",
+    "LLMGenerationError",
     "NotFoundError",
     "TooManyRequestsError",
     "UnauthorizedError",
@@ -51,3 +52,26 @@ class InsufficientGenerationMaterialsError(ValidationError):
 
 class InvalidGeneratedPackageError(ValidationError):
     error_code = "invalid_generated_package"
+
+
+class LLMGenerationError(ApplicationError):
+    status_code = 503
+    error_code = "llm_generation_failed"
+
+    def __init__(self, reason: str) -> None:
+        descriptions = {
+            "disabled": "LLM is disabled.",
+            "timeout": "LLM request timed out.",
+            "network_error": "LLM provider is unavailable.",
+            "rate_limited": "LLM provider rate limit reached.",
+            "http_error": "LLM provider returned an HTTP error.",
+            "input_too_large": "LLM input exceeds the configured limit.",
+            "response_too_large": "LLM response exceeds the configured limit.",
+            "invalid_response": "LLM response is not a valid structured package.",
+            "unknown_question": "LLM selected an unknown question.",
+            "invalid_answer": "LLM selected an unsupported correct answer.",
+            "invalid_evidence": "LLM selected unsupported evidence.",
+            "invalid_package": "LLM package failed validation.",
+        }
+        message = descriptions.get(reason, "LLM generation failed.")
+        super().__init__(f"{message} Retry with rules.", details={"reason": reason})

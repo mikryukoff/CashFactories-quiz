@@ -1,3 +1,5 @@
+from typing import Literal
+
 from fastapi import APIRouter, Depends, Query
 
 from backend.app.api.dependencies import (
@@ -19,9 +21,11 @@ async def list_topics(
     service: TopicService = Depends(get_topic_service),
     limit: int = Query(50, ge=1, le=100),
     offset: int = Query(0, ge=0),
+    source: Literal["wikimedia", "synthetic"] = "wikimedia",
 ) -> list[TopicOut]:
     return [
-        TopicOut.model_validate(t) for t in await service.list_topics(limit, offset)
+        TopicOut.model_validate(t)
+        for t in await service.list_topics(limit, offset, source)
     ]
 
 
@@ -30,8 +34,9 @@ async def refresh_topics(
     _: UserORM = Depends(get_refresh_editor),
     service: TopicService = Depends(get_topic_service),
     limit: int = Query(6, ge=1, le=10),
+    source: Literal["wikimedia", "synthetic"] = "wikimedia",
 ) -> list[TopicOut]:
-    return [TopicOut.model_validate(t) for t in await service.refresh(limit)]
+    return [TopicOut.model_validate(t) for t in await service.refresh(limit, source)]
 
 
 @router.get("/{topic_id}", response_model=TopicOut)

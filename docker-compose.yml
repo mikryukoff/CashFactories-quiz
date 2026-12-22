@@ -84,6 +84,10 @@ services:
       RUN_MIGRATIONS: ${RUN_MIGRATIONS}
       LOG_BODY_ENABLED: ${LOG_BODY_ENABLED}
       LOG_VERBOSE_HTTP: ${LOG_VERBOSE_HTTP}
+      LLM_ENABLED: ${LLM_ENABLED:-false}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
     depends_on:
       db:
         condition: service_healthy
