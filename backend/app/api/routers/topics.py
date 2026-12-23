@@ -6,13 +6,16 @@ from backend.app.api.dependencies import (
     get_current_user,
     get_refresh_editor,
     get_topic_service,
+    require_roles,
 )
 from backend.app.api.schemas.source import SourceOut
 from backend.app.api.schemas.topic import TopicOut
 from backend.app.application.services.topic_service import TopicService
+from backend.app.domain.models.user import UserRole
 from backend.app.infrastructure.db.models.user import UserORM
 
 router = APIRouter(prefix="/api/topics", tags=["Topics"])
+editor = require_roles([UserRole.ADMIN])
 
 
 @router.get("", response_model=list[TopicOut])
@@ -51,7 +54,7 @@ async def get_topic(
 @router.get("/{topic_id}/sources", response_model=list[SourceOut])
 async def list_sources(
     topic_id: int,
-    _: UserORM = Depends(get_current_user),
+    _: UserORM = Depends(editor),
     service: TopicService = Depends(get_topic_service),
 ) -> list[SourceOut]:
     return [SourceOut.model_validate(s) for s in await service.list_sources(topic_id)]

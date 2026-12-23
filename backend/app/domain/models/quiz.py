@@ -15,6 +15,7 @@ from backend.app.domain.enums import (
     SourceStatus,
     SourceType,
 )
+from backend.app.domain.models.material_values import name_key
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -87,6 +88,7 @@ class Quiz:
     description: str
     variant: int
     status: QuizStatus = QuizStatus.DRAFT
+    revision: int = 1
     updated_at: datetime | None = None
     id: int | None = None
     created_at: datetime | None = None
@@ -94,6 +96,8 @@ class Quiz:
     def __post_init__(self) -> None:
         if not 1 <= self.variant <= 5:
             raise ValueError("Invalid quiz variant")
+        if self.revision < 1:
+            raise ValueError("Invalid quiz revision")
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)
@@ -139,7 +143,7 @@ def validate_options(options: tuple[QuestionOption, ...]) -> None:
         raise ValueError("Four distinct option positions are required")
     if len({o.question_id for o in options}) != 1:
         raise ValueError("Options must belong to the same question")
-    if len({" ".join(o.text.split()).casefold() for o in options}) != 4:
+    if len({name_key(o.text) for o in options}) != 4:
         raise ValueError("Option texts must be distinct")
     if sum(o.is_correct for o in options) != 1:
         raise ValueError("Exactly one correct option is required")

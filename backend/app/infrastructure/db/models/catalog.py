@@ -172,6 +172,7 @@ class QuizORM(Base):
         ),
         UniqueConstraint("generation_job_id", "variant", name="uq_quiz_job_variant"),
         CheckConstraint("variant BETWEEN 1 AND 5", name="ck_quiz_variant"),
+        CheckConstraint("revision >= 1", name="ck_quiz_revision"),
     )
 
     topic_id: Mapped[int] = mapped_column(
@@ -183,6 +184,7 @@ class QuizORM(Base):
     title: Mapped[str] = mapped_column(String(255))
     description: Mapped[str] = mapped_column(Text)
     variant: Mapped[int]
+    revision: Mapped[int] = mapped_column(default=1)
     status: Mapped[QuizStatus] = mapped_column(
         Enum(
             QuizStatus,

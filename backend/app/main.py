@@ -15,6 +15,7 @@ from backend.app.api.routers.admin import router as admin_router
 from backend.app.api.routers.auth import router as auth_router
 from backend.app.api.routers.generation import router as generation_router
 from backend.app.api.routers.health import router as health_router
+from backend.app.api.routers.quizzes import router as quizzes_router
 from backend.app.api.routers.topics import router as topics_router
 from backend.app.api.schemas.error_response import ErrorResponse
 from backend.app.application.health import check_ready
@@ -102,6 +103,7 @@ def create_app() -> FastAPI:
     application.include_router(admin_router)
     application.include_router(topics_router)
     application.include_router(generation_router)
+    application.include_router(quizzes_router)
     application.mount(
         "/media",
         PublicMediaFiles(

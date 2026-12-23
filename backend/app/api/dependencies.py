@@ -1,5 +1,6 @@
 from collections.abc import Awaitable, Callable
 from functools import lru_cache
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import Depends, Request
@@ -10,6 +11,7 @@ from backend.app.application.jobs.service import GenerationJobService
 from backend.app.application.security.audit_service import AuditService, record_denial
 from backend.app.application.services.admin_users_service import AdminUsersService
 from backend.app.application.services.auth_service import AuthService
+from backend.app.application.services.quiz_editor import QuizEditorService
 from backend.app.application.services.topic_service import TopicService
 from backend.app.config import Config, get_config
 from backend.app.domain.models.user import UserRole
@@ -82,6 +84,18 @@ def get_audit_service(
     repo: AuditRepository = Depends(get_audit_repository),
 ) -> AuditService:
     return AuditService(repo=repo)
+
+
+def get_quiz_editor(
+    quizzes: QuizRepository = Depends(get_quiz_repository),
+    topics: TopicRepository = Depends(get_topic_repository),
+    sources: SourceRepository = Depends(get_source_repository),
+    audit: AuditService = Depends(get_audit_service),
+    config: Config = Depends(get_config),
+) -> QuizEditorService:
+    return QuizEditorService(
+        quizzes, topics, sources, Path(config.user_data.base_path) / "media", audit
+    )
 
 
 def get_auth_service(

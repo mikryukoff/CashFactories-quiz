@@ -3,6 +3,8 @@
 Итерация I01 добавляет 11 таблиц к схеме Common. Ревизия Alembic
 `02da6bf7287c` следует за `e2bfbaf7bfd5`. Таблицы `users`, `audit_log`,
 `auth_grants`, `login_windows` сохраняют прежнюю структуру.
+I05 добавляет ревизию `2579824376d9`, вводящую `quizzes.revision`.
+Существующие строки draft и ready получают revision=1.
 
 ## Типы и общие соглашения
 
@@ -24,7 +26,7 @@
 | topics | Популярные темы | external_id VARCHAR(255), title VARCHAR(255), description TEXT, category VARCHAR(100), source_url TEXT, image_url TEXT NULL, popularity_value BIGINT, popularity_rank INT, popularity_date DATE, fetched_at DATETIME |
 | sources | Полученные материалы и доказательства | topic_id FK topics, type VARCHAR(7), title VARCHAR(255), url TEXT, content TEXT NULL, media_path VARCHAR(1024) NULL, license VARCHAR(255) NULL, author TEXT NULL, metadata JSON, status VARCHAR(6), fetched_at DATETIME |
 | generation_jobs | Состояние задания генерации | topic_id FK topics, user_id FK users, request_id VARCHAR(64), status VARCHAR(9), stage VARCHAR(20) NULL, progress INT, generator_type VARCHAR(5), retry_count INT, error_message TEXT NULL, started_at DATETIME NULL, finished_at DATETIME NULL |
-| quizzes | Варианты викторин | topic_id FK topics, generation_job_id FK generation_jobs, title VARCHAR(255), description TEXT, variant INT, status VARCHAR(5), updated_at DATETIME |
+| quizzes | Варианты викторин | topic_id FK topics, generation_job_id FK generation_jobs, title VARCHAR(255), description TEXT, variant INT, status VARCHAR(5), revision INT, updated_at DATETIME |
 | questions | Редактируемые вопросы | quiz_id FK quizzes, image_source_id FK sources NULL, text TEXT, explanation TEXT, type VARCHAR(15), difficulty INT, position INT, revision INT, is_reviewed BOOL, updated_at DATETIME |
 | question_options | Варианты ответа | question_id FK questions, text TEXT, is_correct BOOL, position INT |
 | question_sources | Доказательная база вопроса | question_id FK questions, source_id FK sources, evidence TEXT |
@@ -46,7 +48,8 @@ generating_questions, validating_questions, saving_results.
 Прогресс 0–100, число повторов ≥ 0. Уникальный request_id обеспечивает
 основу идемпотентности. Сценарий повторного запуска относится к I04.
 
-Викторина по умолчанию draft, допустимы draft/ready. Вариант 1–5.
+Викторина по умолчанию draft, допустимы draft/ready. Вариант 1–5,
+revision ≥ 1 (по умолчанию 1), используется для optimistic concurrency.
 Вопрос имеет механику multiple_choice/image_guess, сложность 1–3,
 позицию 1–5, revision ≥ 1 (по умолчанию 1), is_reviewed по умолчанию false.
 Позиции вариантов ответа 1–4. Связь question_sources хранит evidence,
@@ -154,8 +157,8 @@ I01 проверяет локальные инварианты в доменны
 - I03 и I05 — ровно четыре различных варианта с одним правильным ответом
   через `validate_options`, полный набор из пяти вопросов, пакет из пяти
   викторин, наличие evidence, тип изображения и принадлежность источников
-  теме викторины. При изменении вопроса нужно блокировать родительский
-  вопрос, проверять revision, сохранять варианты и evidence атомарно.
+  теме викторины. I05 блокирует сначала викторину, затем вопрос, проверяет
+  revision, сохраняет варианты, evidence и редакторский аудит атомарно.
 - I04 — переходы статусов, timestamps, повтор задания и соответствие темы
   задания теме викторины.
 - I06 — принадлежность попытки игроку и вопросов викторине, полный и

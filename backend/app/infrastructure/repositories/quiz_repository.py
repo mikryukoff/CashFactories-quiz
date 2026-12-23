@@ -1,6 +1,8 @@
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from backend.app.domain.enums import QuizStatus
+from backend.app.domain.models.quiz import QuestionOption, QuestionSource
 from backend.app.infrastructure.db.models.catalog import (
     QuestionOptionORM,
     QuestionORM,
@@ -25,12 +27,17 @@ class QuizRepository:
             QuizORM, entity_id, with_for_update=for_update, populate_existing=for_update
         )
 
-    async def list_for_topic(self, topic_id: int) -> list[QuizORM]:
-        result = await self._session.scalars(
+    async def list_for_topic(
+        self, topic_id: int, *, ready_only: bool = False
+    ) -> list[QuizORM]:
+        stmt = (
             select(QuizORM)
             .where(QuizORM.topic_id == topic_id)
             .order_by(QuizORM.variant, QuizORM.id)
         )
+        if ready_only:
+            stmt = stmt.where(QuizORM.status == QuizStatus.READY)
+        result = await self._session.scalars(stmt)
         return list(result)
 
     async def list_for_job(
@@ -61,12 +68,17 @@ class QuizRepository:
             populate_existing=for_update,
         )
 
-    async def list_questions(self, quiz_id: int) -> list[QuestionORM]:
-        result = await self._session.scalars(
+    async def list_questions(
+        self, quiz_id: int, *, for_update: bool = False
+    ) -> list[QuestionORM]:
+        stmt = (
             select(QuestionORM)
             .where(QuestionORM.quiz_id == quiz_id)
             .order_by(QuestionORM.position, QuestionORM.id)
         )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
+        result = await self._session.scalars(stmt)
         return list(result)
 
     async def add_option(self, entity: QuestionOptionORM) -> QuestionOptionORM:
@@ -74,23 +86,80 @@ class QuizRepository:
         await self._session.flush()
         return entity
 
-    async def list_options(self, question_id: int) -> list[QuestionOptionORM]:
-        result = await self._session.scalars(
+    async def list_options(
+        self, question_id: int, *, for_update: bool = False
+    ) -> list[QuestionOptionORM]:
+        stmt = (
             select(QuestionOptionORM)
             .where(QuestionOptionORM.question_id == question_id)
             .order_by(QuestionOptionORM.position, QuestionOptionORM.id)
         )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
+        result = await self._session.scalars(stmt)
         return list(result)
+
+    async def replace_options(
+        self, question_id: int, options: tuple[QuestionOption, ...]
+    ) -> None:
+        await self._session.execute(
+            delete(QuestionOptionORM).where(
+                QuestionOptionORM.question_id == question_id
+            )
+        )
+        self._session.add_all(
+            [
+                QuestionOptionORM(
+                    question_id=question_id,
+                    position=option.position,
+                    text=option.text,
+                    is_correct=option.is_correct,
+                )
+                for option in options
+            ]
+        )
+        await self._session.flush()
 
     async def add_source(self, entity: QuestionSourceORM) -> QuestionSourceORM:
         self._session.add(entity)
         await self._session.flush()
         return entity
 
-    async def list_sources(self, question_id: int) -> list[QuestionSourceORM]:
-        result = await self._session.scalars(
+    async def list_sources(
+        self, question_id: int, *, for_update: bool = False
+    ) -> list[QuestionSourceORM]:
+        stmt = (
             select(QuestionSourceORM)
             .where(QuestionSourceORM.question_id == question_id)
             .order_by(QuestionSourceORM.source_id, QuestionSourceORM.id)
         )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
+        result = await self._session.scalars(stmt)
         return list(result)
+
+    async def replace_sources(
+        self, question_id: int, sources: tuple[QuestionSource, ...]
+    ) -> None:
+        await self._session.execute(
+            delete(QuestionSourceORM).where(
+                QuestionSourceORM.question_id == question_id
+            )
+        )
+        self._session.add_all(
+            [
+                QuestionSourceORM(
+                    question_id=question_id,
+                    source_id=source.source_id,
+                    evidence=source.evidence,
+                )
+                for source in sources
+            ]
+        )
+        await self._session.flush()
+
+    async def flush(self) -> None:
+        await self._session.flush()
+
+    async def refresh(self, entity: QuizORM | QuestionORM) -> None:
+        await self._session.refresh(entity)

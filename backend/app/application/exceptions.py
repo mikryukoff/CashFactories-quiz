@@ -17,6 +17,9 @@ __all__ = [
     "InsufficientGenerationMaterialsError",
     "InvalidGeneratedPackageError",
     "LLMGenerationError",
+    "QuizValidationError",
+    "QuizNotReadyError",
+    "RevisionConflictError",
     "NotFoundError",
     "TooManyRequestsError",
     "UnauthorizedError",
@@ -52,6 +55,28 @@ class InsufficientGenerationMaterialsError(ValidationError):
 
 class InvalidGeneratedPackageError(ValidationError):
     error_code = "invalid_generated_package"
+
+
+class QuizValidationError(ValidationError):
+    error_code = "quiz_validation_error"
+
+
+class QuizNotReadyError(ConflictError):
+    error_code = "quiz_not_ready"
+
+
+class RevisionConflictError(ConflictError):
+    error_code = "revision_conflict"
+
+    def __init__(self, resource_id: int, expected: int, current: int) -> None:
+        super().__init__(
+            "Resource was modified. Reload it before editing.",
+            details={
+                "id": resource_id,
+                "expected_revision": expected,
+                "current_revision": current,
+            },
+        )
 
 
 class LLMGenerationError(ApplicationError):

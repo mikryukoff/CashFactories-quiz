@@ -21,6 +21,10 @@ def knowledge_key(candidate: QuestionCandidate) -> KnowledgeKey:
     )
 
 
+def question_text_key(text: str) -> str:
+    return " ".join(re.findall(r"\w+", name_key(text)))
+
+
 def prompt_key(candidate: QuestionCandidate) -> PromptKey:
     # Identical visual prompts are legitimate when the images differ.
     if candidate.image is not None:
@@ -28,7 +32,7 @@ def prompt_key(candidate: QuestionCandidate) -> PromptKey:
     return (
         candidate.topic_id,
         "text",
-        " ".join(re.findall(r"\w+", name_key(candidate.text))),
+        question_text_key(candidate.text),
     )
 
 
