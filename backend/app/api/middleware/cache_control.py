@@ -17,8 +17,11 @@ def register_cache_control(application: FastAPI) -> None:
         call_next: Callable[[Request], Awaitable[Response]],
     ) -> Response:
         response = await call_next(request)
-        if request.method in {"GET", "HEAD"} and _is_frontend_static_path(
-            request.url.path
+        path = request.url.path
+        if (
+            path.startswith("/api/attempts")
+            or (path.startswith("/api/quizzes/") and path.endswith("/attempts"))
+            or (request.method in {"GET", "HEAD"} and _is_frontend_static_path(path))
         ):
             response.headers["Cache-Control"] = (
                 "no-store, no-cache, must-revalidate, max-age=0"

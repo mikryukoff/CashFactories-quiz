@@ -10,6 +10,7 @@ from backend.app.application.exceptions import ForbiddenError, UnauthorizedError
 from backend.app.application.jobs.service import GenerationJobService
 from backend.app.application.security.audit_service import AuditService, record_denial
 from backend.app.application.services.admin_users_service import AdminUsersService
+from backend.app.application.services.attempt_service import AttemptService
 from backend.app.application.services.auth_service import AuthService
 from backend.app.application.services.quiz_editor import QuizEditorService
 from backend.app.application.services.topic_service import TopicService
@@ -105,6 +106,14 @@ def get_auth_service(
     config: Config = Depends(get_config),
 ) -> AuthService:
     return AuthService(sessions=sessions, users=users, audit=audit, config=config)
+
+
+def get_attempt_service(
+    attempts: AttemptRepository = Depends(get_attempt_repository),
+    editor: QuizEditorService = Depends(get_quiz_editor),
+    config: Config = Depends(get_config),
+) -> AttemptService:
+    return AttemptService(attempts, editor, Path(config.user_data.base_path) / "media")
 
 
 def get_admin_users_service(

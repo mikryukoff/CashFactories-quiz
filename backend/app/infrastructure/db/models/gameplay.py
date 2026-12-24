@@ -2,10 +2,12 @@ from datetime import datetime
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     CheckConstraint,
     Enum,
     ForeignKey,
     Index,
+    String,
     Text,
     UniqueConstraint,
 )
@@ -32,12 +34,27 @@ class AttemptORM(Base):
             name="ck_attempt_completion",
         ),
         Index("ix_attempts_user_started", "user_id", "started_at"),
+        UniqueConstraint("user_id", "request_id", name="uq_attempt_user_request"),
+        CheckConstraint(
+            "request_id IS NULL OR (quiz_title IS NOT NULL AND "
+            "quiz_revision IS NOT NULL AND quiz_revision >= 1 AND "
+            "topic_id IS NOT NULL AND max_score = 5)",
+            name="ck_attempt_context",
+        ),
     )
 
     quiz_id: Mapped[int] = mapped_column(
         ForeignKey("quizzes.id", ondelete="RESTRICT"), index=True
     )
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"))
+    # Nullable context preserves rows created before the public gameplay API.
+    request_id: Mapped[str | None] = mapped_column(String(36))
+    preview: Mapped[bool] = mapped_column(Boolean, default=False)
+    quiz_title: Mapped[str | None] = mapped_column(String(255))
+    quiz_revision: Mapped[int | None]
+    topic_id: Mapped[int | None] = mapped_column(
+        ForeignKey("topics.id", ondelete="RESTRICT"), index=True
+    )
     status: Mapped[AttemptStatus] = mapped_column(
         Enum(
             AttemptStatus,

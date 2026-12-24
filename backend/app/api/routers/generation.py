@@ -55,13 +55,12 @@ async def generation_status(
 )
 async def retry_generation(
     job_id: int,
-    body: GenerationRetryRequest | None = None,
+    body: GenerationRetryRequest,
     user: UserORM = Depends(editor),
     service: GenerationJobService = Depends(get_generation_service),
 ) -> GenerationOut:
-    retry = body or GenerationRetryRequest()
     return job_response(
         await service.retry(
-            job_id, user.id, retry.generator_type, retry.expected_retry_count
+            job_id, user.id, body.generator_type, body.expected_retry_count
         )
     )

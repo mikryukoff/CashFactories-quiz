@@ -19,6 +19,7 @@ __all__ = [
     "LLMGenerationError",
     "QuizValidationError",
     "QuizNotReadyError",
+    "GameplayMediaUnavailableError",
     "RevisionConflictError",
     "NotFoundError",
     "TooManyRequestsError",
@@ -63,6 +64,11 @@ class QuizValidationError(ValidationError):
 
 class QuizNotReadyError(ConflictError):
     error_code = "quiz_not_ready"
+
+
+class GameplayMediaUnavailableError(ApplicationError):
+    error_code = "gameplay_media_unavailable"
+    status_code = 503
 
 
 class RevisionConflictError(ConflictError):

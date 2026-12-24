@@ -105,13 +105,29 @@ class QuizEditorService:
         self, quiz: QuizORM, *, for_update: bool = False
     ) -> QuizDetails:
         questions = await self.quizzes.list_questions(quiz.id, for_update=for_update)
+        ids = [q.id for q in questions]
+        options = await self.quizzes.list_quiz_options(ids, for_update=for_update)
+        links = await self.quizzes.list_quiz_sources(ids, for_update=for_update)
+        source_ids = {link.source_id for link in links} | {
+            q.image_source_id for q in questions if q.image_source_id is not None
+        }
+        sources = await self.sources.get_many(source_ids, for_update=for_update)
+        if any(link.source_id not in sources for link in links):
+            raise NotFoundError("Question source not found")
         return QuizDetails(
             quiz,
             tuple(
-                [
-                    await self._question_details(question, for_update=for_update)
-                    for question in questions
-                ]
+                QuestionDetails(
+                    question,
+                    tuple(o for o in options if o.question_id == question.id),
+                    tuple(
+                        EvidenceDetails(link, sources[link.source_id])
+                        for link in links
+                        if link.question_id == question.id
+                    ),
+                    sources.get(question.image_source_id or 0),
+                )
+                for question in questions
             ),
         )
 
@@ -253,11 +269,20 @@ class QuizEditorService:
         return question, options, sources
 
     async def _validate_sources(
-        self, topic_id: int, question: Question, sources: tuple[QuestionSource, ...]
+        self,
+        topic_id: int,
+        question: Question,
+        sources: tuple[QuestionSource, ...],
+        *,
+        resolved_sources: dict[int, SourceORM] | None = None,
     ) -> str | None:
         resolved: dict[int, SourceORM] = {}
         for link in sources:
-            source = await self.sources.get_by_id(link.source_id)
+            source = (
+                resolved_sources.get(link.source_id)
+                if resolved_sources is not None
+                else await self.sources.get_by_id(link.source_id)
+            )
             if (
                 source is None
                 or source.topic_id != topic_id
@@ -304,6 +329,47 @@ class QuizEditorService:
                 str(exc), details={"question_id": question.id, "source_id": image.id}
             ) from exc
         return image.media_path.split(".", 1)[0]
+
+    async def playable_details(self, quiz: QuizORM, *, preview: bool) -> QuizDetails:
+        """Validate a locked aggregate using the same rules as publication."""
+        details = await self._quiz_details(quiz, for_update=True)
+        await self._validate_quiz(details, require_review=not preview)
+        return details
+
+    async def _validate_quiz(
+        self, details: QuizDetails, *, require_review: bool = True
+    ) -> None:
+        quiz = details.quiz
+        if not quiz.title.strip() or len(details.questions) != QUESTIONS_PER_QUIZ:
+            raise QuizValidationError(
+                "Quiz requires a title and five questions", details={"quiz_id": quiz.id}
+            )
+        unreviewed = [
+            q.question.id for q in details.questions if not q.question.is_reviewed
+        ]
+        if require_review and unreviewed:
+            raise QuizNotReadyError(
+                "Review all questions before publishing",
+                details={"quiz_id": quiz.id, "unreviewed_question_ids": unreviewed},
+            )
+        checked = []
+        for item in details.questions:
+            question, _, sources = self._content(
+                item, QuestionChanges(item.question.revision)
+            )
+            image_digest = await self._validate_sources(
+                quiz.topic_id,
+                question,
+                sources,
+                resolved_sources={e.source.id: e.source for e in item.sources},
+            )
+            checked.append((question, image_digest))
+        try:
+            validate_quiz_composition(
+                quiz.id, tuple(checked), require_review=require_review
+            )
+        except ValueError as exc:
+            raise QuizValidationError(str(exc), details={"quiz_id": quiz.id}) from exc
 
     async def patch_question(
         self, question_id: int, changes: QuestionChanges, *, actor_id: int
@@ -400,31 +466,7 @@ class QuizEditorService:
     ) -> QuizDetails:
         quiz = await self._lock_quiz(quiz_id, expected_revision)
         details = await self._quiz_details(quiz, for_update=True)
-        if not quiz.title.strip() or len(details.questions) != QUESTIONS_PER_QUIZ:
-            raise QuizValidationError(
-                "Quiz requires a title and five questions", details={"quiz_id": quiz_id}
-            )
-        unreviewed = [
-            q.question.id for q in details.questions if not q.question.is_reviewed
-        ]
-        if unreviewed:
-            raise QuizNotReadyError(
-                "Review all questions before publishing",
-                details={"quiz_id": quiz_id, "unreviewed_question_ids": unreviewed},
-            )
-        checked = []
-        for item in details.questions:
-            question, _, sources = self._content(
-                item, QuestionChanges(item.question.revision)
-            )
-            image_digest = await self._validate_sources(
-                quiz.topic_id, question, sources
-            )
-            checked.append((question, image_digest))
-        try:
-            validate_quiz_composition(quiz.id, tuple(checked))
-        except ValueError as exc:
-            raise QuizValidationError(str(exc), details={"quiz_id": quiz.id}) from exc
+        await self._validate_quiz(details)
         if quiz.status != QuizStatus.READY:
             quiz.status = QuizStatus.READY
             quiz.revision += 1
@@ -440,8 +482,8 @@ class QuizEditorService:
                     "previous_status": QuizStatus.DRAFT.value,
                     "status": quiz.status.value,
                     "question_revisions": [
-                        {"id": question.id, "revision": question.revision}
-                        for question, _ in checked
+                        {"id": item.question.id, "revision": item.question.revision}
+                        for item in details.questions
                     ],
                 },
             )

@@ -23,7 +23,7 @@ class GenerationRetryRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     generator_type: GeneratorType | None = None
-    expected_retry_count: int | None = Field(default=None, ge=0)
+    expected_retry_count: int = Field(ge=0, strict=True)
 
 
 class GeneratedQuizOut(BaseModel):

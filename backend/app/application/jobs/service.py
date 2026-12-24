@@ -56,8 +56,8 @@ class GenerationJobService:
         self,
         job_id: int,
         user_id: int,
-        generator_type: GeneratorType | None = None,
-        expected_retry_count: int | None = None,
+        generator_type: GeneratorType | None,
+        expected_retry_count: int,
     ) -> JobDetails:
         async with get_session_factory().begin() as session:
             job = await GenerationJobRepository(session).get_by_id(
@@ -65,17 +65,13 @@ class GenerationJobService:
             )
             if job is None or job.user_id != user_id:
                 raise NotFoundError("Generation job not found")
-            if (
-                expected_retry_count is not None
-                and expected_retry_count > job.retry_count
-            ):
+            if expected_retry_count > job.retry_count:
                 raise ConflictError("Generation retry counter does not match")
             quizzes = await QuizRepository(session).list_for_job(
                 job.id, for_update=True
             )
             if job.status != GenerationStatus.FAILED or (
-                expected_retry_count is not None
-                and expected_retry_count < job.retry_count
+                expected_retry_count < job.retry_count
             ):
                 return JobDetails(
                     job,

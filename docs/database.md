@@ -5,6 +5,8 @@
 `auth_grants`, `login_windows` сохраняют прежнюю структуру.
 I05 добавляет ревизию `2579824376d9`, вводящую `quizzes.revision`.
 Существующие строки draft и ready получают revision=1.
+I06 добавляет ревизию `9c51750b6e02` для контекста попытки, preview и
+защиты от повторного создания. Существующие попытки сохраняются.
 
 ## Типы и общие соглашения
 
@@ -59,7 +61,7 @@ revision ≥ 1 (по умолчанию 1), используется для opti
 
 | Таблица | Назначение | Поля и типы (кроме общих) |
 |---|---|---|
-| attempts | Попытки игрока | quiz_id FK quizzes, user_id FK users, status VARCHAR(9), score INT, max_score INT, started_at DATETIME, completed_at DATETIME NULL |
+| attempts | Попытки игрока | quiz_id FK quizzes, user_id FK users, status VARCHAR(9), score INT, max_score INT, started_at DATETIME, completed_at DATETIME NULL, request_id VARCHAR(36) NULL, preview BOOL, quiz_title VARCHAR(255) NULL, quiz_revision INT NULL, topic_id FK topics NULL |
 | attempt_questions | Снимки и ответы | attempt_id FK attempts, question_id FK questions, question_revision INT, question_snapshot JSON, selected_option_id INT NULL, is_correct BOOL NULL, difficulty INT, shown_position INT NULL, answered_at DATETIME NULL |
 | adaptation_profiles | Состояние сложности по пользователю и теме | user_id FK users, topic_id FK topics, difficulty_level INT, correct_streak INT, incorrect_streak INT, total_answers INT, correct_answers INT, updated_at DATETIME |
 | adaptation_events | История адаптации | profile_id FK adaptation_profiles, attempt_question_id FK attempt_questions NULL, event_type VARCHAR(6), old_difficulty INT, new_difficulty INT, reason TEXT |
@@ -67,6 +69,12 @@ revision ≥ 1 (по умолчанию 1), используется для opti
 Попытка начинается в active с score 0, max_score 5 и текущим UTC started_at.
 Статус active требует completed_at NULL, completed требует дату завершения.
 CHECK обеспечивает 0 ≤ score ≤ max_score и max_score ≥ 1.
+Новые попытки имеют request_id, историческое название, ревизию, topic_id
+и max_score=5 (CHECK ck_attempt_context). Preview хранится явно. Для
+существующих записей до I06 миграция оставляет исторический контекст NULL
+и устанавливает preview=false. Актуальная редакция не используется для
+восстановления исторического контекста. Downgrade удаляет новые
+поля и ограничения, сохраняет исходные записи и JSON-снимки.
 
 Снимок хранит вопрос на момент старта попытки. `question_revision` ≥ 1,
 `difficulty` 1–3. JSON-объект содержит текст, тип, сложность, изображение,
@@ -102,7 +110,7 @@ CHECK ограничивает сложность 1–3, correct_answers диа�
 | questions | (quiz_id, position) | image_source_id |
 | question_options | (question_id, position) | — |
 | question_sources | (question_id, source_id) | source_id |
-| attempts | — | quiz_id, (user_id, started_at) |
+| attempts | (user_id, request_id) | quiz_id, topic_id, (user_id, started_at) |
 | attempt_questions | (attempt_id, question_id), (attempt_id, shown_position) | question_id |
 | adaptation_profiles | (user_id, topic_id) | topic_id |
 | adaptation_events | attempt_question_id | (profile_id, created_at) |
@@ -125,6 +133,7 @@ erDiagram
     TOPICS ||--o{ SOURCES : contains
     TOPICS ||--o{ GENERATION_JOBS : generates
     TOPICS ||--o{ QUIZZES : groups
+    TOPICS o|--o{ ATTEMPTS : historical_topic
     TOPICS ||--o{ ADAPTATION_PROFILES : tracks
     GENERATION_JOBS ||--o{ QUIZZES : produces
     QUIZZES ||--o{ QUESTIONS : contains
@@ -164,6 +173,10 @@ I01 проверяет локальные инварианты в доменны
 - I06 — принадлежность попытки игроку и вопросов викторине, полный и
   неизменяемый набор JSON-снимков, принадлежность selected_option_id
   снимку, отсутствие повторного ответа, score и безопасная выдача клиенту.
+  Создание блокирует quiz → attempt → questions/options/sources.
+  Next и answer блокируют attempt → attempt_questions. Пятый ответ в
+  той же транзакции устанавливает completed и completed_at. История
+  фильтруется в MySQL по владельцу, preview=false и контексту I06.
 - I07 — атомарное изменение попытки, профиля и события по ответу,
   соответствие пользователя и темы, сброс серий и выбор следующего вопроса.
 

@@ -310,9 +310,25 @@ async def test_worker_rolls_back_and_persists_failed_state(
             assert "untrusted" not in failed["error_message"]
             async with get_session_factory()() as session:
                 assert not await QuizRepository(session).list_for_job(job["id"])
-            monkeypatch.setattr(QuizRepository, "add_option", original)
-            response = await client.post(f"/api/generation/{job['id']}/retry")
+            url = f"/api/generation/{job['id']}/retry"
+            assert (await client.post(url)).status_code == 422
+            assert (await client.post(url, json={})).status_code == 422
+            calls = 0
+            response = await client.post(url, json={"expected_retry_count": 0})
             assert response.status_code == 202 and response.json()["retry_count"] == 1
+            failed_again = await wait_status(client, job["id"], "failed")
+            assert failed_again["retry_count"] == 1
+            for params in (
+                {"expected_retry_count": 0},
+                {"expected_retry_count": 0, "generator_type": "llm"},
+            ):
+                assert (await client.post(url, json=params)).json() == failed_again
+            assert (
+                await client.post(url, json={"expected_retry_count": 2})
+            ).status_code == 409
+            monkeypatch.setattr(QuizRepository, "add_option", original)
+            response = await client.post(url, json={"expected_retry_count": 1})
+            assert response.status_code == 202 and response.json()["retry_count"] == 2
             completed = await wait_status(client, job["id"], "completed")
             assert len(completed["quizzes"]) == 5
 
@@ -564,7 +580,10 @@ async def test_generation_access_is_limited_to_editor_and_owner() -> None:
                         await other.get(f"/api/generation/{job_id}")
                     ).status_code == status_code
                     assert (
-                        await other.post(f"/api/generation/{job_id}/retry")
+                        await other.post(
+                            f"/api/generation/{job_id}/retry",
+                            json={"expected_retry_count": 0},
+                        )
                     ).status_code == status_code
                     reused = await other.post(url, json={"request_id": request_id})
                     assert reused.status_code == (403 if role == "user" else 409)

@@ -19,6 +19,16 @@ class SourceRepository:
     async def get_by_id(self, entity_id: int) -> SourceORM | None:
         return await self._session.get(SourceORM, entity_id)
 
+    async def get_many(
+        self, ids: set[int], *, for_update: bool = False
+    ) -> dict[int, SourceORM]:
+        stmt = select(SourceORM).where(SourceORM.id.in_(ids)).order_by(SourceORM.id)
+        if for_update:
+            stmt = stmt.with_for_update(read=True).execution_options(
+                populate_existing=True
+            )
+        return {row.id: row for row in await self._session.scalars(stmt)}
+
     async def add_versions(
         self, topic_id: int, sources: list[SourceORM]
     ) -> list[SourceORM]:

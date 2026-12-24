@@ -37,7 +37,10 @@ def validate_question_content(
 
 
 def validate_quiz_composition(
-    quiz_id: int, questions: tuple[tuple[Question, str | None], ...]
+    quiz_id: int,
+    questions: tuple[tuple[Question, str | None], ...],
+    *,
+    require_review: bool = True,
 ) -> None:
     if (
         len(questions) != QUESTIONS_PER_QUIZ
@@ -45,7 +48,7 @@ def validate_quiz_composition(
         or any(q.quiz_id != quiz_id for q, _ in questions)
     ):
         raise ValueError("Quiz must contain five questions in distinct positions")
-    if any(not q.is_reviewed for q, _ in questions):
+    if require_review and any(not q.is_reviewed for q, _ in questions):
         raise ValueError("All questions must be reviewed")
     keys = set()
     for question, image_digest in questions:

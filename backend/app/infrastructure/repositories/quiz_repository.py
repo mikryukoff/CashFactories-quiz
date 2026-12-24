@@ -99,6 +99,18 @@ class QuizRepository:
         result = await self._session.scalars(stmt)
         return list(result)
 
+    async def list_quiz_options(
+        self, question_ids: list[int], *, for_update: bool = False
+    ) -> list[QuestionOptionORM]:
+        stmt = (
+            select(QuestionOptionORM)
+            .where(QuestionOptionORM.question_id.in_(question_ids))
+            .order_by(QuestionOptionORM.question_id, QuestionOptionORM.position)
+        )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
+        return list(await self._session.scalars(stmt))
+
     async def replace_options(
         self, question_id: int, options: tuple[QuestionOption, ...]
     ) -> None:
@@ -137,6 +149,18 @@ class QuizRepository:
             stmt = stmt.with_for_update().execution_options(populate_existing=True)
         result = await self._session.scalars(stmt)
         return list(result)
+
+    async def list_quiz_sources(
+        self, question_ids: list[int], *, for_update: bool = False
+    ) -> list[QuestionSourceORM]:
+        stmt = (
+            select(QuestionSourceORM)
+            .where(QuestionSourceORM.question_id.in_(question_ids))
+            .order_by(QuestionSourceORM.question_id, QuestionSourceORM.source_id)
+        )
+        if for_update:
+            stmt = stmt.with_for_update().execution_options(populate_existing=True)
+        return list(await self._session.scalars(stmt))
 
     async def replace_sources(
         self, question_id: int, sources: tuple[QuestionSource, ...]

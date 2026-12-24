@@ -79,6 +79,24 @@ def violations(path: Path, source: str) -> list[str]:
                         (k.value for k in dec.keywords if k.arg == "response_model"),
                         None,
                     )
+                    # Binary image routes declare their media contract in OpenAPI
+                    # and return a raw Response. JSON routes still need schemas.
+                    keywords = {k.arg: k.value for k in dec.keywords}
+                    if (
+                        ast.unparse(dec.func) == "router.get"
+                        and isinstance(model, ast.Constant)
+                        and model.value is None
+                        and ast.unparse(
+                            keywords.get("response_class", ast.Constant(None))
+                        )
+                        == "Response"
+                        and node.returns is not None
+                        and ast.unparse(node.returns) == "Response"
+                        and imports.get("Response") == "fastapi.Response"
+                        and "image/png"
+                        in ast.unparse(keywords.get("responses", ast.Constant(None)))
+                    ):
+                        continue
                     for annotation in (model, node.returns):
                         if (
                             annotation is None
