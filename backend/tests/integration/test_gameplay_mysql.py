@@ -21,6 +21,7 @@ from backend.app.infrastructure.db.models.gameplay import (
     AttemptQuestionORM,
 )
 from backend.app.infrastructure.repositories.attempt_repository import AttemptRepository
+from backend.app.infrastructure.repositories.source_repository import SourceRepository
 from backend.app.main import create_app
 from backend.tests.integration.test_generation_jobs_mysql import (
     isolated as isolated,
@@ -162,6 +163,44 @@ async def counters() -> tuple[int, ...]:
                 )
             ]
         )
+
+
+async def test_publication_and_start_share_image_license_rule(game: Game) -> None:
+    quiz = next(
+        q
+        for q in game.quizzes
+        if any(item["image_source_id"] for item in q["questions"])
+    )
+    reviewed = await review_all(game.admin, quiz)
+    image_id = next(
+        q["image_source_id"] for q in quiz["questions"] if q["image_source_id"]
+    )
+    url = f"/api/quizzes/{quiz['id']}"
+    body = {"expected_revision": reviewed["revision"]}
+
+    async def set_license(value: str) -> None:
+        async with get_session_factory().begin() as session:
+            image = await SourceRepository(session).get_by_id(image_id)
+            assert image
+            image.license = value
+
+    try:
+        await set_license("CC BY-SA 4.0")
+        rejected = await game.admin.post(url + "/ready", json=body)
+        assert rejected.status_code == 422
+        assert rejected.json()["error"] == "quiz_validation_error"
+        assert (await game.admin.get(url)).json()["status"] == "draft"
+        await set_license("CC0 1.0")
+        assert (await game.admin.post(url + "/ready", json=body)).status_code == 200
+        await set_license("CC BY-SA 4.0")
+        before = await counters()
+        response = await game.player.post(
+            url + "/attempts", json={"request_id": str(uuid4())}
+        )
+        assert response.status_code == 422
+        assert await counters() == before
+    finally:
+        await set_license("CC0 1.0")
 
 
 async def test_start_snapshot_preview_roles_and_history(game: Game) -> None:
@@ -351,7 +390,8 @@ async def test_next_repeats_and_restricts_ownership(game: Game) -> None:
     assert current["position"] == 1 and current["score"] == 0
     assert all(set(o) == {"id", "text"} for o in current["options"])
     _, questions = await saved(attempt["id"])
-    assert [q.shown_position for q in questions] == [1, None, None, None, None]
+    assert issued_row(questions, current).shown_position == 1
+    assert sum(q.shown_position is None for q in questions) == 4
     assert [q.answered_at for q in questions] == [None] * 5
     for client in (game.admin, game.other):
         assert (await client.get(base + "/next")).status_code == 404
@@ -374,17 +414,21 @@ async def test_next_image_private_and_missing_file(game: Game, tmp_path: Path) -
     base = f"/api/attempts/{attempt['id']}"
     _, questions = await saved(attempt["id"])
     for q in questions:
+        assert (
+            await game.player.get(f"{base}/questions/{q.id}/image")
+        ).status_code == 404
+    for _ in questions:
+        current = await next_view(game.player, attempt["id"])
+        q = issued_row(questions, current)
         snapshot = q.question_snapshot
         if snapshot["image"]:
             image_question_id = q.id
             media_path = snapshot["image"]["media_path"]
             break
-        current = await next_view(game.player, attempt["id"])
         await respond(
             game.player, attempt["id"], current, snapshot["correct_option_id"]
         )
     image_url = f"{base}/questions/{image_question_id}/image"
-    assert (await game.player.get(image_url)).status_code == 404
     current = (await game.player.get(base + "/next")).json()
     assert current["image_url"] == image_url and current["mechanic"] == "image_guess"
     assert media_path not in str(current)
@@ -420,6 +464,10 @@ async def next_view(client: AsyncClient, attempt_id: int) -> dict:
     return response.json()
 
 
+def issued_row(rows: list[AttemptQuestionORM], current: dict) -> AttemptQuestionORM:
+    return next(q for q in rows if q.id == current["attempt_question_id"])
+
+
 def answer_body(current: dict, option_id: int) -> dict:
     return {
         "attempt_question_id": current["attempt_question_id"],
@@ -445,7 +493,7 @@ async def test_answer_validates_snapshot_and_concurrency(game: Game) -> None:
     attempt_id = attempt["id"]
     url = f"/api/attempts/{attempt_id}/answers"
     _, questions = await saved(attempt_id)
-    q1, q2, q3, *_ = questions
+    q1, q2, *_ = sorted(questions, key=lambda q: (abs(q.difficulty - 2), q.id))
     correct = q1.question_snapshot["correct_option_id"]
     wrong = next(o["id"] for o in q1.question_snapshot["options"] if o["id"] != correct)
     body = {"attempt_question_id": q1.id, "selected_option_id": correct}
@@ -508,7 +556,8 @@ async def test_answer_validates_snapshot_and_concurrency(game: Game) -> None:
     winner = next(r.json() for r in concurrently if r.status_code == 200)
     assert winner["score"] == 1 + int(winner["is_correct"])
     third = await next_view(game.player, attempt_id)
-    assert third["attempt_question_id"] == q3.id
+    q3 = issued_row(questions, third)
+    assert q3.id not in {q1.id, q2.id}
     wrong3 = next(
         o["id"]
         for o in q3.question_snapshot["options"]
@@ -527,7 +576,12 @@ async def test_answer_validates_snapshot_and_concurrency(game: Game) -> None:
         and sum(q.answered_at is not None for q in stored) == 3
     )
     assert (await next_view(game.player, attempt_id))["position"] == 4
-    assert await counters() == (before[0] + 2, before[1] + 10, *before[2:])
+    assert await counters() == (
+        before[0] + 2,
+        before[1] + 10,
+        before[2] + 1,
+        before[3] + 3,
+    )
 
 
 async def test_answer_rollback(game: Game, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -536,7 +590,7 @@ async def test_answer_rollback(game: Game, monkeypatch: pytest.MonkeyPatch) -> N
     attempt_id = attempt["id"]
     current = await next_view(game.player, attempt_id)
     _, questions = await saved(attempt_id)
-    correct = questions[0].question_snapshot["correct_option_id"]
+    correct = issued_row(questions, current).question_snapshot["correct_option_id"]
     original = AttemptRepository.flush
 
     async def fail_flush(self: AttemptRepository) -> None:
@@ -549,7 +603,7 @@ async def test_answer_rollback(game: Game, monkeypatch: pytest.MonkeyPatch) -> N
     )
     assert response.status_code == 500
     row, stored = await saved(attempt_id)
-    assert row.score == 0 and stored[0].answered_at is None
+    assert row.score == 0 and issued_row(stored, current).answered_at is None
     monkeypatch.setattr(AttemptRepository, "flush", original)
     assert (await respond(game.player, attempt_id, current, correct))["score"] == 1
 
@@ -557,7 +611,9 @@ async def test_answer_rollback(game: Game, monkeypatch: pytest.MonkeyPatch) -> N
 async def test_answer_uses_original_options_after_edit(game: Game) -> None:
     quiz = await publish(game.admin, game.quizzes[0])
     attempt = await start(game.player, quiz)
-    question = quiz["questions"][0]
+    question = min(
+        quiz["questions"], key=lambda q: (abs(q["difficulty"] - 2), q["position"])
+    )
     correct = next(o["id"] for o in question["options"] if o["is_correct"])
     options = [
         {
@@ -595,8 +651,9 @@ async def finish(
 ) -> dict:
     _, questions = await saved(attempt_id)
     for index in range(already_answered, 5):
-        snapshot = questions[index].question_snapshot
         current = await next_view(client, attempt_id)
+        snapshot = issued_row(questions, current).question_snapshot
+        assert snapshot["difficulty"] == current["difficulty"]
         assert current["position"] == index + 1
         assert current["text"] == snapshot["text"]
         assert current["options"] == snapshot["options"]
@@ -614,6 +671,7 @@ async def finish(
             else next(o["id"] for o in current["options"] if o["id"] != correct)
         )
         answered = await respond(client, attempt_id, current, selected)
+        assert answered["difficulty"] == current["difficulty"]
         assert answered["status"] == ("completed" if index == 4 else "active")
         assert answered["score"] == min(index + 1, correct_count)
         assert answered["answered_questions"] == index + 1
@@ -631,9 +689,16 @@ async def finish(
     assert sum(m["total"] for m in result["mechanics"]) == 5
     assert sum(m["correct"] for m in result["mechanics"]) == correct_count
     assert sum(m["incorrect"] for m in result["mechanics"]) == 5 - correct_count
+    assert {q["attempt_question_id"] for q in result["questions"]} == {
+        q.id for q in questions
+    }
     for index, question in enumerate(result["questions"]):
-        snapshot = questions[index].question_snapshot
-        assert question["position"] == question["source_position"] == index + 1
+        snapshot = issued_row(questions, question).question_snapshot
+        assert question["position"] == index + 1
+        assert question["source_position"] == snapshot["position"]
+        if result["preview"]:
+            assert question["source_position"] == index + 1
+            assert question["adaptation"] is None
         assert question["text"] == snapshot["text"]
         assert question["options"] == snapshot["options"]
         assert question["sources"] == snapshot["sources"]
@@ -700,7 +765,12 @@ async def test_full_package_and_history(game: Game) -> None:
         and filtered["items"][0]["attempt_id"] == results[0]["attempt_id"]
     )
     assert (await game.other.get("/api/attempts")).json()["total"] == 0
-    assert await counters() == (before[0] + 5, before[1] + 25, *before[2:])
+    assert await counters() == (
+        before[0] + 5,
+        before[1] + 25,
+        before[2] + 1,
+        before[3] + 25,
+    )
 
 
 async def test_historical_result_and_new_revision(game: Game) -> None:
@@ -711,8 +781,12 @@ async def test_historical_result_and_new_revision(game: Game) -> None:
     _, saved_questions = await saved(attempt_id)
     original = [q.question_snapshot for q in saved_questions]
     first = await next_view(game.player, attempt_id)
-    await respond(game.player, attempt_id, first, original[0]["correct_option_id"])
-    question = quiz["questions"][1]
+    first_snapshot = issued_row(saved_questions, first).question_snapshot
+    await respond(game.player, attempt_id, first, first_snapshot["correct_option_id"])
+    question = next(
+        q for q in quiz["questions"] if q["id"] != first_snapshot["question_id"]
+    )
+    source_index = question["position"] - 1
     new_correct = next(
         o["position"] for o in question["options"] if not o["is_correct"]
     )
@@ -749,7 +823,10 @@ async def test_historical_result_and_new_revision(game: Game) -> None:
     assert renamed.status_code == 200
     result = await finish(game.player, attempt_id, 5, already_answered=1)
     assert result["quiz_title"] == quiz["title"]
-    assert result["questions"][1]["text"] == question["text"]
+    historical = next(
+        q for q in result["questions"] if q["source_position"] == source_index + 1
+    )
+    assert historical["text"] == question["text"]
     assert [q.question_snapshot for q in (await saved(attempt_id))[1]] == original
     ready = await publish(game.admin, renamed.json())
     new = await start(game.player, ready)
@@ -758,10 +835,12 @@ async def test_historical_result_and_new_revision(game: Game) -> None:
         new_row.quiz_title == ready["title"]
         and new_row.quiz_revision == ready["revision"]
     )
-    assert new_questions[1].question_snapshot["text"] == changed.json()["text"]
     assert (
-        new_questions[1].question_snapshot["correct_option_id"]
-        != original[1]["correct_option_id"]
+        new_questions[source_index].question_snapshot["text"] == changed.json()["text"]
+    )
+    assert (
+        new_questions[source_index].question_snapshot["correct_option_id"]
+        != original[source_index]["correct_option_id"]
     )
     assert (
         await game.player.get(f"/api/attempts/{attempt_id}/result")
@@ -807,7 +886,9 @@ async def test_snapshot_media_survives_editor_replacement(game: Game) -> None:
     )
     assert changed.status_code == 200, changed.text
     result = await finish(game.player, attempt_id, 5)
-    image = result["questions"][original.question_snapshot["position"] - 1]
+    image = next(
+        q for q in result["questions"] if q["attempt_question_id"] == original.id
+    )
     assert image["image_url"] and image["text"] == original.question_snapshot["text"]
     assert (await game.player.get(image["image_url"])).status_code == 200
     source_ids = {source["id"] for source in image["sources"]}
@@ -858,8 +939,9 @@ async def test_final_answer_atomic_and_replay(
     attempt = await start(game.player, quiz)
     attempt_id = attempt["id"]
     _, questions = await saved(attempt_id)
-    for question in questions[:4]:
+    for _ in range(4):
         current = await next_view(game.player, attempt_id)
+        question = issued_row(questions, current)
         await respond(
             game.player,
             attempt_id,
@@ -867,7 +949,7 @@ async def test_final_answer_atomic_and_replay(
             question.question_snapshot["correct_option_id"],
         )
     final = await next_view(game.player, attempt_id)
-    correct = questions[-1].question_snapshot["correct_option_id"]
+    correct = issued_row(questions, final).question_snapshot["correct_option_id"]
     original = AttemptRepository.flush
 
     async def fail_flush(self: AttemptRepository) -> None:
@@ -880,7 +962,7 @@ async def test_final_answer_atomic_and_replay(
     assert (await game.player.post(url, json=body)).status_code == 500
     row, stored = await saved(attempt_id)
     assert row.status == "active" and row.score == 4 and row.completed_at is None
-    assert stored[-1].answered_at is None
+    assert issued_row(stored, final).answered_at is None
     monkeypatch.setattr(AttemptRepository, "flush", original)
     replies = await asyncio.gather(
         game.player.post(url, json=body), game.player.post(url, json=body)
@@ -922,6 +1004,14 @@ async def test_restart_with_active_attempt() -> None:
         quiz = (await admin.get(f"/api/quizzes/{generated['quizzes'][0]['id']}")).json()
         quiz = await publish(admin, quiz)
         attempt = await start(player, quiz)
+        _, questions = await saved(attempt["id"])
+        for _ in range(2):
+            issued = await next_view(player, attempt["id"])
+            snapshot = issued_row(questions, issued).question_snapshot
+            await respond(player, attempt["id"], issued, snapshot["correct_option_id"])
+        profile_url = f"/api/adaptation/{topic}"
+        profile = (await player.get(profile_url)).json()
+        assert profile["difficulty_level"] == 3 and profile["total_answers"] == 2
         current = await next_view(player, attempt["id"])
         cookies = httpx.Cookies(player.cookies)
     restarted = create_app()
@@ -934,10 +1024,12 @@ async def test_restart_with_active_attempt() -> None:
         ) as player,
     ):
         assert await next_view(player, attempt["id"]) == current
+        assert (await player.get(profile_url)).json() == profile
         active_history = (await player.get("/api/attempts?status=active")).json()
         assert (
             active_history["total"] == 1
-            and active_history["items"][0]["answered_questions"] == 0
+            and active_history["items"][0]["answered_questions"] == 2
         )
-        result = await finish(player, attempt["id"], 2)
+        result = await finish(player, attempt["id"], 2, already_answered=2)
         assert result["score"] == 2
+        assert (await player.get(profile_url)).json()["total_answers"] == 5

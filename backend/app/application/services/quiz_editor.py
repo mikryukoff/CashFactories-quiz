@@ -354,6 +354,14 @@ class QuizEditorService:
             )
         checked = []
         for item in details.questions:
+            # Publication and start share this gate. Attribution links can
+            # identify the subject before the player answers.
+            if item.image_source and item.image_source.license not in {
+                "CC0",
+                "CC0 1.0",
+                "Public domain",
+            }:
+                raise QuizValidationError("Image requires attribution during display")
             question, _, sources = self._content(
                 item, QuestionChanges(item.question.revision)
             )

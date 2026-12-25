@@ -15,6 +15,7 @@ from backend.app.application.exceptions import (
     QuizValidationError,
     ValidationError,
 )
+from backend.app.application.services.adaptation_service import AdaptationService
 from backend.app.application.services.attempt_snapshot import (
     QuestionSnapshot,
     SnapshotImage,
@@ -25,6 +26,7 @@ from backend.app.application.services.quiz_editor import (
     QuestionDetails,
     QuizEditorService,
 )
+from backend.app.domain.difficulty_policy import question_priority
 from backend.app.domain.enums import AttemptStatus, Difficulty, QuizStatus
 from backend.app.domain.gameplay import (
     MechanicStatistics,
@@ -34,7 +36,11 @@ from backend.app.domain.gameplay import (
 from backend.app.domain.models.user import UserRole
 from backend.app.domain.quiz_generation import QUESTIONS_PER_QUIZ
 from backend.app.infrastructure.clients.http import WikimediaError
-from backend.app.infrastructure.db.models.gameplay import AttemptORM, AttemptQuestionORM
+from backend.app.infrastructure.db.models.gameplay import (
+    AdaptationEventORM,
+    AttemptORM,
+    AttemptQuestionORM,
+)
 from backend.app.infrastructure.files.stored_media import (
     gameplay_image,
     verify_stored_image,
@@ -60,6 +66,7 @@ class AttemptDetails:
 class ShownQuestion:
     row: AttemptQuestionORM
     snapshot: QuestionSnapshot
+    event: AdaptationEventORM | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -113,11 +120,6 @@ def make_snapshot(details: QuestionDetails) -> QuestionSnapshot:
     image = None
     if details.image_source is not None:
         source = details.image_source
-        # The current fixture licenses permit displaying the image before
-        # attribution. Source links for attribution-required images can reveal
-        # the answer directly; such images are ineligible for this mechanic.
-        if source.license not in {"CC0", "CC0 1.0", "Public domain"}:
-            raise QuizValidationError("Image requires attribution during display")
         metadata = source.source_metadata
         nested = metadata.get("image")
         image_data = nested if isinstance(nested, dict) else metadata
@@ -149,11 +151,16 @@ def make_snapshot(details: QuestionDetails) -> QuestionSnapshot:
 
 class AttemptService:
     def __init__(
-        self, attempts: AttemptRepository, editor: QuizEditorService, media_root: Path
+        self,
+        attempts: AttemptRepository,
+        editor: QuizEditorService,
+        media_root: Path,
+        adaptation: AdaptationService,
     ) -> None:
         self.attempts = attempts
         self.editor = editor
         self.media_root = media_root
+        self.adaptation = adaptation
 
     async def start(
         self, quiz_id: int, user_id: int, role: UserRole, request_id: str, preview: bool
@@ -201,7 +208,7 @@ class AttemptService:
         attempt = await self.attempts.get_by_id(attempt_id, for_update=for_update)
         if attempt is None or attempt.user_id != user_id:
             raise NotFoundError("Attempt not found")
-        if attempt.request_id is None:
+        if attempt.request_id is None or attempt.topic_id is None:
             raise ConflictError("Attempt was created before gameplay snapshots v1")
         return attempt
 
@@ -229,14 +236,44 @@ class AttemptService:
         return details
 
     def _current(self, details: AttemptDetails) -> ShownQuestion | None:
-        pending = [
+        issued = [
+            row
+            for row in details.questions
+            if row.shown_position is not None and row.answered_at is None
+        ]
+        if not issued:
+            return None
+        if (
+            len(issued) != 1
+            or issued[0].shown_position != details.answered_questions + 1
+        ):
+            raise ConflictError("Attempt progress is inconsistent")
+        return ShownQuestion(issued[0], read_snapshot(issued[0]))
+
+    async def _select_unseen(self, details: AttemptDetails) -> ShownQuestion:
+        attempt = details.attempt
+        assert attempt.topic_id is not None
+        target = None
+        if not attempt.preview:
+            target = await self.adaptation.desired_level(
+                attempt.user_id, attempt.topic_id
+            )
+        candidates = [
             ShownQuestion(row, read_snapshot(row))
             for row in details.questions
-            if row.answered_at is None
+            if row.shown_position is None and row.answered_at is None
         ]
-        if not pending:
-            return None
-        return min(pending, key=lambda item: item.snapshot.position)
+        if not candidates:
+            raise ConflictError("Attempt progress is inconsistent")
+        return min(
+            candidates,
+            key=lambda item: question_priority(
+                target,
+                item.snapshot.difficulty,
+                item.snapshot.position,
+                item.snapshot.question_id,
+            ),
+        )
 
     async def next_question(
         self, attempt_id: int, user_id: int
@@ -246,13 +283,8 @@ class AttemptService:
             return details, None
         current = self._current(details)
         if current is None:
-            raise ConflictError("Attempt progress is inconsistent")
+            current = await self._select_unseen(details)
         position = details.answered_questions + 1
-        if current.snapshot.position != position or current.row.shown_position not in (
-            None,
-            position,
-        ):
-            raise ConflictError("Attempt progress is inconsistent")
         image = current.snapshot.image
         if image is not None:
             try:
@@ -296,17 +328,19 @@ class AttemptService:
         if row is None:
             raise NotFoundError("Attempt question not found")
         snapshot = read_snapshot(row)
-        question = ShownQuestion(row, snapshot)
+        event = None
         if row.answered_at is not None:
             if row.selected_option_id != selected_option_id:
                 raise ConflictError("Answer has already been recorded")
-            return details, question
+            if not attempt.preview:
+                events = await self.adaptation.answer_events([row.id], replay=True)
+                event = events.get(row.id)
+            return details, ShownQuestion(row, snapshot, event)
         current = self._current(details)
         if (
             attempt.status != AttemptStatus.ACTIVE
             or current is None
             or current.row.id != question_id
-            or row.shown_position != details.answered_questions + 1
         ):
             raise ConflictError("Question has not been issued for answering")
         if selected_option_id not in {o.id for o in snapshot.options}:
@@ -321,16 +355,31 @@ class AttemptService:
             attempt.status = AttemptStatus.COMPLETED
             attempt.completed_at = row.answered_at
         await self.attempts.flush()
-        return details, question
+        if not attempt.preview:
+            assert attempt.topic_id is not None
+            event = await self.adaptation.record_answer(
+                user_id, attempt.topic_id, row.id, row.is_correct
+            )
+        return details, ShownQuestion(row, snapshot, event)
 
     async def result(self, attempt_id: int, user_id: int) -> AttemptResult:
         details = await self._details(attempt_id, user_id)
         attempt = details.attempt
         if attempt.status != AttemptStatus.COMPLETED:
             raise ConflictError("Attempt is not completed")
+        events = (
+            {}
+            if attempt.preview
+            else await self.adaptation.answer_events(
+                [row.id for row in details.questions]
+            )
+        )
         questions = tuple(
             sorted(
-                (ShownQuestion(row, read_snapshot(row)) for row in details.questions),
+                (
+                    ShownQuestion(row, read_snapshot(row), events.get(row.id))
+                    for row in details.questions
+                ),
                 key=lambda item: item.row.shown_position or 0,
             )
         )

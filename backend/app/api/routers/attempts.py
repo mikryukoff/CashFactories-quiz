@@ -123,6 +123,8 @@ def answered_fields(attempt_id: int, question: ShownQuestion) -> dict[str, objec
     row, snapshot = question.row, question.snapshot
     return {
         "attempt_question_id": row.id,
+        "difficulty": snapshot.difficulty,
+        "adaptation": question.event,
         "selected_option_id": row.selected_option_id,
         "correct_option_id": snapshot.correct_option_id,
         "is_correct": row.is_correct,
@@ -194,7 +196,6 @@ async def attempt_result(
                 "question_revision": item.snapshot.revision,
                 "text": item.snapshot.text,
                 "mechanic": item.snapshot.mechanic,
-                "difficulty": item.snapshot.difficulty,
                 "options": [
                     GameplayOptionOut(id=o.id, text=o.text)
                     for o in item.snapshot.options

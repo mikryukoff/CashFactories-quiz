@@ -4,6 +4,7 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, StrictBool
 
+from backend.app.api.schemas.adaptation import AdaptationEventOut
 from backend.app.api.schemas.quiz import ResourceId
 from backend.app.domain.enums import AttemptStatus, Difficulty, QuestionType, SourceType
 
@@ -83,6 +84,8 @@ class GameplaySourceOut(BaseModel):
 
 class AnsweredQuestionOut(BaseModel):
     attempt_question_id: int
+    difficulty: Difficulty
+    adaptation: AdaptationEventOut | None
     selected_option_id: int
     correct_option_id: int
     is_correct: bool
@@ -107,7 +110,6 @@ class QuestionResultOut(AnsweredQuestionOut):
     question_revision: int
     text: str
     mechanic: QuestionType
-    difficulty: Difficulty
     options: list[GameplayOptionOut]
 
 

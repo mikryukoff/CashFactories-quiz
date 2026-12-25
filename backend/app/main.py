@@ -11,6 +11,7 @@ from backend.app.api.exception_handlers import register_exception_handlers
 from backend.app.api.media import PublicMediaFiles
 from backend.app.api.middleware.cache_control import register_cache_control
 from backend.app.api.middleware.request_logging import request_logging
+from backend.app.api.routers.adaptation import router as adaptation_router
 from backend.app.api.routers.admin import router as admin_router
 from backend.app.api.routers.attempts import router as attempts_router
 from backend.app.api.routers.auth import router as auth_router
@@ -106,6 +107,7 @@ def create_app() -> FastAPI:
     application.include_router(generation_router)
     application.include_router(quizzes_router)
     application.include_router(attempts_router)
+    application.include_router(adaptation_router)
     application.mount(
         "/media",
         PublicMediaFiles(

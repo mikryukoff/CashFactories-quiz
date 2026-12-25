@@ -15,6 +15,7 @@ from backend.app.domain.enums import (
     SourceStatus,
     SourceType,
 )
+from backend.app.domain.gameplay import accuracy
 from backend.app.domain.models.material_values import name_key
 
 
@@ -233,6 +234,14 @@ class AdaptationProfile:
             raise ValueError("Invalid streak")
         if self.correct_streak and self.incorrect_streak:
             raise ValueError("Only one streak can be active")
+
+    @property
+    def accuracy(self) -> float:
+        return (
+            accuracy(self.correct_answers, self.total_answers)
+            if self.total_answers
+            else 0.0
+        )
 
 
 @dataclass(frozen=True, slots=True, kw_only=True)

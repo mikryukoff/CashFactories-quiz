@@ -19,7 +19,7 @@ def register_cache_control(application: FastAPI) -> None:
         response = await call_next(request)
         path = request.url.path
         if (
-            path.startswith("/api/attempts")
+            path.startswith(("/api/attempts", "/api/adaptation"))
             or (path.startswith("/api/quizzes/") and path.endswith("/attempts"))
             or (request.method in {"GET", "HEAD"} and _is_frontend_static_path(path))
         ):
