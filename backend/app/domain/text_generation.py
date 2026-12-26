@@ -39,7 +39,11 @@ from backend.app.domain.question_distractors import (
     render_value,
     stable_id,
 )
-from backend.app.domain.text_templates import TEXT_TEMPLATES, TextTemplate
+from backend.app.domain.text_templates import (
+    FAMILY_TEMPLATES,
+    TEXT_TEMPLATES,
+    TextTemplate,
+)
 
 _NUMBER_WORDS = {
     0: ("ноль", "нуля"),
@@ -409,7 +413,7 @@ class _TextGenerator:
         for fact in facts:
             templates = [
                 template
-                for template in TEXT_TEMPLATES
+                for template in (*TEXT_TEMPLATES, *FAMILY_TEMPLATES)
                 if template.property_id == fact.property_id
             ]
             if not templates:

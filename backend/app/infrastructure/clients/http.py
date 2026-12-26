@@ -1,5 +1,9 @@
 import asyncio
 import json
+from collections.abc import Iterator
+from contextlib import contextmanager
+from contextvars import ContextVar
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 
@@ -11,6 +15,7 @@ USER_AGENT = (
 API_HOSTS = {
     "wikimedia.org",
     "ru.wikipedia.org",
+    "en.wikipedia.org",
     "www.wikidata.org",
     "commons.wikimedia.org",
 }
@@ -55,6 +60,39 @@ def retry_delay(value: str | None, attempt: int) -> float:
     return float(2**attempt)
 
 
+@dataclass(slots=True)
+class RequestBudget:
+    requests: int = 0
+    size: int = 0
+    max_requests: int = 48
+    max_bytes: int = 36_000_000
+
+    def charge(self, *, requests: int = 0, size: int = 0) -> None:
+        if (
+            self.requests + requests > self.max_requests
+            or self.size + size > self.max_bytes
+        ):
+            raise WikimediaError("Wikimedia collection budget exceeded")
+        self.requests += requests
+        self.size += size
+
+
+_collection: ContextVar[RequestBudget | None] = ContextVar(
+    "wikimedia_collection", default=None
+)
+
+
+@contextmanager
+def collection_budget() -> Iterator[RequestBudget]:
+    # One counter for nested services, including retries and media redirects.
+    budget = _collection.get() or RequestBudget()
+    token = _collection.set(budget)
+    try:
+        yield budget
+    finally:
+        _collection.reset(token)
+
+
 class WikimediaHTTP:
     def __init__(self, client: httpx.AsyncClient, *, concurrency: int = 4) -> None:
         self.client = client
@@ -76,6 +114,9 @@ class WikimediaHTTP:
                 async with self._limit, asyncio.timeout(30):
                     current = target
                     for redirect in range(4):
+                        budget = _collection.get()
+                        if budget:
+                            budget.charge(requests=1)
                         async with self.client.stream(
                             "GET",
                             current,
@@ -121,6 +162,8 @@ class WikimediaHTTP:
                             async for chunk in response.aiter_bytes():
                                 if len(data) + len(chunk) > max_bytes:
                                     raise WikimediaError("Response too large")
+                                if budget:
+                                    budget.charge(size=len(chunk))
                                 data.extend(chunk)
                             return bytes(data), response.headers.get(
                                 "content-type", ""

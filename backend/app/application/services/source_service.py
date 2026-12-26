@@ -3,8 +3,14 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from backend.app.domain.enums import SourceType
-from backend.app.domain.models.facts import Fact, extract_facts, needed_labels
+from backend.app.domain.models.facts import (
+    Fact,
+    best_statements,
+    extract_facts,
+    needed_labels,
+)
 from backend.app.infrastructure.clients.dto import Entity, Page
+from backend.app.infrastructure.clients.http import collection_budget
 from backend.app.infrastructure.clients.wikidata import WikidataClient
 
 
@@ -25,6 +31,9 @@ class MaterialReport:
     materials: list[Material] = field(default_factory=list)
     rejected: Counter[str] = field(default_factory=Counter)
     entities: list[Entity] = field(default_factory=list)
+
+    directory: dict[str, Entity] = field(default_factory=dict)
+    paths: dict[str, tuple[str, ...]] = field(default_factory=dict)
 
     def fact_counts(self) -> tuple[int, int]:
         facts = [m for m in self.materials if m.type == SourceType.FACT]
@@ -61,11 +70,58 @@ def label(entity: Entity) -> str:
     return ""
 
 
+# Only direct participants, relatives, authors and institutions. A second
+# step follows family or creative work, never generic country/class links.
+FIRST = (
+    "P57",
+    "P58",
+    "P86",
+    "P170",
+    "P50",
+    "P22",
+    "P25",
+    "P26",
+    "P40",
+    "P3373",
+    "P161",
+    "P162",
+    "P344",
+    "P1040",
+    "P184",
+    "P185",
+    "P1066",
+    "P802",
+    "P195",
+    "P69",
+    "P108",
+    "P800",
+    "P19",
+    "P36",
+    "P17",
+)
+SECOND = ("P22", "P25", "P26", "P170", "P50", "P57")
+
+
+def names(entity: Entity) -> dict:
+    return {
+        "id": entity.id,
+        "revision": entity.lastrevid,
+        "labels": entity.labels,
+        "aliases": entity.aliases,
+    }
+
+
 class SourceService:
     def __init__(self, wikidata: WikidataClient) -> None:
         self.wikidata = wikidata
 
-    async def collect(self, page: Page, root: Entity) -> MaterialReport:
+    async def collect(
+        self, page: Page, root: Entity, *, expand: bool = True
+    ) -> MaterialReport:
+        with collection_budget():
+            return await self._graph(page, root, expand)
+
+    async def _graph(self, page: Page, root: Entity, expand: bool) -> MaterialReport:
         result = MaterialReport()
         result.entities.append(root)
         article = text_limit(page.extract.strip())
@@ -88,54 +144,54 @@ class SourceService:
                 "Wikipedia contributors",
             )
         )
+        result.paths[root.id] = ()
+        result.directory[root.id] = root
+        visited = {root.id}
+        level = [root]
         labels = {root.id: label(root) or page.title}
-        requested = sorted(needed_labels(root.claims))[:180]
-        labels.update(
-            {
-                k: label(v)
-                for k, v in (await self.wikidata.entities(requested)).items()
-                if label(v)
-            }
-        )
-        root_facts, reasons = extract_facts(root.id, root.claims, labels)
-        result.rejected.update(reasons)
-        self._append(result, root, root, root_facts, labels, None)
-        # Follow at most two linked entities and retain their originating relation.
-        links: dict[str, Fact] = {}
-        for fact in root_facts:
-            if fact.property_id in {
-                "P57",
-                "P50",
-                "P19",
-                "P36",
-                "P170",
-                "P171",
-                "P131",
-                "P178",
-                "P17",
-                "P276",
-            }:
-                for item in fact.related_ids:
-                    if item != root.id:
-                        links.setdefault(item, fact)
-        related = await self.wikidata.entities(list(links)[:2], claims=True)
-        requested = sorted(
-            set().union(*(needed_labels(e.claims) for e in related.values()))
-            - labels.keys()
-        )[:180]
-        labels.update(
-            {
-                k: label(v)
-                for k, v in (await self.wikidata.entities(requested)).items()
-                if label(v)
-            }
-        )
-        for item, entity in related.items():
-            result.entities.append(entity)
-            labels[item] = label(entity) or labels.get(item, item)
-            facts, reasons = extract_facts(item, entity.claims, labels)
-            result.rejected.update(reasons)
-            self._append(result, root, entity, facts, labels, links[item].statement_id)
+        for depth, limit in enumerate((8, 4, 0) if expand else (0,)):
+            if not level:
+                break
+            requested = (
+                set().union(*(needed_labels(e.claims) for e in level)) - labels.keys()
+            )
+            # Properties and traversal keys have priority over incidental labels.
+            ids = sorted(requested, key=lambda k: (not k.startswith("P"), k))[:240]
+            result.directory.update(await self.wikidata.entities(ids))
+            labels.update(
+                {k: label(v) for k, v in result.directory.items() if label(v)}
+            )
+            links: dict[str, tuple[str, ...]] = {}
+            for subject in level:
+                facts, reasons = extract_facts(subject.id, subject.claims, labels)
+                result.rejected.update(reasons)
+                path = result.paths[subject.id]
+                self._append(
+                    result, root, subject, facts, labels, path[-1] if path else None
+                )
+                for prop in FIRST if not depth else SECOND:
+                    for fact in facts:
+                        if fact.property_id == prop:
+                            for qid in fact.related_ids:
+                                canonical = result.directory[qid].id
+                                if canonical not in visited:
+                                    links.setdefault(
+                                        canonical, (*path, fact.statement_id)
+                                    )
+            level = []
+            if not limit or not links:
+                continue
+            selected = list(links)[:limit]
+            for key, entity in (
+                await self.wikidata.entities(selected, claims=True)
+            ).items():
+                if entity.id in visited or not label(entity):
+                    continue
+                visited.add(entity.id)
+                result.paths[entity.id] = links[key]
+                result.directory[entity.id] = entity
+                level.append(entity)
+                result.entities.append(entity)
         return result
 
     def _append(
@@ -147,7 +203,11 @@ class SourceService:
         labels: dict[str, str],
         relation: str | None,
     ) -> None:
+        counts = Counter(f.property_id for f in facts)
         for fact in facts:
+            raw = subject.claims[fact.property_id]
+            best = best_statements(raw)
+            statement = next(s for s in best if s["id"] == fact.statement_id)
             content = (
                 f"{labels[subject.id]} — {labels[fact.property_id]}: "
                 f"{fact.value_display}"
@@ -164,7 +224,30 @@ class SourceService:
                 "value": fact.value,
                 "value_display": fact.value_display,
                 "related_entity_ids": list(fact.related_ids),
-                "qualifiers": {},
+                "qualifiers": fact.qualifiers,
+                "raw_qualifiers": statement.get("qualifiers", {}),
+                "path": list(report.paths[subject.id]),
+                "subject": names(subject),
+                "targets": [names(report.directory[k]) for k in fact.related_ids],
+                "group": {
+                    "complete": len(best) == counts[fact.property_id]
+                    and all(
+                        isinstance(x, dict)
+                        and x.get("rank") in ("normal", "preferred", "deprecated")
+                        for x in raw
+                    ),
+                    "members": [
+                        {
+                            "id": x.get("id"),
+                            "rank": x.get("rank"),
+                            "value": x.get("mainsnak", {}).get("datavalue")
+                            if isinstance(x.get("mainsnak"), dict)
+                            else None,
+                        }
+                        for x in raw
+                        if isinstance(x, dict)
+                    ],
+                },
                 "references": fact.references,
                 "entity_revision": subject.lastrevid,
                 "relation_statement_id": relation,
@@ -176,7 +259,7 @@ class SourceService:
                 Material(
                     SourceType.FACT,
                     content[:255],
-                    f"https://www.wikidata.org/wiki/{subject.id}#{fact.property_id}",
+                    f"https://www.wikidata.org/w/index.php?oldid={subject.lastrevid}#{fact.property_id}",
                     text_limit(content),
                     metadata,
                     "CC0",

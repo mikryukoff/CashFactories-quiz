@@ -41,7 +41,14 @@ def confirmed_paths(
         if (
             fact in facts
             and isinstance(fact.value, EntityValue)
-            and fact.value.entity_id == edge.target_id
+            and (
+                fact.value.entity_id == edge.target_id
+                or (
+                    fact.property_id in {"father", "mother"}
+                    and fact.subject_id == edge.target_id
+                    and fact.value.entity_id == edge.subject_id
+                )
+            )
             and edge.target_id in reachable
             and edge.subject_id in reachable
             and target is not None

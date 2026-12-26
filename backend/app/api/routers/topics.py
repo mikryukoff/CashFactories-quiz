@@ -24,7 +24,7 @@ async def list_topics(
     service: TopicService = Depends(get_topic_service),
     limit: int = Query(50, ge=1, le=100),
     offset: int = Query(0, ge=0),
-    source: Literal["wikimedia", "synthetic"] = "wikimedia",
+    source: Literal["wikimedia", "synthetic", "offline"] = "wikimedia",
 ) -> list[TopicOut]:
     return [
         TopicOut.model_validate(t)
@@ -36,10 +36,16 @@ async def list_topics(
 async def refresh_topics(
     _: UserORM = Depends(get_refresh_editor),
     service: TopicService = Depends(get_topic_service),
+    rank: int | None = Query(None, ge=1, le=1000),
     limit: int = Query(6, ge=1, le=10),
-    source: Literal["wikimedia", "synthetic"] = "wikimedia",
+    source: Literal["wikimedia", "synthetic", "offline"] = "wikimedia",
 ) -> list[TopicOut]:
-    return [TopicOut.model_validate(t) for t in await service.refresh(limit, source)]
+    rows = (
+        await service.refresh(limit, source, rank=rank)
+        if rank is not None
+        else await service.refresh(limit, source)
+    )
+    return [TopicOut.model_validate(t) for t in rows]
 
 
 @router.get("/{topic_id}", response_model=TopicOut)

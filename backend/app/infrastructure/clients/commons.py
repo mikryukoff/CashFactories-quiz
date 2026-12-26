@@ -16,9 +16,9 @@ class CommonsClient:
                 "format": "json",
                 "formatversion": "2",
                 "titles": "File:" + filename,
-                "prop": "imageinfo",
+                "prop": "imageinfo|info",
                 "iiprop": "url|mime|thumbmime|size|extmetadata|sha1",
-                "iiurlwidth": "640",
+                "iiurlwidth": "500",
                 "iilimit": "1",
             },
         )
@@ -26,6 +26,12 @@ class CommonsClient:
             page = data["query"]["pages"][0]
             if "missing" in page or not page.get("imageinfo"):
                 return None
-            return ImageInfo.model_validate(page["imageinfo"][0])
+            return ImageInfo.model_validate(
+                {
+                    **page["imageinfo"][0],
+                    "pageid": page.get("pageid"),
+                    "lastrevid": page.get("lastrevid"),
+                }
+            )
         except (ValidationError, KeyError, IndexError, TypeError) as exc:
             raise WikimediaError("Invalid Commons image information") from exc

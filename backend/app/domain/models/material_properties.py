@@ -142,6 +142,42 @@ _CINEMA: dict[str, PropertyRule | tuple[PropertyRule, ...]] = {
     "location": PropertyRule("location", ("organization",), "entity", ("city",)),
 }
 
+WIKIDATA_MAPPING = PropertyMapping(
+    {
+        "P569": _BIOGRAPHY["birth"],
+        "P570": _BIOGRAPHY["death"],
+        "P19": _BIOGRAPHY["birthplace"],
+        "P20": _BIOGRAPHY["deathplace"],
+        "P22": PropertyRule("father", ("person",), "entity", ("person",)),
+        "P25": PropertyRule("mother", ("person",), "entity", ("person",)),
+        "P26": PropertyRule("spouse", ("person",), "entity", ("person",)),
+        "P3373": PropertyRule("sibling", ("person",), "entity", ("person",)),
+        "P57": _CINEMA["director"],
+        "P58": _CINEMA["writer"],
+        "P86": _CINEMA["composer"],
+        "P170": _CULTURE["creator"],
+        "P195": _CULTURE["collection"],
+        "P2047": _CINEMA["duration"],
+        "P272": _CINEMA["studio"],
+        "P2048": _CULTURE["height"],
+        "P2049": _CULTURE["width"],
+        "P69": _BIOGRAPHY["education"],
+        "P463": _BIOGRAPHY["membership"],
+        "P161": _CINEMA["cast"],
+        "P577": _CINEMA["release"],
+    },
+    {
+        "P580": QualifierRule(
+            "start_date", ("spouse", "membership", "education", "collection"), "date"
+        ),
+        "P582": QualifierRule(
+            "end_date", ("spouse", "membership", "education", "collection"), "date"
+        ),
+        "P453": QualifierRule("character_role", ("cast",), "text"),
+        "P291": QualifierRule("release_place", ("release_date",), "entity"),
+    },
+)
+
 # Negative fixtures deliberately reuse the biography vocabulary under their
 # own explicitly enumerated dataset identifiers.
 _BIOGRAPHY_DATASETS = (

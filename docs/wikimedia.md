@@ -1,6 +1,14 @@
 # Источники данных QuizFactory (I02)
 
-## Реальный режим
+## Обновление I08R
+
+Текущие режимы и бюджеты описаны в [real_generation.md](real_generation.md).
+Для точечного обновления служит `POST /api/topics/refresh?source=wikimedia&rank=...`,
+для архива — `POST /api/topics/refresh?source=offline`. Обзор I02 ниже фиксирует
+исходную реализацию. В I08R появились граф 8+4, поддерживаемые квалификаторы,
+ru/en и раздельные снимки. Ключ `--capture` из I02 относится к прежнему набору.
+
+## Реальный режим I02
 
 Запустите приложение, войдите под ADMIN через Swagger и выполните
 POST /api/topics/refresh?limit=6, GET /api/topics, GET /api/topics/{id},

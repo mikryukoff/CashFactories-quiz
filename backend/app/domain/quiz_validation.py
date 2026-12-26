@@ -9,7 +9,11 @@ import re
 
 from backend.app.domain.enums import Difficulty, QuestionType, SourceType
 from backend.app.domain.generation_paths import confirmed_paths
-from backend.app.domain.image_generation import IMAGE_TEMPLATES
+from backend.app.domain.image_generation import (
+    image_explanation,
+    image_templates,
+    valid_link,
+)
 from backend.app.domain.material_provenance import origin_matches
 from backend.app.domain.models.generation_materials import EntityValue
 from backend.app.domain.models.material_values import name_key, value_key
@@ -42,7 +46,7 @@ from backend.app.domain.text_generation import (
     render_text_question,
     text_difficulty,
 )
-from backend.app.domain.text_templates import TEXT_TEMPLATES
+from backend.app.domain.text_templates import FAMILY_TEMPLATES, TEXT_TEMPLATES
 
 
 class PackageValidationError(ValueError):
@@ -57,8 +61,8 @@ class _PackageValidator:
         self.snapshot = snapshot
         self.rules = DistractorGenerator(snapshot)
         self.paths = confirmed_paths(snapshot, self.rules)
-        self.text_templates = {t.id: t for t in TEXT_TEMPLATES}
-        self.image_templates = {t.id: t for t in IMAGE_TEMPLATES}
+        self.text_templates = {t.id: t for t in (*TEXT_TEMPLATES, *FAMILY_TEMPLATES)}
+        self.image_templates = {t.id: t for t in image_templates(snapshot)}
 
     def check(self, question: QuestionCandidate) -> None:
         def require(condition: bool, code: str) -> None:
@@ -238,7 +242,7 @@ class _PackageValidator:
             or question.image_source_id != source.id
             or entity.entity_type != template.entity_type
             or source.entity_revision != entity.revision
-            or (path and path[-1].fact.property_id != template.link_property)
+            or (path and not valid_link(template, path[-1].fact.property_id))
             or question.relation_path != path
             or entity.id in self.rules.ambiguous_ids
             or not source.author.strip()
@@ -296,11 +300,7 @@ class _PackageValidator:
                 )
             ),
         )
-        explanation = (
-            f"На иллюстрации представлен объект {quote(label)} "
-            f"({template.answer_label}). "
-            "Идентификация подтверждена материалом выбранной темы."
-        )
+        explanation = image_explanation(template, label)
         if (
             question.semantic_goal != goal
             or question.semantic_goal.evidence_ids != goal.evidence_ids

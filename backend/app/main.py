@@ -25,6 +25,10 @@ from backend.app.application.jobs.worker import GenerationWorker
 from backend.app.application.security.bootstrap_admin import ensure_admin_user_from_env
 from backend.app.application.services.generation_service import GenerationService
 from backend.app.application.services.llm_generation import LLMGenerator
+from backend.app.application.services.material_provider import (
+    TopicMaterials,
+    WikimediaProvider,
+)
 from backend.app.application.services.topic_service import TopicService
 from backend.app.config import get_config
 from backend.app.infrastructure.clients.http import WikimediaHTTP, create_http_client
@@ -54,9 +58,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         )
         log.info("App startup completed")
         async with create_http_client() as client:
-            provider = FixtureProvider()
-            app.state.topic_service = TopicService(WikimediaHTTP(client), provider)
             config = get_config()
+            provider = TopicMaterials(
+                FixtureProvider(),
+                WikimediaProvider(Path(config.user_data.base_path) / "media"),
+            )
+            app.state.topic_service = TopicService(
+                WikimediaHTTP(client), provider.synthetic, real=provider.real
+            )
             llm = (
                 LLMGenerator(OpenAICompatibleClient(client, config.llm))
                 if config.llm.enabled

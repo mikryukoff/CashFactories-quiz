@@ -1,4 +1,4 @@
-"""Conservative extraction of unqualified Wikidata statements."""
+"""Conservative extraction of typed Wikidata statements."""
 
 import re
 from collections import Counter
@@ -10,7 +10,7 @@ from backend.app.domain.models.materials import FACT_PROPERTIES
 
 QID = re.compile(r"Q[1-9][0-9]*")
 TIME_PROPERTIES = {"P569", "P570", "P571", "P577"}
-QUANTITY_PROPERTIES = {"P1082", "P2044", "P2046", "P2048", "P2049"}
+QUANTITY_PROPERTIES = {"P2047", "P1082", "P2044", "P2046", "P2048", "P2049"}
 
 
 def property_datatype(prop: str) -> str:
@@ -31,6 +31,81 @@ class Fact:
     value_display: str
     references: list[dict]
     related_ids: tuple[str, ...]
+    qualifiers: dict[str, dict]
+
+
+_PERIODS = {"P69", "P108", "P26", "P463", "P195", "P27", "P106"}
+_CONTEXT = {
+    "P580": _PERIODS,
+    "P582": _PERIODS,
+    "P585": {"P166", "P1082", "P2046", "P2048", "P2049", "P18"},
+    "P453": {"P161"},
+    "P291": {"P577"},
+    "P4633": {"P161"},
+}
+# These annotations refine a statement without changing the day, parent or
+# spouse asserted. Preserve the snaks for inspection, never infer their value.
+_ANNOTATIONS = {
+    "P569": {"P4241", "P421", "P805"},
+    "P570": {"P4241", "P421", "P805"},
+    "P26": {"P2842", "P1534", "P1545", "P276", "P805", "P1971"},
+    "P40": {"P1545", "P22", "P25"},
+    "P3373": {"P1039"},
+}
+
+
+def context_snaks(prop: str, raw: dict, labels: dict[str, str]) -> dict[str, dict]:
+    if not isinstance(raw, dict):
+        raise ValueError
+    result = {}
+    for key, items in raw.items():
+        if key in _ANNOTATIONS.get(prop, set()):
+            if (
+                not isinstance(items, list)
+                or not items
+                or any(
+                    not isinstance(x, dict)
+                    or x.get("property") != key
+                    or x.get("snaktype") != "value"
+                    or not x.get("datavalue")
+                    for x in items
+                )
+            ):
+                raise ValueError
+            continue
+        if (
+            prop not in _CONTEXT.get(key, set())
+            or not isinstance(items, list)
+            or len(items) != 1
+        ):
+            raise ValueError
+        snak = items[0]
+        kind = (
+            "string"
+            if key == "P4633"
+            else "wikibase-item"
+            if key in ("P453", "P291")
+            else "time"
+        )
+        if (
+            not isinstance(snak, dict)
+            or snak.get("property") != key
+            or snak.get("snaktype") != "value"
+            or snak.get("datatype") != kind
+        ):
+            raise ValueError
+        dv = snak["datavalue"]
+        if dv["type"] != ("wikibase-entityid" if kind == "wikibase-item" else kind):
+            raise ValueError
+        display, _ = value_display(kind, dv["value"], labels)
+        result[key] = {"datatype": kind, "value": dv["value"], "display": display}
+    if (
+        "P580" in result
+        and "P582" in result
+        and result["P580"]["display"] > result["P582"]["display"] + "~"
+    ):
+        raise ValueError
+    return result
 
 
 def best_statements(statements: list) -> list[dict]:
@@ -104,6 +179,18 @@ def needed_labels(claims: dict) -> set[str]:
         if not isinstance(statements, list):
             continue
         for statement in best_statements(statements):
+            contexts = statement.get("qualifiers")
+            if isinstance(contexts, dict):
+                for key in ("P453", "P291"):
+                    group = contexts.get(key, [])
+                    if isinstance(group, list):
+                        for item in group:
+                            try:
+                                qid = item["datavalue"]["value"]["id"]
+                                if isinstance(qid, str) and QID.fullmatch(qid):
+                                    ids.add(qid)
+                            except (KeyError, TypeError):
+                                continue
             snak = statement.get("mainsnak")
             if not isinstance(snak, dict):
                 continue
@@ -134,7 +221,11 @@ def extract_facts(
         best = best_statements(statements)
         rejected["non_best_rank"] += len(statements) - len(best)
         for statement in best:
-            if statement.get("qualifiers"):
+            try:
+                qualifiers = context_snaks(
+                    prop, statement.get("qualifiers", {}), labels
+                )
+            except (KeyError, TypeError, ValueError, OverflowError):
                 rejected["qualified_statement"] += 1
                 continue
             snak = statement.get("mainsnak")
@@ -144,7 +235,8 @@ def extract_facts(
                 or snak.get("snaktype") != "value"
                 or snak.get("property") != prop
                 or not isinstance(sid, str)
-                or not sid.startswith(subject_id + "$")
+                or not sid.upper().startswith(subject_id + "$")
+                or len(sid) <= len(subject_id) + 1
             ):
                 rejected["missing_or_invalid_value"] += 1
                 continue
@@ -184,7 +276,12 @@ def extract_facts(
             except (ValueError, TypeError, OverflowError):
                 rejected["ambiguous_or_unsupported_value"] += 1
                 continue
-            key = (prop, display, related)
+            key = (
+                prop,
+                display,
+                related,
+                tuple(sorted((k, v["display"]) for k, v in qualifiers.items())),
+            )
             if key in seen:
                 rejected["duplicate"] += 1
                 continue
@@ -199,6 +296,7 @@ def extract_facts(
                     display,
                     refs,
                     related,
+                    qualifiers,
                 )
             )
     return facts, {reason: count for reason, count in rejected.items() if count}

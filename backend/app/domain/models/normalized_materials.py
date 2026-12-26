@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Literal
 
 from backend.app.domain.models.generation_materials import (
+    EntityValue,
     MaterialEntity,
     MaterialEvidence,
     MaterialFact,
@@ -68,6 +69,10 @@ class NormalizedRelation:
 
     @property
     def subject_id(self) -> str:
+        if self.target_id == self.fact.subject_id and isinstance(
+            self.fact.value, EntityValue
+        ):
+            return self.fact.value.entity_id
         return self.fact.subject_id
 
 

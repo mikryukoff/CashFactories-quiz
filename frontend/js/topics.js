@@ -2,7 +2,10 @@ import {startButton} from "./player.js";
 import {badge, button, el, external, link, muted, row, stack} from "./ui.js";
 
 export const synthetic = topic => topic.external_id.startsWith("synthetic:");
-const categories = {person: "Личности", cinema: "Кино", culture: "Культура",
+const sources = {wikimedia: "Wikimedia", offline: "Архив", synthetic: "Демо"};
+export const sourceLabel = t => synthetic(t) ? "Демо" :
+    t.external_id.startsWith("offline:") ? "Wikimedia • архив" : "Wikimedia • рейтинг";
+const categories = {politics: "Политика", person: "Личности", cinema: "Кино", culture: "Культура",
     science: "Наука", geography: "География", other: "Разное", history: "История"};
 const kind = topic => categories[topic.category] || topic.category;
 const demoText = "Демо • Темы, персонажи, факты и изображения вымышлены. Материалы доступны без интернета.";
@@ -31,16 +34,15 @@ export function sourceCard(source) {
 }
 
 function card(ctx, topic, page) {
-    const demo = synthetic(topic);
     const main = {topics: ["Открыть тему", "topic"], quizzes: ["Викторины", "topic"],
         generate: ["Выбрать тему", "generate"], profile: ["Мой уровень", "profile"]}[page];
     const art = ["person", "culture", "cinema"].includes(topic.category) ? topic.category : "book";
     return el("article", "topic", el("div", "cover " + art,
         media(topic.image_url, topic.title) || el("span", "symbol")),
         el("div", "body stack",
-            row(badge(kind(topic)), muted(demo ? "Демо" : "Wikimedia")),
+            row(badge(kind(topic)), muted(sourceLabel(topic))),
             el("h2", "", topic.title), muted(topic.description),
-            !demo && muted("№ " + topic.popularity_rank + " • " +
+            topic.external_id.startsWith("wiki:") && muted("№ " + topic.popularity_rank + " • " +
                 topic.popularity_value.toLocaleString("ru") + " просмотров за " + topic.popularity_date),
             row(link(main[0], main[1] + "/" + topic.id, "primary"),
                 ctx.admin && page === "topics" && link("Материалы", "materials/" + topic.id))));
@@ -48,44 +50,51 @@ function card(ctx, topic, page) {
 
 export async function catalog(ctx, page = "topics") {
     const key = "qf." + ctx.user.user_id + ".source";
-    const demo = sessionStorage.getItem(key) === "synthetic";
-    const source = demo ? "synthetic" : "wikimedia";
+    const stored = sessionStorage.getItem(key);
+    const source = Object.hasOwn(sources, stored) ? stored : "wikimedia";
+    const demo = source === "synthetic", offline = source === "offline";
     const heading = {topics: "Каталог тем", quizzes: "Викторины", generate: "Генерация",
         profile: "Сложность по темам"}[page];
     function switchMode(mode) {
         sessionStorage.setItem(key, mode);
         ctx.reload();
     }
-    const tabs = el("div", "switch", ...["wikimedia", "synthetic"].map(mode => {
-        const tab = button(mode === "synthetic" ? "Демо" : "Wikimedia", () => switchMode(mode));
+    const tabs = el("div", "switch", ...Object.keys(sources).map(mode => {
+        const tab = button(sources[mode], () => switchMode(mode));
         tab.setAttribute("aria-pressed", String(source === mode));
         return tab;
     }));
     const content = stack();
-    const refresh = button(demo ? "Загрузить демо" : "Обновить темы", () => ctx.run(async () => {
+    const rank = Object.assign(el("input"), {type: "number", min: "1", max: "1000", placeholder: "Позиция в рейтинге"});
+    rank.setAttribute("aria-label", "Позиция в рейтинге");
+    const action = demo ? "Загрузить демо" : offline ? "Загрузить архив" : "Обновить темы";
+    const refresh = button(action, () => ctx.run(async () => {
         refresh.textContent = "Загрузка…";
         try {
-            await ctx.call("/api/topics/refresh?source=" + source, "POST");
+            if (source === "wikimedia" && !rank.reportValidity()) return;
+            const target = source === "wikimedia" && rank.value ? "&rank=" + rank.value : "";
+            await ctx.call("/api/topics/refresh?source=" + source + target, "POST");
+            offset = 0;
             await load();
             ctx.message("Материалы обновлены.", "success");
         } finally {
-            refresh.textContent = demo ? "Загрузить демо" : "Обновить темы";
+            refresh.textContent = action;
         }
     }, error => {
-        if (demo || error.status !== 503) return false;
+        if (source !== "wikimedia" || error.status !== 503) return false;
         ctx.message("Wikimedia недоступна. Повторите обновление или откройте демо.",
             "error", button("Открыть демо", () => switchMode("synthetic"), "quiet"));
         return true;
     }));
     ctx.show(el("div", "spread", el("h1", "", heading), tabs),
-        el("div", "spread", muted(demo ? demoText : "Популярные статьи русской Википедии по просмотрам за сутки."),
-            ctx.admin && page === "topics" && refresh), content);
+        el("div", "spread", muted(demo ? demoText : offline ? "Сохранённые материалы Wikimedia о жизни и семье известных людей. Доступны без сети." : "Просмотры русской Википедии за сутки. Укажите позицию или оставьте поле пустым для первых тем."),
+            ctx.admin && page === "topics" && row(source === "wikimedia" && rank, refresh)), content);
     let offset = 0;
     async function load() {
         content.replaceChildren(muted("Загружаем темы…"));
         const topics = await ctx.call("/api/topics?source=" + source + "&limit=12&offset=" + offset);
         const hint = page === "topics" && ctx.admin
-            ? muted(demo ? "Нажмите «Загрузить демо», чтобы открыть три локальные темы." :
+            ? muted(offline ? "Нажмите «Загрузить архив», чтобы открыть три реальные темы." : demo ? "Нажмите «Загрузить демо», чтобы открыть три локальные темы." :
                 "Нажмите «Обновить темы» или выберите «Демо» для работы без интернета.")
             : link("Перейти в каталог", "topics");
         const change = delta => ctx.run(() => { offset += delta; return load(); });
@@ -104,7 +113,7 @@ export async function topic(ctx, id, materials = false) {
         ctx.call(base + (materials ? "/sources" : "/quizzes"))]);
     const demo = synthetic(topic);
     const heading = stack(link("‹ Каталог тем", "topics"),
-        row(badge(demo ? "Демо" : "Wikimedia"), muted(kind(topic))),
+        row(badge(sourceLabel(topic)), muted(kind(topic))),
         el("h1", "", topic.title), muted(topic.description),
         demo ? muted(demoText) : external(topic.source_url, "Статья в Википедии"),
         row(ctx.admin && link(materials ? "Викторины" : "Материалы",
@@ -128,7 +137,10 @@ export async function topic(ctx, id, materials = false) {
             tabs.append(tab);
         }
         filter(items.find(item => item.type === "article")?.type || items[0]?.type);
-        ctx.show(heading, tabs, content);
+        const assessment = items.findLast(s => s.source_metadata?.assessment)?.source_metadata;
+        const warning = assessment?.assessment.generation_5x5 === "insufficient materials" &&
+            el("p", "notice error", "Недостаточно проверенных материалов для 5×5. Выберите другую тему или обновите источники.");
+        ctx.show(heading, warning, tabs, content);
     } else {
         ctx.show(heading, el("h2", "", "Викторины"),
             !items.length && muted("Доступных викторин пока нет."),

@@ -9,6 +9,7 @@ from dataclasses import asdict
 from decimal import Decimal
 from typing import Literal
 
+from backend.app.application.services.material_provider import WikimediaProvider
 from backend.app.domain.image_generation import generate_image_candidates
 from backend.app.domain.material_normalizer import normalize_materials
 from backend.app.domain.models.generation_materials import MaterialsProvider
@@ -136,6 +137,9 @@ async def diagnose(
     )
     for key in ids:
         bundle = await provider.load(key)
+        if bundle.origin.kind == "real":
+            for image in bundle.images:
+                await provider.read_image(image)
         normalized = normalize_materials(bundle)
         if mechanic == "text":
             text_result = generate_text_candidates(normalized.snapshot, seed=seed)
@@ -196,19 +200,29 @@ async def diagnose(
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--synthetic", action="store_true", required=True)
+    sources = parser.add_mutually_exclusive_group(required=True)
+    sources.add_argument("--synthetic", action="store_true")
+    sources.add_argument("--real-offline", action="store_true")
     parser.add_argument("--negative", action="store_true")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--topic", help="Synthetic topic ID or slug")
+    parser.add_argument("--topic", help="Topic ID or synthetic slug")
     parser.add_argument(
         "--mechanic", choices=("text", "image", "all", "package"), default="text"
     )
     args = parser.parse_args()
-    provider: MaterialsProvider = FixtureProvider(
-        collection="negative" if args.negative else "topics"
+    if args.real_offline and args.negative:
+        parser.error("--negative requires --synthetic")
+    provider: MaterialsProvider = (
+        WikimediaProvider()
+        if args.real_offline
+        else FixtureProvider(collection="negative" if args.negative else "topics")
     )
     topic_id = args.topic
-    if topic_id is not None and not topic_id.startswith("synthetic:"):
+    if (
+        topic_id is not None
+        and not args.real_offline
+        and not topic_id.startswith("synthetic:")
+    ):
         topic_id = f"synthetic:{topic_id}"
     asyncio.run(
         diagnose(provider, seed=args.seed, topic_id=topic_id, mechanic=args.mechanic)

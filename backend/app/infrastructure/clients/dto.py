@@ -31,12 +31,16 @@ class Page(ExternalDTO):
 class Entity(ExternalDTO):
     id: str
     labels: dict = Field(default_factory=dict)
+    aliases: dict = Field(default_factory=dict)
+    sitelinks: dict = Field(default_factory=dict)
     descriptions: dict = Field(default_factory=dict)
     claims: dict = Field(default_factory=dict)
     lastrevid: int | None = None
 
 
 class ImageInfo(ExternalDTO):
+    pageid: int | None = None
+    lastrevid: int | None = None
     url: str
     descriptionurl: str
     mime: str

@@ -71,8 +71,8 @@ class SourceRepository:
 
     async def list_for_topic(self, topic_id: int) -> list[SourceORM]:
         result = await self._session.scalars(
-            select(SourceORM)
-            .where(SourceORM.topic_id == topic_id)
-            .order_by(SourceORM.fetched_at, SourceORM.id)
+            select(SourceORM).where(SourceORM.topic_id == topic_id)
         )
-        return list(result)
+        # MySQL filesort can exceed sort_buffer_size on a single snapshot JSON.
+        # This method already materializes all versions for the topic.
+        return sorted(result, key=lambda row: (row.fetched_at, row.id))

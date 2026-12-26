@@ -78,6 +78,48 @@ IMAGE_TEMPLATES = (
 )
 
 
+PORTRAIT = ImageTemplate(
+    "image.portrait",
+    "person",
+    "Кто изображён на портрете?",
+    "портрет",
+    Difficulty.EASY,
+    "",
+)
+
+
+def image_templates(snapshot: NormalizedSnapshot) -> tuple[ImageTemplate, ...]:
+    if snapshot.origin.kind == "real":
+        return (*IMAGE_TEMPLATES, PORTRAIT)
+    return IMAGE_TEMPLATES
+
+
+def valid_link(template: ImageTemplate, prop: str) -> bool:
+    if template == PORTRAIT:
+        return prop in {
+            "father",
+            "mother",
+            "spouse",
+            "sibling",
+            "director",
+            "creator",
+            "cast",
+        }
+    return template.link_property == prop
+
+
+def image_explanation(template: ImageTemplate, label: str) -> str:
+    if template == PORTRAIT:
+        return (
+            f"На портрете — {label}. Источник изображения указан в материалах ответа."
+        )
+    return (
+        f"На иллюстрации представлен объект {quote(label)} "
+        f"({template.answer_label}). "
+        "Идентификация подтверждена материалом выбранной темы."
+    )
+
+
 class _ImageGenerator:
     def __init__(self, snapshot: NormalizedSnapshot, seed: int) -> None:
         self.snapshot = snapshot
@@ -85,7 +127,7 @@ class _ImageGenerator:
         self.distractors = DistractorGenerator(snapshot)
         self.paths = confirmed_paths(snapshot, self.distractors)
         self.templates = {
-            template.entity_type: template for template in IMAGE_TEMPLATES
+            template.entity_type: template for template in image_templates(snapshot)
         }
         self.issues: list[GenerationIssue] = []
         self.image_ids = Counter(image.source.id for image in snapshot.images)
@@ -196,7 +238,7 @@ class _ImageGenerator:
         if path is None:
             self.reject("missing_relation_path", image, template.id)
             return None
-        if path and path[-1].fact.property_id != template.link_property:
+        if path and not valid_link(template, path[-1].fact.property_id):
             self.reject("ambiguous_image_context", image, template.id)
             return None
         if entity.id in self.distractors.ambiguous_ids:
@@ -263,11 +305,7 @@ class _ImageGenerator:
             return None
         options = [correct, *selected.options]
         rng.shuffle(options)
-        explanation = (
-            f"На иллюстрации представлен объект {quote(label)} "
-            f"({template.answer_label}). "
-            "Идентификация подтверждена материалом выбранной темы."
-        )
+        explanation = image_explanation(template, label)
         return QuestionCandidate(
             id=candidate_id,
             topic_id=self.snapshot.topic.id,

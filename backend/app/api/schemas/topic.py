@@ -23,4 +23,6 @@ class TopicOut(BaseModel):
     def synthetic_source(self) -> "TopicOut":
         if self.external_id.startswith("synthetic:"):
             self.popularity_source = "synthetic fixture (offline)"
+        elif self.external_id.startswith("offline:"):
+            self.popularity_source = "Wikimedia offline (unranked)"
         return self

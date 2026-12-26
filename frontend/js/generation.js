@@ -1,4 +1,4 @@
-import {catalog, synthetic} from "./topics.js";
+import {catalog, synthetic, sourceLabel} from "./topics.js";
 import {badge, button, el, field, link, muted, row, select, stack} from "./ui.js";
 
 const stages = new Map([
@@ -22,12 +22,6 @@ export async function generate(ctx, id) {
     }
     const topic = await ctx.call("/api/topics/" + id);
     const back = row(link("‹ Выбрать тему", "generate"), resume);
-    if (!synthetic(topic)) {
-        ctx.show(back, el("h1", "", topic.title),
-            muted("Wikimedia • Генератор пока работает только на локальных материалах. Выберите демо в каталоге."),
-            link("К каталогу", "topics"));
-        return;
-    }
     const key = "qf." + ctx.user.user_id + ".generate." + id;
     const pending = JSON.parse(sessionStorage.getItem(key));
     const mode = select(modes, pending?.generator_type);
@@ -49,7 +43,7 @@ export async function generate(ctx, id) {
             button("Проверить параметры", ctx.reload, "quiet"));
         return true;
     }));
-    ctx.show(back, row(badge("Демо"), muted("Локальные материалы")), el("h1", "", topic.title),
+    ctx.show(back, row(badge(sourceLabel(topic)), muted(synthetic(topic) ? "Локальные материалы" : "Вопросы о биографии и семье по проверенным источникам")), el("h1", "", topic.title),
         el("div", "panel",
             el("h2", "", "Новый пакет"),
             muted("Пять черновиков по пять вопросов. Если LLM отключена, сервер применит правила."),
@@ -83,7 +77,7 @@ export async function job(ctx, id) {
         panel.setAttribute("role", "status");
         if (failed) {
             const mode = select(modes, data.generator_type);
-            panel.append(el("p", "notice error", "Генерация прервана. Повторите запуск по правилам."),
+            panel.append(el("p", "notice error", data.error_message?.startsWith("Insufficient") ? "Недостаточно проверенных материалов для 25 вопросов с обеими механиками. Обновите источники или выберите другую тему." : "Генерация прервана. Повторите запуск по правилам."),
                 muted(data.error_message || "Задание остановлено."),
                 field("Повторить с генератором", mode),
                 row(button("Повторить задание", () => ctx.run(async () => {

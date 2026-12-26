@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def check(port: int) -> None:
+def check(port: int, *, live_ranks: list[int] | None = None) -> None:
     if port == 3306 or not 1024 <= port <= 65535:
         raise ValueError("Choose a dedicated test port")
     env = os.environ.copy()
@@ -45,6 +45,19 @@ def check(port: int) -> None:
         run([*alembic, "upgrade", "e2bfbaf7bfd5"])
         run([*alembic, "upgrade", "head"])
         run([*alembic, "check"])
+        if live_ranks:
+            run(
+                [
+                    "uv",
+                    "run",
+                    "--locked",
+                    "python",
+                    "-m",
+                    "tools.live_generation",
+                    *map(str, live_ranks),
+                ]
+            )
+            return
         # Exercise the QuizFactory revision in both directions before tests.
         run([*alembic, "downgrade", "e2bfbaf7bfd5"])
         tables = subprocess.check_output(
@@ -91,4 +104,6 @@ def check(port: int) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=33617)
-    check(parser.parse_args().port)
+    parser.add_argument("--live-ranks", nargs="+", type=int)
+    args = parser.parse_args()
+    check(args.port, live_ranks=args.live_ranks)

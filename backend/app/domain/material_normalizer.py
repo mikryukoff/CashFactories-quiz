@@ -671,6 +671,11 @@ class _Normalizer:
                 if isinstance(fact.value, EntityValue):
                     adjacency[fact.subject_id].add(fact.value.entity_id)
                     edges.append(NormalizedRelation(fact.value.entity_id, fact))
+                    # A complete, verified parent statement also connects the
+                    # child to the topic. It says nothing about other children.
+                    if fact.property_id in {"father", "mother"}:
+                        adjacency[fact.value.entity_id].add(fact.subject_id)
+                        edges.append(NormalizedRelation(fact.subject_id, fact))
         root = self.bundle.topic.root_entity_id
         reachable: set[str] = set()
         if root in self.entities:
@@ -835,5 +840,10 @@ def normalize_materials(
 ) -> NormalizationResult:
     """Normalize the supplied snapshot and report rejected evidence, without I/O."""
     if mapping is None:
-        mapping = fixture_property_mapping(bundle.origin.dataset_id)
+        if bundle.origin.kind == "real":
+            from backend.app.domain.models.material_properties import WIKIDATA_MAPPING
+
+            mapping = WIKIDATA_MAPPING
+        else:
+            mapping = fixture_property_mapping(bundle.origin.dataset_id)
     return _Normalizer(bundle, mapping).run()

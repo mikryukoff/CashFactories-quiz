@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Demo:
+    real = False
+
     def __init__(self, page: Page, url: str, shots: Path | None) -> None:
         self.page = page
         self.url = url
@@ -305,12 +307,12 @@ class Demo:
 
     async def author(self) -> None:
         page = self.page
-        await self.click("Демо")
-        await self.click("Загрузить демо")
+        await self.click("Архив" if self.real else "Демо")
+        await self.click("Загрузить архив" if self.real else "Загрузить демо")
         await self.visible("Материалы обновлены.")
         await expect(page.locator(".topic")).to_have_count(3)
         await page.reload()
-        await self.visible("Арель Венн")
+        await self.visible("Моцарт, Вольфганг Амадей" if self.real else "Арель Венн")
         await self.capture("topics")
         await self.click("Материалы")
         await page.get_by_role("button", name="Факты").click()
@@ -338,7 +340,9 @@ class Demo:
         await self.click("Редактировать")
         await self.revision()
         await self.click("Описание")
-        await page.get_by_label("Название", exact=True).fill("Мир Ареля Венна")
+        await page.get_by_label("Название", exact=True).fill(
+            "Семья Моцарта" if self.real else "Мир Ареля Венна"
+        )
         await self.click("Сохранить")
         await self.visible("Изменения сохранены.")
         await self.click("1")
@@ -351,7 +355,8 @@ class Demo:
         await expect(field).to_have_value(text)
         await self.capture("editor")
         await self.evidence()
-        await self.change_options()
+        if not self.real:
+            await self.change_options()
         for i in range(5):
             await self.click("Подтвердить проверку")
             await self.visible(f"Проверено {i + 1} из 5")
@@ -434,7 +439,7 @@ class Demo:
         await page.goto(self.url + "#edit/1")
         await self.visible("Страница недоступна")
         await self.click("Темы")
-        await self.click("Демо")
+        await self.click("Архив" if self.real else "Демо")
         await self.click("Открыть тему")
         await self.lost_start()
         await self.visible("Вопрос 1 из 5")
@@ -450,6 +455,9 @@ class Demo:
         await page.locator("main").get_by_text("Сложность", exact=True).click()
         await expect(page.locator(".event")).to_have_count(5)
         await self.capture("adaptation")
+        if self.real:
+            self.saved_score = score
+            return
         await expect(page.locator(".events")).to_contain_text("→")
         page.once("dialog", lambda dialog: dialog.accept())
         await self.click("Сбросить профиль")
@@ -475,7 +483,8 @@ class Demo:
         assert await page.locator("input:focus-visible").count() == 1
         await self.login("admin", password)
         await self.visible("Выйти")
-        await self.unsafe_content()
+        if not self.real:
+            await self.unsafe_content()
         await self.author()
         await self.click("+ Игрок")
         name = "demo" + secrets.token_hex(5)
@@ -558,7 +567,7 @@ async def retry_job(url: str, password: str) -> None:
             await chromium.close()
 
 
-async def check(shots: Path | None) -> None:
+async def check(shots: Path | None, *, real: bool = False) -> None:
     project = "qa-ui-" + secrets.token_hex(6)
     password = secrets.token_hex(24) + "Az9!"
     env = os.environ.copy()
@@ -623,6 +632,30 @@ async def check(shots: Path | None) -> None:
         await compose(
             "exec", "-T", "backend", "alembic", "-c", "backend/alembic.ini", "check"
         )
+        if real:
+            async with async_playwright() as pw:
+                chromium = await pw.chromium.launch()
+                page = await chromium.new_page(viewport={"width": 1440, "height": 900})
+                scenario = Demo(page, url, shots)
+                scenario.real = True
+                await scenario.run(password)
+                await compose(
+                    "up", "-d", "--force-recreate", "--no-deps", "--wait", "backend"
+                )
+                await page.goto(url)
+                await scenario.login(*scenario.player_login)
+                await scenario.click("История")
+                await scenario.click("Результат")
+                await expect(page.locator(".total")).to_have_text(scenario.saved_score)
+                await page.locator("main").get_by_text("Сложность", exact=True).click()
+                await expect(page.locator(".event")).to_have_count(5)
+                assert not scenario.errors
+                sys.stdout.write(
+                    "Real offline and backend restart passed. "
+                    f"Score {scenario.saved_score}\n"
+                )
+                await chromium.close()
+            return
         await browser(url, password, shots)
         sys.stdout.write("Desktop and mobile demo passed.\n")
         env["LLM_ENABLED"] = "true"
@@ -636,4 +669,6 @@ async def check(shots: Path | None) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--screenshots", type=Path)
-    asyncio.run(check(parser.parse_args().screenshots))
+    parser.add_argument("--real", action="store_true")
+    args = parser.parse_args()
+    asyncio.run(check(args.screenshots, real=args.real))

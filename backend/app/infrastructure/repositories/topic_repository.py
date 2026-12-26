@@ -71,7 +71,9 @@ class TopicRepository:
     ) -> list[TopicORM]:
         stmt = select(TopicORM)
         if materialized_only:
-            real = ~TopicORM.external_id.like("synthetic:%")
+            real = ~TopicORM.external_id.like(
+                "synthetic:%"
+            ) & ~TopicORM.external_id.like("offline:%")
             latest_date = (
                 select(func.max(TopicORM.popularity_date)).where(real).correlate(None)
             )
@@ -99,11 +101,11 @@ class TopicRepository:
         return list(result)
 
     async def list_synthetic(
-        self, *, limit: int = 50, offset: int = 0
+        self, *, limit: int = 50, offset: int = 0, offline: bool = False
     ) -> list[TopicORM]:
         result = await self._session.scalars(
             select(TopicORM)
-            .where(TopicORM.external_id.like("synthetic:%"))
+            .where(TopicORM.external_id.like("offline:%" if offline else "synthetic:%"))
             .order_by(TopicORM.popularity_rank, TopicORM.id)
             .limit(limit)
             .offset(offset)

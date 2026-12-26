@@ -125,6 +125,25 @@ _MAGNIFICATION = (QuantityPolicy("1", Decimal("0.1"), Decimal(10000)),)
 _BUDGET = (QuantityPolicy("fictional-credit", Decimal(0), Decimal("1000000000")),)
 
 
+FAMILY_TEMPLATES = (
+    _entity(
+        "father.person",
+        "father",
+        _PERSON,
+        "person",
+        "Кто из перечисленных людей — отец человека по имени {subject}?",
+        "отец",
+    ),
+    _entity(
+        "mother.person",
+        "mother",
+        _PERSON,
+        "person",
+        "Кто из перечисленных людей — мать человека по имени {subject}?",
+        "мать",
+    ),
+)
+
 TEXT_TEMPLATES: tuple[TextTemplate, ...] = (
     _date(
         "birth_date",
