@@ -1,0 +1,31 @@
+@media (max-width: 970px) {
+    nav { order: 3; width: 100%; }
+    nav a { flex: auto; text-align: center; }
+}
+@media (max-width: 700px) {
+    :root { --gap: 1rem; }
+    .login { grid-template-columns: 1fr; }
+    .art, .account { display: none; }
+    .brand { font-size: 1.1rem; }
+    .brand img { width: 30px; }
+    .bar .row { gap: .55rem; }
+    .bar .quiet, nav a { padding: .55rem .6rem; }
+    nav a { font-size: .82rem; }
+    .row, .spread { gap: .6rem; }
+    .field { width: 100%; }
+}
+
+@media (max-width: 860px) {
+    .editor { grid-template-columns: 1fr; }
+    .editor aside { position: static; }
+    .editor-form { padding: 1rem; }
+}
+@media (max-width: 610px) {
+    .pair, .answers { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 610px) {
+    .game .option { min-height: 56px; padding: .5rem; gap: .55rem; }
+    .game .panel, .game .options { gap: .75rem; }
+    .game .question-image { max-height: 170px; }
+}

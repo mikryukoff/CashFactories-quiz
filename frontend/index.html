@@ -1,41 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>quiz-factory</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>QuizFactory</title>
+    <link rel="icon" href="/favicon.svg">
     <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/responsive.css">
 </head>
 <body>
-<main class="page">
-    <section id="authSection" class="panel">
-        <h1>quiz-factory</h1>
-        <p class="muted">Шаблон: логин через httpOnly cookies</p>
-        <label>
-            Логин
-            <input id="username" type="text" autocomplete="username">
-        </label>
-        <label>
-            Пароль
-            <input id="password" type="password" autocomplete="current-password">
-        </label>
-        <button id="loginBtn" type="button">Войти</button>
-        <p id="authMsg" class="status" aria-live="polite"></p>
-    </section>
-
-    <section id="appSection" class="panel hidden">
-        <header class="topbar">
-            <div>
-                <h1>Workspace</h1>
-                <p id="userInfo" class="muted"></p>
-            </div>
-            <button id="logoutBtn" type="button" class="muted-btn">Выйти</button>
-        </header>
-        <p>API: <a href="/docs">/docs</a> · health: <a href="/health">/health</a></p>
-    </section>
-</main>
-<script src="/js/api.js"></script>
-<script type="module" src="/js/app.js"></script>
+    <header></header>
+    <main tabindex="-1">
+        <div id="notice" aria-live="polite"></div>
+        <div id="screen" class="stack">Открываем QuizFactory…</div>
+    </main>
+    <script type="module" src="/js/app.js"></script>
 </body>
 </html>
