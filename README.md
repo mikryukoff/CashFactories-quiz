@@ -188,8 +188,10 @@ uv run python -m tools.check_mysql
 миграции и полный набор тестов с покрытием, затем удаляет временную БД.
 
 Локально прошли 532 теста, включая 102 интеграционных, покрытие 87,15%.
-CI включает checks и mysql с порогом 80%. Новая версия ожидает запуска
-на GitHub после публикации.
+[GitHub Actions №52298413929](https://github.com/mikryukoff/CashFactories-quiz/actions/runs/52298413929) для коммита [587cae4](https://github.com/mikryukoff/CashFactories-quiz/commit/587cae44806398e1fff2ebf92a165d9941b9431c)
+завершился успешно. В заданиях `checks` и `mysql` подтверждены 430
+неинтеграционных и 102 интеграционных теста. Покрытие в CI — 87,12%
+при пороге 80%. [Все 55 этапов проекта завершены](docs/IMPLEMENTATION_PLAN.md).
 
 ## Архитектура и документация
 

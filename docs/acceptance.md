@@ -21,10 +21,10 @@
 | Б10 §15–16 | REST, роли, сессии | выполнено | api/routers, security | OpenAPI, test_gameplay_mysql.py, browser_smoke |
 | Б11 §17 | Экраны редактора и игрока, загрузка, ошибки, пустые состояния | выполнено | frontend | browser_smoke desktop и mobile |
 | А5 §10,19–20 | Docker, uv, MySQL, миграции | выполнено | Compose и Alembic | check_mysql, browser_smoke |
-| А6 §21 | CI и порог покрытия | частично | ci.yml | 532 passed локально, 87,15%, удалённый запуск новой версии ожидается |
+| А6 §21 | CI и порог покрытия | выполнено | ci.yml | [GitHub Actions №52298413929](https://github.com/mikryukoff/CashFactories-quiz/actions/runs/52298413929), checks и mysql успешны, 532 теста, 87,12% в CI и 87,15% локально при пороге 80% |
 | А7 §22 | Инструкция, решения и экраны | выполнено | README и docs | [снимки Chromium](frontend.md#скриншоты), 2 режима запуска |
 | А8 §23 | Оригинальные диалоги | выполнено | [экспорт](ai-history/README.md) | 5 сессий, отсечка на I09.7 |
-| А9 §24–27 | Этапы и передача исходников | частично | IMPLEMENTATION_PLAN | публикация изменений отдельно |
+| А9 §24–27 | Этапы и передача исходников | выполнено | [План](IMPLEMENTATION_PLAN.md) | 55/55 (100%), исходники опубликованы на GitHub в коммите [587cae4](https://github.com/mikryukoff/CashFactories-quiz/commit/587cae44806398e1fff2ebf92a165d9941b9431c) |
 | Б12 | Публичный игровой сервер | не применимо | локальная публикация | внешнее размещение необязательно |
 
 Б3 не задаёт конкретных категорий или доли поддерживаемых страниц.
