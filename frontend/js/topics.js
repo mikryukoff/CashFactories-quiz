@@ -139,7 +139,10 @@ export async function topic(ctx, id, materials = false) {
         filter(items.find(item => item.type === "article")?.type || items[0]?.type);
         const assessment = items.findLast(s => s.source_metadata?.assessment)?.source_metadata;
         const warning = assessment?.assessment.generation_5x5 === "insufficient materials" &&
-            el("p", "notice error", "Недостаточно проверенных материалов для 5×5. Выберите другую тему или обновите источники.");
+            el("p", "notice error", "Недостаточно проверенных материалов для 5×5. " +
+                (assessment.snapshot_hash ? `Кандидатов после проверки — ${assessment.candidate_count}, нужно 25 разных целей и обе механики.` :
+                    "Для углублённого сбора нужна биография с проверенным портретом человека или его близких.") +
+                " Обновите источники или выберите другую тему.");
         ctx.show(heading, warning, tabs, content);
     } else {
         ctx.show(heading, el("h2", "", "Викторины"),

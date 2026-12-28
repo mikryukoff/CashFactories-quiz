@@ -77,3 +77,79 @@ def test_modified_evidence(field: str) -> None:
         b = replace(b, images=(new_image,))
     with pytest.raises(ValidationError):
         decode(BUNDLE.dump_json(b), key, index()["portraits"])
+
+
+@pytest.mark.parametrize("change", ["date", "target", "version", "media"])
+def test_snapshot_cannot_mix_versions(change: str) -> None:
+    key = next(iter(index()["topics"]))
+    bundle = offline_bundle(key)
+    claims = [e.references[0] for e in bundle.evidence if e.id.startswith("claim:")]
+    if change == "date":
+        next(c for c in claims if "article" in c)["article"]["excerpt"] = "Other"
+    elif change == "media":
+        image = replace(bundle.images[0], resource="live/" + bundle.images[0].resource)
+        bundle = replace(bundle, images=(image,))
+    else:
+        claim = next(c for c in claims if "inverse" in c)
+        if change == "target":
+            claim["value"]["id"] = "Q1"
+        else:
+            claim["revision"] = 0
+    with pytest.raises(ValidationError):
+        decode(BUNDLE.dump_json(bundle), key, index()["portraits"])
+
+
+async def test_provider_rejects_unknown_namespace() -> None:
+    from backend.app.application.services.material_provider import WikimediaProvider
+
+    provider = WikimediaProvider()
+    topics = await provider.list_topics()
+    assert {t.id for t in topics} == set(index()["topics"])
+    for topic in topics:
+        bundle = await provider.load(topic.id)
+        assert await provider.read_image(bundle.images[0])
+    for invalid in ("synthetic:biography", "offline:ru:../1", "wiki:ru:1"):
+        with pytest.raises(ValidationError):
+            await provider.load(invalid)
+
+
+def test_live_date_rejects_disagreement_between_editions() -> None:
+    from backend.app.application.services.real_materials import corroboration, person
+    from backend.app.infrastructure.clients.dto import Entity, Page
+
+    bundle = offline_bundle("offline:ru:9715")
+    qid = bundle.topic.root_entity_id
+    proof = next(e for e in bundle.evidence if e.id == "entity:" + qid)
+    raw = dict(proof.references[0])
+    subject = Entity(
+        id=qid,
+        lastrevid=int(proof.revision),
+        labels=raw["labels"],
+        aliases=raw["aliases"],
+        claims={"P31": [raw["P31"]], "P21": [raw["P21"]]},
+    )
+    assert person(subject)
+    subject.claims["P21"] = []
+    assert person(subject) is None
+    fact = next(
+        f for f in bundle.facts if f.subject_id == qid and f.property_id == "P569"
+    )
+    quote = next(e for e in bundle.evidence if e.id == "article:" + fact.id)
+    page = Page(
+        pageid=int(quote.references[0]["page_id"]),
+        ns=0,
+        title=bundle.topic.title,
+        fullurl=quote.locator,
+        lastrevid=int(quote.references[0]["oldid"]),
+        extract=quote.excerpt,
+    )
+    meta = {"property_id": "P569", "subject_id": qid, "value_display": "1809-02-12"}
+    editions = {"ru": {qid: page}}
+    match = corroboration(meta, {}, editions)
+    assert match and match["article"]["url"] == quote.locator
+    editions["en"] = {
+        qid: page.model_copy(
+            update={"extract": "Charles Darwin (13 February 1809 – 19 April 1882)"}
+        )
+    }
+    assert corroboration(meta, {}, editions) is None

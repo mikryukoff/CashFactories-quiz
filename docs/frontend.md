@@ -104,6 +104,15 @@ Wikimedia, потерю уже обработанных HTTP-ответов, о�
 
 ## Скриншоты
 
+Новые снимки Chromium от 28.12.2026. [Популярные темы](screenshots/popular.png) ·
+[Архив](screenshots/archive/topics.png) · [Материалы](screenshots/archive/materials.png) ·
+[Ход задания](screenshots/progress.png) · [Пять вариантов](screenshots/archive/generation.png) ·
+[Редактор](screenshots/archive/editor.png) · [Вопрос](screenshots/archive/multiple_choice.png) ·
+[Портрет](screenshots/archive/image_guess.png) · [Итог](screenshots/archive/result.png) ·
+[Адаптация](screenshots/archive/adaptation.png)
+
+Учебный сценарий и мобильный экран
+
 [Вход](screenshots/login.png) · [Каталог](screenshots/topics.png) ·
 [Материалы](screenshots/materials.png) · [Генерация](screenshots/generation.png) ·
 [Редактор](screenshots/editor.png) · [Выбор ответа](screenshots/multiple_choice.png) ·

@@ -8,9 +8,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
+      - run: uv lock --check
       - run: uv sync --locked --group dev
+      - run: uv run python -m tools.sync_rules --check
       - run: uv run ruff check backend tools
       - run: uv run ruff format --check backend tools
       - run: uv run mypy
       - run: uv run pytest -q -m "not integration"
       - run: docker build .
+  mysql:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv sync --locked --group dev
+      - run: uv run --locked python -m tools.check_mysql

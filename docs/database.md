@@ -1,5 +1,12 @@
 # Схема базы данных QuizFactory
 
+Сверено в I09 с ORM и Alembic head 9c51750b6e02. Оба check после
+установки и повторного upgrade не выявили расхождений. В I08R схема
+сохранена. Для live-статьи sources.metadata содержит snapshot и
+snapshot_hash. Версии различаются по fingerprint под блокировкой темы,
+исторические question_sources продолжают ссылаться на прежние строки.
+Архивные темы используют offline:ru, сетевые wiki:ru, учебные synthetic.
+
 Итерация I01 добавляет 11 таблиц к схеме Common. Ревизия Alembic
 `02da6bf7287c` следует за `e2bfbaf7bfd5`. Таблицы `users`, `audit_log`,
 `auth_grants`, `login_windows` сохраняют прежнюю структуру.

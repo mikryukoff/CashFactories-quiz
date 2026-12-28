@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import tempfile
+import threading
 from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
@@ -136,7 +137,16 @@ def validate_image(
     return extension, width, height
 
 
+_media_lock = threading.Lock()
+
+
 def _save(root: Path, data: bytes, filename: str) -> None:
+    # Windows may deny replacement while another thread reads the same digest.
+    with _media_lock:
+        _save_locked(root, data, filename)
+
+
+def _save_locked(root: Path, data: bytes, filename: str) -> None:
     root.mkdir(parents=True, exist_ok=True)
     target = root / filename
     if target.is_file():
